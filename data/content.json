@@ -209,7 +209,7 @@
         "delay": "0.2s",
         "url": "https://landing-page-single-page-three.vercel.app",
         "githubUrl": "https://github.com/amirisback/landing-page-single-page",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Flanding-page-single-page-three.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/landing-page-single-page.webp",
         "badge": "Jenis Website"
       },
       {
@@ -220,7 +220,7 @@
         "delay": "0.3s",
         "url": "https://company-profile-bay.vercel.app",
         "githubUrl": "https://github.com/amirisback/company-profile",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fcompany-profile-bay.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/company-profile.webp",
         "badge": "Jenis Website"
       },
       {
@@ -231,7 +231,7 @@
         "delay": "0.4s",
         "url": "https://katalog-digital-showcase.vercel.app",
         "githubUrl": "https://github.com/amirisback/katalog-digital-showcase",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkatalog-digital-showcase.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/katalog-digital-showcase.webp",
         "badge": "Jenis Website"
       },
       {
@@ -242,7 +242,7 @@
         "delay": "0.2s",
         "url": "https://e-commerce-toko-online.vercel.app",
         "githubUrl": "https://github.com/amirisback/e-commerce-toko-online",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fe-commerce-toko-online.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/e-commerce-toko-online.webp",
         "badge": "Jenis Website"
       },
       {
@@ -253,7 +253,7 @@
         "delay": "0.3s",
         "url": "https://website-booking-reservasi.vercel.app",
         "githubUrl": "https://github.com/amirisback/website-booking-reservasi",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fwebsite-booking-reservasi.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/website-booking-reservasi.webp",
         "badge": "Jenis Website"
       },
       {
@@ -264,7 +264,7 @@
         "delay": "0.4s",
         "url": "https://portofolio-tau-tan.vercel.app",
         "githubUrl": "https://github.com/amirisback/portofolio",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fportofolio-tau-tan.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/portofolio.webp",
         "badge": "Jenis Website"
       },
       {
@@ -275,7 +275,7 @@
         "delay": "0.2s",
         "url": "https://microsite-link-in-bio.vercel.app",
         "githubUrl": "https://github.com/amirisback/microsite-link-in-bio",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fmicrosite-link-in-bio.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/microsite-link-in-bio.webp",
         "badge": "Jenis Website"
       },
       {
@@ -286,7 +286,7 @@
         "delay": "0.3s",
         "url": "https://event-undangan-digital.vercel.app",
         "githubUrl": "https://github.com/amirisback/event-undangan-digital",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fevent-undangan-digital.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/event-undangan-digital.webp",
         "badge": "Jenis Website"
       },
       {
@@ -297,7 +297,7 @@
         "delay": "0.4s",
         "url": "https://blog-portal-media-berita.vercel.app",
         "githubUrl": "https://github.com/amirisback/blog-portal-media-berita",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fblog-portal-media-berita.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/blog-portal-media-berita.webp",
         "badge": "Jenis Website"
       },
       {
@@ -308,7 +308,7 @@
         "delay": "0.2s",
         "url": "https://e-learning-lms-six.vercel.app",
         "githubUrl": "https://github.com/amirisback/e-learning-lms",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fe-learning-lms-six.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/e-learning-lms.webp",
         "badge": "Jenis Website"
       },
       {
@@ -319,7 +319,7 @@
         "delay": "0.3s",
         "url": "https://membership-komunitas-forum.vercel.app",
         "githubUrl": "https://github.com/amirisback/membership-komunitas-forum",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fmembership-komunitas-forum.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/membership-komunitas-forum.webp",
         "badge": "Jenis Website"
       },
       {
@@ -330,7 +330,7 @@
         "delay": "0.4s",
         "url": "https://directory-listing-alpha.vercel.app",
         "githubUrl": "https://github.com/amirisback/directory-listing",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fdirectory-listing-alpha.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/directory-listing.webp",
         "badge": "Jenis Website"
       },
       {
@@ -341,7 +341,7 @@
         "delay": "0.2s",
         "url": "https://marketplace-multi-vendor.vercel.app",
         "githubUrl": "https://github.com/amirisback/marketplace-multi-vendor",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fmarketplace-multi-vendor.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/marketplace-multi-vendor.webp",
         "badge": "Jenis Website"
       },
       {
@@ -352,7 +352,7 @@
         "delay": "0.3s",
         "url": "https://web-app-saas-theta.vercel.app",
         "githubUrl": "https://github.com/amirisback/web-app-saas",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb-app-saas-theta.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/web-app-saas.webp",
         "badge": "Jenis Website"
       },
       {
@@ -363,7 +363,7 @@
         "delay": "0.4s",
         "url": "https://knowledge-base-wiki.vercel.app",
         "githubUrl": "https://github.com/amirisback/knowledge-base-wiki",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fknowledge-base-wiki.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/knowledge-base-wiki.webp",
         "badge": "Jenis Website"
       },
       {
@@ -374,7 +374,7 @@
         "delay": "0.2s",
         "url": "https://institusi-non-profit-donasi.vercel.app",
         "githubUrl": "https://github.com/amirisback/institusi-non-profit-donasi",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Finstitusi-non-profit-donasi.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/institusi-non-profit-donasi.webp",
         "badge": "Jenis Website"
       },
       {
@@ -385,7 +385,7 @@
         "delay": "0.3s",
         "url": "https://konveksi-seragam-jersey-custom.vercel.app",
         "githubUrl": "https://github.com/amirisback/konveksi-seragam-jersey-custom",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkonveksi-seragam-jersey-custom.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/konveksi-seragam-jersey-custom.webp",
         "badge": "Katalog Digital"
       },
       {
@@ -396,7 +396,7 @@
         "delay": "0.4s",
         "url": "https://katering-bento-box-tumpeng-event.vercel.app",
         "githubUrl": "https://github.com/amirisback/katering-bento-box-tumpeng-event",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkatering-bento-box-tumpeng-event.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/katering-bento-box-tumpeng-event.webp",
         "badge": "Katalog Digital"
       },
       {
@@ -407,7 +407,7 @@
         "delay": "0.2s",
         "url": "https://percetakan-packaging-stiker-umkm.vercel.app",
         "githubUrl": "https://github.com/amirisback/percetakan-packaging-stiker-umkm",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fpercetakan-packaging-stiker-umkm.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/percetakan-packaging-stiker-umkm.webp",
         "badge": "Katalog Digital"
       },
       {
@@ -418,7 +418,7 @@
         "delay": "0.3s",
         "url": "https://workshop-furnitur-kayu-kitchen-set.vercel.app",
         "githubUrl": "https://github.com/amirisback/workshop-furnitur-kayu-kitchen-set-custom",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fworkshop-furnitur-kayu-kitchen-set.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/workshop-furnitur-kayu-kitchen-set-custom.webp",
         "badge": "Katalog Digital"
       },
       {
@@ -429,7 +429,7 @@
         "delay": "0.4s",
         "url": "https://hampers-lebaran-corporate-gift.vercel.app",
         "githubUrl": "https://github.com/amirisback/hampers-lebaran-corporate-gift",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fhampers-lebaran-corporate-gift.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/hampers-lebaran-corporate-gift.webp",
         "badge": "Katalog Digital"
       },
       {
@@ -440,7 +440,7 @@
         "delay": "0.2s",
         "url": "https://brand-fashion-lokal.vercel.app",
         "githubUrl": "https://github.com/amirisback/brand-fashion-lokal",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fbrand-fashion-lokal.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/brand-fashion-lokal.webp",
         "badge": "E-Commerce"
       },
       {
@@ -451,7 +451,7 @@
         "delay": "0.3s",
         "url": "https://brand-skincare-body-care-d2c.vercel.app",
         "githubUrl": "https://github.com/amirisback/brand-skincare-body-care-d2c",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fbrand-skincare-body-care-d2c.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/brand-skincare-body-care-d2c.webp",
         "badge": "E-Commerce"
       },
       {
@@ -462,7 +462,7 @@
         "delay": "0.4s",
         "url": "https://makanan-kemasan-kopi-roastery.vercel.app",
         "githubUrl": "https://github.com/amirisback/makanan-kemasan-kopi-roastery",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fmakanan-kemasan-kopi-roastery.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/makanan-kemasan-kopi-roastery.webp",
         "badge": "E-Commerce"
       },
       {
@@ -473,7 +473,7 @@
         "delay": "0.2s",
         "url": "https://produk-kerajinan-dekorasi-rumah.vercel.app",
         "githubUrl": "https://github.com/amirisback/produk-kerajinan-dekorasi-rumah",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fproduk-kerajinan-dekorasi-rumah.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/produk-kerajinan-dekorasi-rumah.webp",
         "badge": "E-Commerce"
       },
       {
@@ -484,7 +484,7 @@
         "delay": "0.3s",
         "url": "https://aksesori-gadget-casing-hp.vercel.app",
         "githubUrl": "https://github.com/amirisback/aksesori-gadget-casing-hp",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Faksesori-gadget-casing-hp.vercel.app?w=800&h=450",
+        "thumbnail": "/img/projects/aksesori-gadget-casing-hp.webp",
         "badge": "E-Commerce"
       },
       {
