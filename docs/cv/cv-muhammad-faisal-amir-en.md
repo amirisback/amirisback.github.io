@@ -13,7 +13,7 @@
 
 ## Professional Summary
 
-Accomplished and growth-oriented **Software Engineer** with over 6 years of hands-on experience specializing in **Native Android Development** (Kotlin, Java, Jetpack Compose) and modern **Frontend Web Development** (Next.js, TypeScript, Tailwind CSS). Demonstrated success in architecting scalable mobile applications, engineering reusable developer SDKs/libraries, and establishing automated CI/CD build pipelines. Founder and lead maintainer of the open-source **Frogobox** ecosystem (e.g., *Frogo-Recycler-View*, *Frogo SDK*). Proven background delivering mission-critical applications across fintech, e-commerce, journalism, healthcare, and enterprise messaging. Strong advocate of clean architecture (MVVM/MVI), reactive programming, and AI-accelerated modern development workflows.
+Accomplished and growth-oriented **Software Engineer** with over 7 years of hands-on experience specializing in **Native Android Development** (Kotlin, Java, Jetpack Compose) and modern **Frontend Web Development** (Next.js, TypeScript, Tailwind CSS). Demonstrated success in architecting scalable mobile applications, engineering reusable developer SDKs/libraries, and establishing automated CI/CD build pipelines. Founder and lead maintainer of the open-source **Frogobox** ecosystem (e.g., *Frogo-Recycler-View*, *Frogo SDK*). Proven background delivering mission-critical applications across fintech, e-commerce, journalism, healthcare, and enterprise messaging. Strong advocate of clean architecture (MVVM/MVI), reactive programming, and AI-accelerated modern development workflows.
 
 ---
 
@@ -22,24 +22,24 @@ Accomplished and growth-oriented **Software Engineer** with over 6 years of hand
 - **Mobile Development:** Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, Play Store Publishing & Policy Compliance.
 - **Web & Frontend:** Next.js (App Router & Pages Router), React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Responsive Web Design, Progressive Web Apps (PWA / Serwist).
 - **Architecture & Patterns:** Clean Architecture, MVVM, MVI, Repository Pattern, Modularization, SOLID Principles, Reactive Programming.
-- **Testing & Quality:** Test-Driven Development (TDD), Unit Testing (JUnit, Mockito), Systematic Debugging, Android Profiler (Memory, CPU, Network), Lint Analysis.
-- **DevOps & Tooling:** Git, GitHub Actions (Automated Android CI/CD), Gradle (Kotlin DSL & Groovy), Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).
-- **Methodologies:** Agile / Scrum, Cross-Functional Collaboration, Technical Documentation, Open-Source Maintenance, AI Vibes Coding & Prompt Engineering.
+- **Testing & Quality:** Test-Driven Development (TDD), Unit Testing (JUnit, Mockito, Vitest, React Testing Library), Systematic Debugging, Android Profiler (Memory, CPU, Network), Lint Analysis.
+- **DevOps & Tooling:** Git, GitHub Actions (Automated Android CI/CD), Gradle (Kotlin DSL & Groovy), Bun, ESLint, Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).
+- **Methodologies:** Agile / Scrum, Cross-Functional Collaboration, Technical Documentation, Open-Source Maintenance, AI-Assisted Software Engineering & Agentic Workflows.
 
 ---
 
 ## Professional Experience
 
 ### **Qomunal (PT Qomunal / PT Aset Solusi Digital)** — Jakarta Selatan, Indonesia
-**Software Engineer (Android & Frontend Next.js)** | *September 2023 – Present*
+**Software Engineer (Android & Frontend Next.js)** | *September 2023 – December 2026*
 
-- Architect and engineer both high-performance Android applications and modern Next.js web solutions across multiple business verticals.
+- Architected and engineered both high-performance Android applications and modern Next.js web solutions across multiple business verticals.
 - Spearheaded the end-to-end development of notable production applications:
-  - **Qomunal Android App:** Core mobile experience for collaborative and community management services.
-  - **Tokowibu (Android & Web):** Full e-commerce platform developed with Next.js web frontend and responsive Android native client.
-  - **SJI (School of Journalism Indonesia):** Specialized journalism education, news distribution, and certification platform.
-  - **Hening:** Mental wellness, meditation, and mindfulness tracking application with rich media playback and custom UI.
-  - **NewLife:** Digital healthcare companion assisting expectant mothers and infant care with milestone tracking.
+  - **[Qomunal Android App](https://play.google.com/store/apps/details?id=id.aot.qomunal&hl=id):** Core mobile experience for collaborative and community management services.
+  - **Tokowibu ([Android](https://play.google.com/store/apps/details?id=id.tokowibu.app.android) & [Web](https://tokowibu.anievo.id/)):** Full e-commerce platform developed with Next.js web frontend and responsive Android native client.
+  - **[SJI (School of Journalism Indonesia)](https://play.google.com/store/apps/details?id=com.qomunal.sji):** Specialized journalism education, news distribution, and certification platform.
+  - **[Hening](https://play.google.com/store/apps/details?id=com.hening.android&hl=id):** Mental wellness, meditation, and mindfulness tracking application with rich media playback and custom UI.
+  - **[NewLife](https://play.google.com/store/apps/details?id=com.qomunal.newlife.android):** Digital healthcare companion assisting expectant mothers and infant care with milestone tracking.
 - Migrated legacy components to Jetpack Compose and Kotlin Coroutines/Flow, reducing UI boilerplate by over 40% and improving frame rendering rates.
 - Collaborated with UI/UX designers, product managers, and backend engineers to integrate RESTful endpoints, token authentication, and robust offline caching mechanisms.
 
@@ -86,6 +86,11 @@ Accomplished and growth-oriented **Software Engineer** with over 6 years of hand
 - **automated-build-android-app-with-github-action:** Open-source CI/CD template automating Android build artifacts, keystore signing, and GitHub release uploads.
 - **Keyboard Like Google:** Custom virtual keyboard implementation exploring Android InputMethodService.
 
+### **Selected Web Projects (Next.js / TypeScript)**
+- **[Life Calculator Financial](https://financial-math-amir.vercel.app/):** Integrated financial and business calculator tailored to Indonesian regulations (BEP, BPHTB, mortgages, compound interest, and depreciation).
+- **[Magic Clipper AI](https://clipper-magic.vercel.app/):** Web-based AI video clipping tool for automated trimming and clip processing.
+- **[KulaPOS](https://kasir-web-seven.vercel.app/):** Responsive Point of Sale (POS) web application built for coffee shops and culinary MSMEs.
+
 ### **Technical Publications (Medium — @faisalamircs)**
 - Author of widely read developer articles, notably the series *"Consumable Code by Amirisback: Apa itu?"*, illustrating modular library design, clean architecture abstractions, and code reusability.
 
@@ -97,14 +102,11 @@ Accomplished and growth-oriented **Software Engineer** with over 6 years of hand
 **Bachelor of Computer Science (S.Kom.) — S1 Informatics, School of Computing** | *2019 – 2022*
 - **Research & Final Project:** *"Framework Developer for Creating Nutrition-Related Applications based on Android Platform"* (*Pengembang Framework untuk Membuat Aplikasi Seputar Permasalahan Gizi berbasis Platform Android*).
 - **Intellectual Property:** Formally awarded copyright certification from the Ministry (Kemdiktisaintek) for the *MicroNutrient Application Generator*.
-- **Graduation & Credentials:** Rector Decree No. KR.149/AKD15/AKD-BAA/2022 (Graduation: March 2, 2022), National Diploma No: 552012022001490 (Student ID: 1301198497).
+- **Graduation:** March 2, 2022 — Sarjana Komputer (S.Kom.).
 
 ### **Telkom University** — Bandung, Indonesia
 **Associate Degree in Software Engineering (D3 Rekayasa Perangkat Lunak Aplikasi)** | *2016 – 2019*
 - **Key Project:** *Finpro (Final Project Guidance & Examination Management System)* Android application.
-
-### **SMAN 1 Probolinggo** — Probolinggo, East Java, Indonesia
-*Natural Sciences (IPA)* | *2013 – 2016*
 
 ---
 

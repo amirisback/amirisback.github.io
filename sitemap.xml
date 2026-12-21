@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>http://localhost:3000</loc>
-<lastmod>2026-12-21T16:01:39.542Z</lastmod>
+<lastmod>2026-12-21T17:16:46.961Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>1</priority>
 </url>
 <url>
 <loc>http://localhost:3000/cv</loc>
-<lastmod>2026-12-21T16:01:39.542Z</lastmod>
+<lastmod>2026-12-21T17:16:46.961Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
