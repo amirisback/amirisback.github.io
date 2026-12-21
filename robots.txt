@@ -2,6 +2,7 @@ User-Agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_next/
+Disallow: /cms/
 Disallow: /private/
 
 Host: http://localhost:3000
