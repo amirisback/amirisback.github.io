@@ -757,15 +757,26 @@ export function CmsDashboard({ initialContent }: CmsDashboardProps) {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-2xs text-zinc-500 uppercase tracking-wide">Category Badge (Optional)</label>
+                        <label className="block text-2xs text-zinc-500 uppercase tracking-wide">GitHub Repository URL (Optional)</label>
                         <input
                           type="text"
-                          value={item.badge || ""}
-                          onChange={(e) => updateListItem("services.items", idx, "badge", e.target.value)}
-                          placeholder="e.g. Web POS, AI Tool, Open Source"
-                          className="w-full bg-zinc-900 border border-zinc-800 focus:border-cyan-500 rounded p-1.5 text-sm outline-none text-zinc-300"
+                          value={item.githubUrl || ""}
+                          onChange={(e) => updateListItem("services.items", idx, "githubUrl", e.target.value)}
+                          placeholder="e.g. https://github.com/..."
+                          className="w-full bg-zinc-900 border border-zinc-800 focus:border-cyan-500 rounded p-1.5 text-sm outline-none"
                         />
                       </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-2xs text-zinc-500 uppercase tracking-wide">Category Badge (Optional)</label>
+                      <input
+                        type="text"
+                        value={item.badge || ""}
+                        onChange={(e) => updateListItem("services.items", idx, "badge", e.target.value)}
+                        placeholder="e.g. Web POS, AI Tool, Open Source"
+                        className="w-full bg-zinc-900 border border-zinc-800 focus:border-cyan-500 rounded p-1.5 text-sm outline-none text-zinc-300"
+                      />
                     </div>
 
                     <div className="space-y-1">

@@ -132,4 +132,36 @@ describe("Projects Component", () => {
     const allTiltCards = screen.getAllByTestId("project-card-tilt");
     expect(allTiltCards).toHaveLength(mockWithFeatured.items.length);
   });
+
+  it("should render separate Live Demo and GitHub links without nested anchors when githubUrl is provided", () => {
+    const mockWithGithub = {
+      items: [
+        {
+          icon: "fas fa-bullseye",
+          title: "Landing Page (Single Page) — KopiTetes Pro",
+          description: "Single-page conversion landing page for paid ads.",
+          description_id: "Landing page satu halaman fokus konversi iklan.",
+          delay: "0.2s",
+          url: "https://landing-page-single-page-three.vercel.app",
+          githubUrl: "https://github.com/amirisback/landing-page-single-page",
+          thumbnail: "https://example.com/kopitetes.png",
+          badge: "Jenis Website",
+        },
+      ],
+    };
+
+    const { container } = render(<Projects data={mockWithGithub} dict={mockDict} currentLang="id" />);
+
+    expect(screen.getByText("Landing Page (Single Page) — KopiTetes Pro")).toBeInTheDocument();
+    expect(screen.getByText("Landing page satu halaman fokus konversi iklan.")).toBeInTheDocument();
+    expect(screen.getByText("Jenis Website")).toBeInTheDocument();
+
+    const liveDemoLink = screen.getByRole("link", { name: /Live Demo/i });
+    expect(liveDemoLink).toHaveAttribute("href", "https://landing-page-single-page-three.vercel.app");
+
+    const githubLink = screen.getByRole("link", { name: /GitHub Landing Page \(Single Page\) — KopiTetes Pro/i });
+    expect(githubLink).toHaveAttribute("href", "https://github.com/amirisback/landing-page-single-page");
+
+    expect(container.querySelector("a a")).toBeNull();
+  });
 });

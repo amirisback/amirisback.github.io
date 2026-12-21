@@ -39,6 +39,7 @@ export interface PortfolioData {
       description_id?: string;
       delay: string;
       url?: string;
+      githubUrl?: string;
       thumbnail?: string;
       badge?: string;
       featured?: boolean;

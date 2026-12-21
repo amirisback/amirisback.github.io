@@ -9,6 +9,7 @@ export interface ProjectItem {
   description_id?: string;
   delay: string;
   url?: string;
+  githubUrl?: string;
   thumbnail?: string;
   badge?: string;
   featured?: boolean;
@@ -42,6 +43,85 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
 
   // Render a single project card
   const renderCard = (item: ProjectItem, isFeatured: boolean = false) => {
+    const hasSplitLinks = Boolean(item.githubUrl && item.url);
+
+    const topBody = (
+      <>
+        {/* Top header row for featured items */}
+        {isFeatured && (
+          <div className="flex items-center justify-between gap-3 mb-4 [transform:translateZ(26px)]">
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 shrink-0 shadow-2xs">
+                <i className={`${item.icon} text-base`} />
+              </div>
+              {item.badge && (
+                <span className="text-2xs sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                  {item.badge}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-2xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{dict.portfolio.liveDemo || "Live Demo"}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Thumbnail / Mockup Preview */}
+        <div className={`[transform:translateZ(${isFeatured ? "22px" : "18px"})]`}>
+          <ProjectThumbnail
+            title={item.title}
+            thumbnail={item.thumbnail}
+            icon={item.icon}
+            badge={isFeatured ? undefined : item.badge}
+            url={item.url}
+            variant={isFeatured ? "featured" : "standard"}
+          />
+        </div>
+
+        {/* Title & Description */}
+        <div className={`space-y-2.5 [transform:translateZ(${isFeatured ? "30px" : "25px"})]`}>
+          <div className="flex items-center gap-2.5">
+            {!isFeatured && (
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-500/10 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0 shadow-sm">
+                <i className={`${item.icon} text-sm`} />
+              </div>
+            )}
+            <h3
+              className={`font-bold tracking-tight text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors duration-300 ${
+                isFeatured ? "text-xl sm:text-2xl" : "text-lg line-clamp-1"
+              }`}
+            >
+              {item.title}
+            </h3>
+          </div>
+
+          <p
+            className={`text-zinc-600 dark:text-zinc-300 leading-relaxed ${
+              isFeatured ? "text-sm sm:text-base line-clamp-3" : "text-xs sm:text-sm dark:text-zinc-400 line-clamp-3"
+            }`}
+          >
+            {currentLang === "id" && item.description_id ? item.description_id : item.description}
+          </p>
+
+          {/* Tech Stack Chips for Featured Items */}
+          {isFeatured && item.tags && item.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-2 [transform:translateZ(28px)]">
+              {item.tags.map((tag, tagIdx) => (
+                <span
+                  key={tagIdx}
+                  className="text-xs px-2.5 py-0.5 rounded-lg font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60 shadow-2xs"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </>
+    );
+
     const cardContent = (
       <TiltCard3D
         maxTilt={isFeatured ? 8 : 10}
@@ -60,89 +140,49 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
               : "p-6 bg-white/90 dark:bg-zinc-900/60 backdrop-blur-xs border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-xs hover:shadow-2xl hover:shadow-cyan-500/10 dark:hover:shadow-cyan-500/5 hover:border-cyan-500/40 dark:hover:border-cyan-400/30"
           }`}
         >
-          <div>
-            {/* Top header row for featured items */}
-            {isFeatured && (
-              <div className="flex items-center justify-between gap-3 mb-4 [transform:translateZ(26px)]">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 shrink-0 shadow-2xs">
-                    <i className={`${item.icon} text-base`} />
-                  </div>
-                  {item.badge && (
-                    <span className="text-2xs sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
-                      {item.badge}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-2xs font-semibold text-emerald-600 dark:text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>{dict.portfolio.liveDemo || "Live Demo"}</span>
-                </div>
-              </div>
-            )}
-
-            {/* Thumbnail / Mockup Preview */}
-            <div className={`[transform:translateZ(${isFeatured ? "22px" : "18px"})]`}>
-              <ProjectThumbnail
-                title={item.title}
-                thumbnail={item.thumbnail}
-                icon={item.icon}
-                badge={isFeatured ? undefined : item.badge}
-                url={item.url}
-                variant={isFeatured ? "featured" : "standard"}
-              />
-            </div>
-
-            {/* Title & Description */}
-            <div className={`space-y-2.5 [transform:translateZ(${isFeatured ? "30px" : "25px"})]`}>
-              <div className="flex items-center gap-2.5">
-                {!isFeatured && (
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-500/10 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0 shadow-sm">
-                    <i className={`${item.icon} text-sm`} />
-                  </div>
-                )}
-                <h3
-                  className={`font-bold tracking-tight text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors duration-300 ${
-                    isFeatured ? "text-xl sm:text-2xl" : "text-lg line-clamp-1"
-                  }`}
-                >
-                  {item.title}
-                </h3>
-              </div>
-
-              <p
-                className={`text-zinc-600 dark:text-zinc-300 leading-relaxed ${
-                  isFeatured ? "text-sm sm:text-base line-clamp-3" : "text-xs sm:text-sm dark:text-zinc-400 line-clamp-3"
-                }`}
-              >
-                {currentLang === "id" && item.description_id ? item.description_id : item.description}
-              </p>
-
-              {/* Tech Stack Chips for Featured Items */}
-              {isFeatured && item.tags && item.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-2 [transform:translateZ(28px)]">
-                  {item.tags.map((tag, tagIdx) => (
-                    <span
-                      key={tagIdx}
-                      className="text-xs px-2.5 py-0.5 rounded-lg font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60 shadow-2xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+          {hasSplitLinks ? (
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            >
+              {topBody}
+            </a>
+          ) : (
+            <div>{topBody}</div>
+          )}
 
           {/* Project Link Action */}
           {item.url && (
             <div
-              className={`pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between font-semibold [transform:translateZ(${
+              className={`pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between gap-3 font-semibold [transform:translateZ(${
                 isFeatured ? "34px" : "15px"
               })]`}
             >
-              {isFeatured ? (
+              {hasSplitLinks ? (
+                <>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs text-cyan-600 dark:text-cyan-400 hover:gap-2 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+                  >
+                    <span>{dict.portfolio.liveDemo || dict.portfolio.viewProject}</span>
+                    <i className="fas fa-external-link-alt text-[10px]" />
+                  </a>
+                  <a
+                    href={item.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`GitHub ${item.title}`}
+                    className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+                  >
+                    <i className="fab fa-github text-sm" />
+                    <span>GitHub</span>
+                  </a>
+                </>
+              ) : isFeatured ? (
                 <>
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 group-hover:from-cyan-500 group-hover:to-blue-500 text-white shadow-sm shadow-cyan-600/20 group-hover:shadow-md group-hover:shadow-cyan-500/25 transition-all duration-300">
                     <span>{dict.portfolio.visitApp || dict.portfolio.viewProject}</span>
@@ -168,7 +208,7 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
       </TiltCard3D>
     );
 
-    return item.url ? (
+    return item.url && !hasSplitLinks ? (
       <a
         href={item.url}
         target="_blank"
