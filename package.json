@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
-    "deploy:gh-pages": "bun run scripts/deploy-gh-pages.ts"
+    "deploy:gh-pages": "bun run scripts/deploy-gh-pages.ts",
+    "update:screenshots": "bun run scripts/update-screenshots.ts"
   },
   "dependencies": {
     "@serwist/next": "^9.5.11",

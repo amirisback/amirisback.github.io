@@ -1,0 +1,84 @@
+name: Update Portfolio Screenshots (Monthly)
+
+on:
+  schedule:
+    # Runs at 02:00 UTC (09:00 WIB) on the 1st day of every month
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-portfolio-screenshots
+  cancel-in-progress: false
+
+jobs:
+  capture-and-deploy:
+    name: Capture Screenshots & Deploy GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Ensure ffmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Detect or install Chromium
+        run: |
+          CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$CHROME" ]; then
+            sudo apt-get update
+            sudo apt-get install -y chromium || sudo apt-get install -y chromium-browser
+            CHROME=$(command -v chromium || command -v chromium-browser)
+          fi
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+          echo "Detected browser: $CHROME"
+
+      - name: Capture updated portfolio screenshots
+        run: bun run update:screenshots
+
+      - name: Check for screenshot changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain public/img/projects)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short public/img/projects
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No screenshot changes detected."
+          fi
+
+      - name: Commit and push updated screenshots to master
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img/projects
+          git commit -m "chore: refresh monthly portfolio screenshots"
+          git push origin master
+
+      - name: Deploy updated static export to gh-pages
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bun run deploy:gh-pages
+          git checkout -- public/sw.js
