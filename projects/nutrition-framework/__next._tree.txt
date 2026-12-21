@@ -1,7 +1,7 @@
 :HL["/_next/static/css/15730e9f7c5c55ef.css","style"]
-:HL["/_next/static/css/2e23add3fcbe3f63.css","style"]
+:HL["/_next/static/css/d800280053e2041b.css","style"]
 :HL["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css","style",{"crossOrigin":"anonymous","integrity":"sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==","referrerPolicy":"no-referrer"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"nutrition-framework","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":262240,"c":"$Q2"}]]
-0:{"b":"-Fm-_bvMG-6Ac-H1Zt4ii","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"BHdxQni-lPhXJwCvxkubv","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
