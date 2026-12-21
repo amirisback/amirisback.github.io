@@ -33,6 +33,7 @@
     "project": "Projects",
     "experience": "Experience",
     "blog": "Medium",
+    "cv": "CV",
     "cms": "CMS"
   },
   "hero": {
@@ -46,12 +47,41 @@
     "sectionTitle": "Featured Projects",
     "viewProject": "View Project",
     "flagshipBadge": "Flagship Showcase",
-    "flagshipSubtitle": "4 flagship web applications featuring interactive architecture and modern computing capabilities.",
+    "flagshipSubtitle": "4 flagship Android & Kotlin projects featuring CI/CD automation, open-source libraries, and production fintech apps.",
     "allProjectsTitle": "More Projects & Open Source",
     "allProjectsSubtitle": "Explore additional web apps, modular Android libraries, and open-source contributions.",
     "catalogLabel": "Catalog & Archive",
     "liveDemo": "Live Demo",
-    "visitApp": "Visit Website"
+    "visitApp": "Visit Website",
+    "viewDetails": "Case Study",
+    "searchPlaceholder": "Search projects, stack, or category...",
+    "clearSearch": "Clear search",
+    "filterEmpty": "No projects match this filter or search query.",
+    "resetFilters": "Reset Filters",
+    "showMore": "Show More",
+    "showLess": "Show Less",
+    "showingCount": "Showing {shown} of {total} projects",
+    "remainingLabel": "remaining",
+    "categories": {
+      "all": "All",
+      "featured": "Featured",
+      "web-apps": "Web Apps",
+      "templates": "Templates",
+      "ecommerce": "E-Commerce",
+      "catalog": "Catalog",
+      "android": "Android",
+      "opensource": "Open Source"
+    },
+    "detail": {
+      "backToProjects": "Back to Portfolio",
+      "overview": "Project Overview",
+      "techStack": "Tech Stack & Tags",
+      "category": "Category",
+      "links": "Project Links",
+      "visitLive": "Open Live Demo",
+      "viewSource": "View Source Code",
+      "relatedProjects": "Related Projects"
+    }
   },
   "experience": {
     "sectionLabel": "My Experience",
@@ -63,24 +93,25 @@
   "blog": {
     "sectionLabel": "From Blog",
     "sectionTitle": "Latest Articles",
-    "readMore": "Read More"
+    "readMore": "Read More",
+    "platformLabel": "Medium"
   },
   "about": {
     "sectionLabel": "Learn About Me",
     "sectionTitle": "Information & Engineering Architecture",
-    "description": "I am a Software Engineer with over 7 years of experience engineering native Android applications and modern web solutions. My technical expertise centers on native Android development with Kotlin and Jetpack Compose, alongside modern web technologies including Next.js, TypeScript, and Tailwind CSS.\n\nThroughout my work across fintech, e-commerce, and digital health platforms, as well as maintaining open-source tools in the Frogo ecosystem, I focus on clean architecture, modular codebases, and maintainable software design. I am committed to solving complex technical challenges and building scalable, high-quality products that deliver lasting impact.",
+    "description": "I am an Android Programmer and Software Engineer with over 5 years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Jetpack Compose, and Clean Architecture (MVVM/MVI), alongside supporting modern web apps in Next.js and TypeScript.\n\nAcross fintech (KoinWorks), enterprise, healthcare, and journalism platforms—plus maintaining the Frogobox open-source ecosystem (1,150+ GitHub stars across top repositories, 760+ followers, 160+ public repos)—I focus on modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.",
     "exploreProjects": "Explore Featured Projects",
     "careerTimeline": "Career Timeline",
     "badges": {
-      "experience": "7+ Years Experience",
-      "openSource": "Frogo Open Source",
-      "architecture": "Clean Architecture"
+      "experience": "5+ Years Full-Time",
+      "openSource": "1,150+ GitHub Stars",
+      "architecture": "Android & Kotlin"
     },
     "metrics": {
-      "expYears": { "value": "7+", "label": "Years Engineering Experience" },
-      "openSource": { "value": "30+", "label": "Open Source Repos & Tools" },
-      "enterpriseTier": { "value": "Enterprise", "label": "Fintech & Health Scale" },
-      "modernStack": { "value": "100%", "label": "Modern Clean Architecture" }
+      "expYears": { "value": "5+", "label": "Years Full-Time (Since 2019)" },
+      "openSource": { "value": "1,150+", "label": "GitHub Stars (Top 100 Repos)" },
+      "enterpriseTier": { "value": "160+", "label": "Public Open-Source Repos" },
+      "modernStack": { "value": "99.5%+", "label": "Crash-Free (Fintech App)" }
     },
     "pillarsTitle": "Core Engineering Pillars & Mastery",
     "pillarsSubtitle": "Comprehensive specialization ranging from native mobile engineering to modern enterprise web architectures.",
@@ -108,9 +139,9 @@
     "statusDotLabel": "Live Status",
     "availability": "Available for Projects & Tech Collaborations",
     "timezoneLabel": "Operating Timezone",
-    "location": "WIB / UTC+7 • Probolinggo, East Java, Indonesia",
-    "timezone": "WIB / UTC+7 • Probolinggo, East Java, Indonesia",
-    "profileTitle": "Senior Software Engineer & Open Source Architect",
+    "location": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Open to Relocation",
+    "timezone": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Open to Relocation",
+    "profileTitle": "Android Programmer & Senior Software Engineer",
     "profileSubtitle": "Specializing in Native Android (Kotlin, Jetpack Compose) & Modern Web Systems (Next.js, TypeScript).",
     "address": "Address",
     "phone": "Phone",
@@ -160,13 +191,18 @@
     "submittedNotice": "Draft has been prepared in your email client.",
     "successTitle": "Draft Prepared in Mail Client!",
     "successDesc": "Your message has been formatted and opened in your email application. If it didn't open automatically, send directly to faisalamircs@gmail.com.",
+    "directSuccessTitle": "Message Sent Successfully!",
+    "directSuccessDesc": "Thanks for reaching out. Your message has been received and I will reply as soon as possible.",
+    "submitError": "Failed to send message automatically. Please try again or use your email client.",
+    "submitDirectButton": "Send Message",
+    "submittingDirectButton": "Sending Message...",
     "resetForm": "Write Another Message",
     "errorRequired": "This field is required.",
     "errorEmailInvalid": "Please enter a valid email address."
   },
   "metadata": {
-    "title": "Muhammad Faisal Amir — Software Engineer",
-    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 7+ years of experience in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript)."
+    "title": "Muhammad Faisal Amir — Android Programmer & Software Engineer",
+    "description": "Portfolio of Muhammad Faisal Amir, Android Programmer with 5+ years full-time experience (building Android apps since 2019), Kotlin, Jetpack Compose, and 1,150+ GitHub stars."
   },
   "error": {
     "notFound": "Page not found",

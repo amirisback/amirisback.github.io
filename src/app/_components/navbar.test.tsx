@@ -178,7 +178,7 @@ describe("Navbar Component", () => {
     );
 
     const desktopIcons = container.querySelectorAll("a i");
-    expect(desktopIcons).toHaveLength(6);
+    expect(desktopIcons).toHaveLength(7);
     desktopIcons.forEach((icon) => {
       expect(icon).toHaveAttribute("aria-hidden", "true");
     });
@@ -192,7 +192,7 @@ describe("Navbar Component", () => {
     expect(mobilePanel).toHaveClass("menu-panel-enter");
 
     const mobileIcons = mobilePanel.querySelectorAll("a i");
-    expect(mobileIcons).toHaveLength(6);
+    expect(mobileIcons).toHaveLength(7);
     mobileIcons.forEach((icon) => {
       expect(icon).toHaveAttribute("aria-hidden", "true");
     });

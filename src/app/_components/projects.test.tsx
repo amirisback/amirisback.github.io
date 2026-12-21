@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { Projects } from "./projects";
 
@@ -40,7 +40,7 @@ describe("Projects Component", () => {
       sectionTitle: "My Work",
       viewProject: "View details",
       flagshipBadge: "Flagship Showcase",
-      flagshipSubtitle: "4 flagship web applications.",
+      flagshipSubtitle: "4 flagship Android & Kotlin projects.",
       allProjectsTitle: "More Projects & Open Source",
       allProjectsSubtitle: "Explore additional projects.",
       liveDemo: "Live Demo",
@@ -54,7 +54,6 @@ describe("Projects Component", () => {
     expect(screen.getByText("My Portfolio")).toBeInTheDocument();
     expect(screen.getByText("My Work")).toBeInTheDocument();
 
-    // With thumbnail and badge
     expect(screen.getByText("KulaPOS")).toBeInTheDocument();
     expect(screen.getByText("A cool POS system.")).toBeInTheDocument();
     expect(screen.getByText("Web POS")).toBeInTheDocument();
@@ -62,7 +61,6 @@ describe("Projects Component", () => {
     expect(thumbImg).toBeInTheDocument();
     expect(thumbImg).toHaveAttribute("src", "https://example.com/kulapos.png");
 
-    // Standard items
     expect(screen.getByText("Test Android App")).toBeInTheDocument();
     expect(screen.getByText("A cool android app.")).toBeInTheDocument();
     expect(screen.getAllByText("View details").length).toBeGreaterThan(0);
@@ -113,10 +111,7 @@ describe("Projects Component", () => {
 
     render(<Projects data={mockWithFeatured} dict={mockDict} currentLang="en" />);
 
-    // Header and Subtitle
-    expect(screen.getByText("4 flagship web applications.")).toBeInTheDocument();
-
-    // Featured items in Tier 1
+    expect(screen.getByText("4 flagship Android & Kotlin projects.")).toBeInTheDocument();
     expect(screen.getByText("Life Calculator Financial")).toBeInTheDocument();
     expect(screen.getByText("Magic Clipper AI")).toBeInTheDocument();
     expect(screen.getByText("Financial Math")).toBeInTheDocument();
@@ -124,7 +119,6 @@ describe("Projects Component", () => {
     expect(screen.getAllByText("Live Demo").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Visit Website").length).toBeGreaterThan(0);
 
-    // Tier 2 Catalog divider and regular items
     expect(screen.getByText("More Projects & Open Source")).toBeInTheDocument();
     expect(screen.getByText("Explore additional projects.")).toBeInTheDocument();
     expect(screen.getByText("Regular Archive Project")).toBeInTheDocument();
@@ -170,5 +164,85 @@ describe("Projects Component", () => {
     const illustration = screen.getByTestId("illustration-project");
     expect(illustration).toBeInTheDocument();
     expect(illustration).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("should filter projects by search query and category pill, and reset empty state", () => {
+    render(<Projects data={mockProjectsData} dict={mockDict} />);
+
+    fireEvent.click(screen.getByTestId("filter-pill-android"));
+    expect(screen.getByText("Test Android App")).toBeInTheDocument();
+    expect(screen.queryByText("KulaPOS")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("filter-pill-all"));
+    const searchInput = screen.getByTestId("projects-search-input");
+    fireEvent.change(searchInput, { target: { value: "kulapos" } });
+    expect(screen.getByText("KulaPOS")).toBeInTheDocument();
+    expect(screen.queryByText("Test Android App")).not.toBeInTheDocument();
+
+    fireEvent.change(searchInput, { target: { value: "nonexistent-xyz" } });
+    expect(screen.getByTestId("projects-empty-state")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("projects-reset-filters"));
+    expect(screen.getByText("KulaPOS")).toBeInTheDocument();
+    expect(screen.getByText("Test Android App")).toBeInTheDocument();
+  });
+
+  it("should paginate regular projects beyond initial limit and expand with Show More", () => {
+    const manyItems = {
+      items: Array.from({ length: 15 }, (_, idx) => ({
+        icon: "fas fa-code",
+        title: `Project Number ${idx + 1}`,
+        description: `Description ${idx + 1}`,
+        delay: "0.1s",
+      })),
+    };
+
+    render(<Projects data={manyItems} dict={mockDict} />);
+    expect(screen.getAllByTestId("project-card-tilt")).toHaveLength(12);
+
+    const toggleBtn = screen.getByTestId("projects-toggle-more");
+    expect(toggleBtn).toHaveTextContent(/Show More \(3 remaining\)/i);
+
+    fireEvent.click(toggleBtn);
+    expect(screen.getAllByTestId("project-card-tilt")).toHaveLength(15);
+    expect(toggleBtn).toHaveTextContent(/Show Less/i);
+  });
+
+  it("should respect defaultCategory prop and label GitHub/Play Store featured badges accurately", () => {
+    const items = {
+      items: [
+        {
+          icon: "fas fa-code",
+          title: "automated-build-android",
+          description: "CI/CD template",
+          delay: "0.1s",
+          url: "https://github.com/amirisback/automated-build-android-app-with-github-action",
+          badge: "Android CI/CD",
+          featured: true,
+        },
+        {
+          icon: "fab fa-android",
+          title: "KoinWorks",
+          description: "Fintech app",
+          delay: "0.2s",
+          url: "https://play.google.com/store/apps/details?id=com.koinworks",
+          badge: "Fintech App",
+          featured: true,
+        },
+        {
+          icon: "fas fa-globe",
+          title: "Web Template",
+          description: "Template site",
+          delay: "0.3s",
+          badge: "Jenis Website",
+        },
+      ],
+    };
+
+    render(<Projects data={items} dict={mockDict} defaultCategory="android" />);
+    expect(screen.getByRole("heading", { name: "automated-build-android" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "KoinWorks" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Web Template" })).not.toBeInTheDocument();
+    expect(screen.getByText("GitHub")).toBeInTheDocument();
+    expect(screen.getByText("Play Store")).toBeInTheDocument();
   });
 });

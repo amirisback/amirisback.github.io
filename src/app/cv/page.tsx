@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { getDictionary } from "@/lib/dictionaries";
 import { getCurrentDictionary } from "@/lib/i18n-server";
-import { seoConfig } from "@/lib/seo";
+import { generateProfilePageJsonLd, seoConfig } from "@/lib/seo";
 import { CvView } from "./cv-view";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const description =
     locale === "id"
-      ? "Resume dan Curriculum Vitae profesional Muhammad Faisal Amir. Software Engineer berpengalaman 7+ tahun dalam ekosistem Android Native (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
-      : "Professional Curriculum Vitae & Resume of Muhammad Faisal Amir. Software Engineer with 7+ years of experience in Native Android (Kotlin, Jetpack Compose) & Modern Web (Next.js, TypeScript).";
+      ? "Resume dan Curriculum Vitae Muhammad Faisal Amir. Android Programmer dengan 5+ tahun pengalaman full-time (sejak 2019) di Kotlin, Jetpack Compose, Clean Architecture, dan 1.150+ GitHub stars."
+      : "Curriculum Vitae & Resume of Muhammad Faisal Amir. Android Programmer with 5+ years full-time experience (building Android since 2019), Kotlin, Jetpack Compose, Clean Architecture, and 1,150+ GitHub stars.";
 
   return {
     title,
@@ -47,7 +48,26 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CvPage() {
-  const { locale, dict } = await getCurrentDictionary();
+  const [{ locale, dict }, idDict, enDict] = await Promise.all([
+    getCurrentDictionary(),
+    getDictionary("id"),
+    getDictionary("en"),
+  ]);
+  const profileJsonLd = generateProfilePageJsonLd(locale);
 
-  return <CvView initialLocale={locale} dict={dict} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profileJsonLd),
+        }}
+      />
+      <CvView
+        initialLocale={locale}
+        dict={dict}
+        dictionaries={{ id: idDict, en: enDict }}
+      />
+    </>
+  );
 }

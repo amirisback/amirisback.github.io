@@ -33,6 +33,7 @@
     "project": "Proyek",
     "experience": "Pengalaman",
     "blog": "Medium",
+    "cv": "CV",
     "cms": "CMS"
   },
   "hero": {
@@ -46,12 +47,41 @@
     "sectionTitle": "Proyek Pilihan",
     "viewProject": "Lihat Proyek",
     "flagshipBadge": "Portofolio Utama",
-    "flagshipSubtitle": "4 proyek web pilihan dengan arsitektur interaktif dan kapabilitas komputasi modern.",
+    "flagshipSubtitle": "4 proyek unggulan Android & Kotlin mencakup otomasi CI/CD, library open-source, dan aplikasi fintech produksi.",
     "allProjectsTitle": "Pustaka Proyek & Karya Lainnya",
     "allProjectsSubtitle": "Eksplorasi aplikasi web, pustaka Android modular, dan kontribusi open source.",
     "catalogLabel": "Katalog & Arsip",
     "liveDemo": "Live Demo",
-    "visitApp": "Kunjungi Website"
+    "visitApp": "Kunjungi Website",
+    "viewDetails": "Detail Proyek",
+    "searchPlaceholder": "Cari proyek, teknologi, atau kategori...",
+    "clearSearch": "Hapus pencarian",
+    "filterEmpty": "Tidak ada proyek yang cocok dengan filter atau pencarian ini.",
+    "resetFilters": "Reset Filter",
+    "showMore": "Tampilkan Lebih Banyak",
+    "showLess": "Tampilkan Lebih Sedikit",
+    "showingCount": "Menampilkan {shown} dari {total} proyek",
+    "remainingLabel": "tersisa",
+    "categories": {
+      "all": "Semua",
+      "featured": "Pilihan",
+      "web-apps": "Web App",
+      "templates": "Template Web",
+      "ecommerce": "E-Commerce",
+      "catalog": "Katalog",
+      "android": "Android",
+      "opensource": "Open Source"
+    },
+    "detail": {
+      "backToProjects": "Kembali ke Portofolio",
+      "overview": "Ringkasan Proyek",
+      "techStack": "Teknologi & Tag",
+      "category": "Kategori",
+      "links": "Tautan Proyek",
+      "visitLive": "Buka Live Demo",
+      "viewSource": "Lihat Source Code",
+      "relatedProjects": "Proyek Terkait"
+    }
   },
   "experience": {
     "sectionLabel": "Pengalaman Saya",
@@ -63,24 +93,25 @@
   "blog": {
     "sectionLabel": "Dari Blog",
     "sectionTitle": "Artikel Terbaru",
-    "readMore": "Baca Selengkapnya"
+    "readMore": "Baca Selengkapnya",
+    "platformLabel": "Medium"
   },
   "about": {
     "sectionLabel": "Pelajari Tentang Saya",
     "sectionTitle": "Informasi & Arsitektur Rekayasa",
-    "description": "Saya adalah seorang Software Engineer dengan pengalaman lebih dari 7 tahun dalam mengembangkan aplikasi native Android dan solusi web modern. Keahlian teknis saya berfokus pada pengembangan native Android dengan Kotlin dan Jetpack Compose, serta teknologi web modern termasuk Next.js, TypeScript, dan Tailwind CSS.\n\nSepanjang perjalanan karier saya di berbagai platform fintech, e-commerce, dan kesehatan digital, serta mengelola alat open-source dalam ekosistem Frogo, saya berfokus pada arsitektur yang bersih, basis kode modular, dan desain perangkat lunak yang mudah dikembangkan. Saya berkomitmen untuk memecahkan tantangan teknis yang kompleks dan membangun produk berkualitas tinggi serta terukur yang memberikan dampak berkelanjutan.",
+    "description": "Saya adalah Android Programmer dan Software Engineer dengan pengalaman kerja penuh waktu 5+ tahun (mengembangkan Android native sejak 2019) berfokus pada Kotlin, Jetpack Compose, dan Clean Architecture (MVVM/MVI), serta mendukung aplikasi web modern dengan Next.js dan TypeScript.\n\nSepanjang karier di platform fintech (KoinWorks), enterprise, media, dan kesehatan digital, serta mengelola ekosistem open-source Frogobox (1.150+ GitHub stars pada repo utama, 760+ followers, 160+ repo publik), saya berfokus pada basis kode modular, stabilitas >99,5% crash-free, dan pipeline CI/CD Android otomatis.",
     "exploreProjects": "Jelajahi Proyek Pilihan",
     "careerTimeline": "Linimasa Karier",
     "badges": {
-      "experience": "7+ Tahun Rekayasa",
-      "openSource": "Frogo Open Source",
-      "architecture": "Arsitektur Bersih"
+      "experience": "5+ Tahun Full-Time",
+      "openSource": "1.150+ GitHub Stars",
+      "architecture": "Android & Kotlin"
     },
     "metrics": {
-      "expYears": { "value": "7+", "label": "Tahun Pengalaman Rekayasa" },
-      "openSource": { "value": "30+", "label": "Modul & Tools Open Source" },
-      "enterpriseTier": { "value": "Enterprise", "label": "Skala Fintech & Kesehatan" },
-      "modernStack": { "value": "100%", "label": "Arsitektur Modern & Bersih" }
+      "expYears": { "value": "5+", "label": "Tahun Full-Time (Sejak 2019)" },
+      "openSource": { "value": "1.150+", "label": "GitHub Stars (Top 100 Repo)" },
+      "enterpriseTier": { "value": "160+", "label": "Repo Open-Source Publik" },
+      "modernStack": { "value": "99,5%+", "label": "Crash-Free (Fintech App)" }
     },
     "pillarsTitle": "Pilar Rekayasa & Keahlian Utama",
     "pillarsSubtitle": "Spesialisasi komprehensif mulai dari rekayasa mobile native hingga arsitektur web modern skala enterprise.",
@@ -108,9 +139,9 @@
     "statusDotLabel": "Status Langsung",
     "availability": "Tersedia untuk Proyek & Kolaborasi Teknis",
     "timezoneLabel": "Zona Waktu Operasional",
-    "location": "WIB / UTC+7 • Probolinggo, Jawa Timur, Indonesia",
-    "timezone": "WIB / UTC+7 • Probolinggo, Jawa Timur, Indonesia",
-    "profileTitle": "Senior Software Engineer & Open Source Architect",
+    "location": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Bersedia Relokasi",
+    "timezone": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Bersedia Relokasi",
+    "profileTitle": "Android Programmer & Senior Software Engineer",
     "profileSubtitle": "Spesialisasi dalam Native Android (Kotlin, Jetpack Compose) & Sistem Web Modern (Next.js, TypeScript).",
     "address": "Alamat",
     "phone": "Telepon",
@@ -160,13 +191,18 @@
     "submittedNotice": "Draf telah disiapkan di aplikasi email Anda.",
     "successTitle": "Draf Siap di Aplikasi Email!",
     "successDesc": "Pesan Anda telah diformat dan dibuka di aplikasi email default Anda. Jika tidak terbuka otomatis, kirimkan langsung ke faisalamircs@gmail.com.",
+    "directSuccessTitle": "Pesan Berhasil Terkirim!",
+    "directSuccessDesc": "Terima kasih sudah menghubungi. Pesan Anda telah diterima dan saya akan membalas secepatnya.",
+    "submitError": "Gagal mengirim pesan secara otomatis. Silakan coba lagi atau kirim via aplikasi email.",
+    "submitDirectButton": "Kirim Pesan",
+    "submittingDirectButton": "Mengirim Pesan...",
     "resetForm": "Tulis Pesan Lain",
     "errorRequired": "Bidang ini wajib diisi.",
     "errorEmailInvalid": "Harap masukkan format alamat email yang valid."
   },
   "metadata": {
-    "title": "Muhammad Faisal Amir — Software Engineer",
-    "description": "Portofolio Muhammad Faisal Amir, Software Engineer berpengalaman 7+ tahun di Native Android (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
+    "title": "Muhammad Faisal Amir — Android Programmer & Software Engineer",
+    "description": "Portofolio Muhammad Faisal Amir, Android Programmer dengan 5+ tahun pengalaman full-time (sejak 2019), Kotlin, Jetpack Compose, dan 1.150+ GitHub stars."
   },
   "error": {
     "notFound": "Halaman tidak ditemukan",

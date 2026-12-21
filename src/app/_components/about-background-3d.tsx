@@ -408,17 +408,56 @@ export function AboutBackground3D({
 
       ctx.globalAlpha = 1;
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && isRunning) {
         animationFrameId = requestAnimationFrame(render);
       }
     };
 
+    let isInView = true;
+    let isTabVisible = typeof document !== "undefined" ? !document.hidden : true;
+    let isRunning = isInView && isTabVisible;
+
+    const syncLoop = () => {
+      const shouldRun = isInView && isTabVisible && !prefersReducedMotion;
+      if (shouldRun && !isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(render);
+      } else if (!shouldRun && isRunning) {
+        isRunning = false;
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      syncLoop();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    let intersectionObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          isInView = entries[0]?.isIntersecting ?? true;
+          syncLoop();
+        },
+        { threshold: 0 }
+      );
+      intersectionObserver.observe(canvas);
+    }
+
     render();
 
     return () => {
+      isRunning = false;
       cancelAnimationFrame(animationFrameId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("mousemove", handlePointerMove);
       window.removeEventListener("mouseleave", handlePointerLeave);
+      if (intersectionObserver) {
+        intersectionObserver.disconnect();
+      }
       if (resizeObserver) {
         resizeObserver.disconnect();
       } else {

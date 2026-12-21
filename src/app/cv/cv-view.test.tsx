@@ -100,7 +100,7 @@ describe("CvView Component", () => {
     await waitFor(() => expect(idButton).toHaveAttribute("aria-pressed", "true"));
     expect(
       screen.getByText(
-        /Software Engineer yang berdedikasi dan berorientasi pada pencapaian/i
+        /Android Programmer & Software Engineer dengan 5\+ tahun pengalaman kerja penuh waktu/i
       )
     ).toBeInTheDocument();
 
@@ -109,7 +109,7 @@ describe("CvView Component", () => {
     await waitFor(() => expect(enButton).toHaveAttribute("aria-pressed", "true"));
     expect(
       screen.getByText(
-        /Accomplished and growth-oriented Software Engineer/i
+        /Android Programmer & Software Engineer with 5\+ years of full-time experience/i
       )
     ).toBeInTheDocument();
   });
@@ -124,6 +124,22 @@ describe("CvView Component", () => {
       "href",
       "/docs/cv/cv-muhammad-faisal-amir-en.pdf"
     );
+  });
+
+  it("switches both resume content and UI headings when dictionaries prop is provided", async () => {
+    const dictionaries = {
+      en: { cv: { ...mockDict.cv, summaryTitle: "Professional Summary", backToHome: "Back to Home" } },
+      id: { cv: { ...mockDict.cv, summaryTitle: "Ringkasan Profesional", backToHome: "Kembali ke Beranda" } },
+    };
+
+    render(<CvView initialLocale="en" dict={mockDict} dictionaries={dictionaries} />);
+    expect(screen.getByText("Professional Summary")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "ID" }));
+    await waitFor(() =>
+      expect(screen.getByText("Ringkasan Profesional")).toBeInTheDocument()
+    );
+    expect(screen.getByRole("link", { name: /Kembali ke Beranda/i })).toBeInTheDocument();
   });
 
   it("renders Back to Home link pointing to /", () => {

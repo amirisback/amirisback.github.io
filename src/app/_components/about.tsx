@@ -58,15 +58,15 @@ export function About({ data, dict }: AboutProps) {
   const descriptionText = dict.about.description || data.description;
 
   // Safe fallbacks for holographic badges
-  const badgeExp = dict.about.badges?.experience || "6+ Years Experience";
-  const badgeOpenSource = dict.about.badges?.openSource || "Frogo Open Source";
-  const badgeArchitecture = dict.about.badges?.architecture || "Clean Architecture";
+  const badgeExp = dict.about.badges?.experience || "5+ Years Full-Time";
+  const badgeOpenSource = dict.about.badges?.openSource || "1,150+ GitHub Stars";
+  const badgeArchitecture = dict.about.badges?.architecture || "Android & Kotlin";
 
   // Safe fallbacks for verified metrics
-  const metricExp = dict.about.metrics?.expYears || { value: "6+", label: "Years Experience" };
-  const metricOS = dict.about.metrics?.openSource || { value: "30+", label: "Open Source Repos" };
-  const metricTier = dict.about.metrics?.enterpriseTier || { value: "Enterprise", label: "Fintech & Health" };
-  const metricStack = dict.about.metrics?.modernStack || { value: "100%", label: "Clean Architecture" };
+  const metricExp = dict.about.metrics?.expYears || { value: "5+", label: "Years Full-Time (Since 2019)" };
+  const metricOS = dict.about.metrics?.openSource || { value: "1,150+", label: "GitHub Stars (Top 100 Repos)" };
+  const metricTier = dict.about.metrics?.enterpriseTier || { value: "160+", label: "Public Open-Source Repos" };
+  const metricStack = dict.about.metrics?.modernStack || { value: "99.5%+", label: "Crash-Free (Fintech App)" };
 
   const metricsList = [metricExp, metricOS, metricTier, metricStack];
 

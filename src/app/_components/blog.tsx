@@ -8,7 +8,7 @@ interface BlogPost {
   author: string;
   category: string;
   date: string;
-  comments: number;
+  comments?: number;
   excerpt: string;
   url: string;
   delay: string;
@@ -23,6 +23,7 @@ interface BlogProps {
       sectionLabel: string;
       sectionTitle: string;
       readMore: string;
+      platformLabel?: string;
     };
   };
 }
@@ -74,14 +75,14 @@ export function Blog({ data, dict }: BlogProps) {
 
         {/* Blog Post List */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {data.posts.map((post, idx) => (
+          {data.posts.map((post) => (
             <ScrollReveal
-              key={idx}
+              key={post.url || post.title}
               delay={post.delay}
               direction="up"
               className="h-full"
             >
-              <div className="h-full flex flex-col md:flex-row bg-white/90 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200/60 dark:border-zinc-800/40 shadow-sm hover:shadow-2xl hover:shadow-cyan-500/5 hover:-translate-y-2 transition-all duration-500 rounded-2xl overflow-hidden group">
+              <article className="h-full flex flex-col md:flex-row bg-white/90 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200/60 dark:border-zinc-800/40 shadow-sm hover:shadow-2xl hover:shadow-cyan-500/5 hover:-translate-y-2 transition-all duration-500 rounded-2xl overflow-hidden group">
                 {/* Image Section */}
                 <div className="relative w-full md:w-48 h-48 md:h-auto shrink-0 overflow-hidden">
                   <Image
@@ -101,16 +102,20 @@ export function Blog({ data, dict }: BlogProps) {
                     {/* Meta Info */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
                       <span className="flex items-center">
-                        <i className="far fa-user mr-1 text-cyan-500 dark:text-cyan-400" />
+                        <i className="far fa-user mr-1 text-cyan-500 dark:text-cyan-400" aria-hidden="true" />
                         {post.author}
                       </span>
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500/10 to-violet-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 dark:border-cyan-400/20">
-                        <i className="far fa-list-alt mr-1" />
+                        <i className="far fa-list-alt mr-1" aria-hidden="true" />
                         {post.category}
                       </span>
                       <span className="flex items-center">
-                        <i className="far fa-calendar-alt mr-1 text-cyan-500 dark:text-cyan-400" />
+                        <i className="far fa-calendar-alt mr-1 text-cyan-500 dark:text-cyan-400" aria-hidden="true" />
                         {post.date}
+                      </span>
+                      <span className="inline-flex items-center text-zinc-500 dark:text-zinc-400">
+                        <i className="fab fa-medium mr-1" aria-hidden="true" />
+                        {dict.blog.platformLabel || "Medium"}
                       </span>
                     </div>
 
@@ -134,11 +139,11 @@ export function Blog({ data, dict }: BlogProps) {
                       className="inline-flex items-center text-sm font-semibold section-label hover:gap-2 transition-all duration-300 cursor-pointer group/btn"
                     >
                       <span>{dict.blog.readMore}</span>
-                      <i className="fas fa-angle-right ml-2 text-xs transition-transform group-hover/btn:translate-x-1" />
+                      <i className="fas fa-angle-right ml-2 text-xs transition-transform group-hover/btn:translate-x-1" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
-              </div>
+              </article>
             </ScrollReveal>
           ))}
         </div>

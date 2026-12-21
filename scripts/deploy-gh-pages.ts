@@ -8,8 +8,13 @@ const routePath = path.join(rootDir, "src/app/api/content/route.ts");
 const routeTestPath = path.join(rootDir, "src/app/api/content/route.test.ts");
 const routeTestBackupPath = path.join(rootDir, "src/app/api/content/route.test.ts.bak");
 const i18nActionsPath = path.join(rootDir, "src/lib/i18n-actions.ts");
+const buildOnly = process.argv.includes("--build-only");
 
-console.log("🚀 Starting Static Export Build for GitHub Pages...");
+console.log(
+  buildOnly
+    ? "🚀 Starting Static Export Build (--build-only)..."
+    : "🚀 Starting Static Export Build for GitHub Pages..."
+);
 
 // 1. Backup original files
 const routeOriginal = fs.readFileSync(routePath, "utf-8");
@@ -71,10 +76,19 @@ export async function setLocaleAction(locale: Locale) {
     },
   });
 
-  // 4. Ensure .nojekyll exists in out/
+  // 4. Exclude server-only CMS dashboard from static GitHub Pages output
+  for (const cmsArtifact of ["cms", "cms.html", "cms.txt"]) {
+    const targetPath = path.join(outDir, cmsArtifact);
+    if (fs.existsSync(targetPath)) {
+      fs.rmSync(targetPath, { recursive: true, force: true });
+      console.log(`🧹 Excluded static artifact: out/${cmsArtifact}`);
+    }
+  }
+
+  // 5. Ensure .nojekyll exists in out/
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "", "utf-8");
 
-  // 5. Ensure 404.html exists in out/
+  // 6. Ensure 404.html exists in out/
   const notFoundPath = path.join(outDir, "_not-found.html");
   const fallback404Path = path.join(outDir, "404.html");
   if (fs.existsSync(notFoundPath) && !fs.existsSync(fallback404Path)) {
@@ -92,7 +106,12 @@ export async function setLocaleAction(locale: Locale) {
   console.log("🔄 Restored source files to original dynamic state.");
 }
 
-// 6. Deploy to gh-pages branch
+if (buildOnly) {
+  console.log("ℹ️ Skipping gh-pages push (--build-only enabled).");
+  process.exit(0);
+}
+
+// 7. Deploy to gh-pages branch
 console.log("🚀 Deploying ./out to gh-pages branch...");
 const worktreeDir = path.join(rootDir, ".gh-pages-worktree");
 

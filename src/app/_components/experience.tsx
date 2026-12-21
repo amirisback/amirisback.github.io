@@ -59,7 +59,7 @@ function formatExperienceLocation(locStr: string, lang?: string): string {
 
 export function Experience({ data, dict, currentLang }: ExperienceProps) {
   return (
-    <section id="experience" className="relative py-24 bg-white dark:bg-zinc-950 overflow-hidden" data-testid="experience">
+    <section id="experience" className="relative py-24 bg-slate-50 dark:bg-zinc-950/50 overflow-hidden" data-testid="experience">
       {/* Architectural coordinate dot matrix pattern with smooth radial falloff */}
       <div
         className="pointer-events-none absolute inset-0 select-none text-zinc-900/[0.04] dark:text-white/[0.035]"

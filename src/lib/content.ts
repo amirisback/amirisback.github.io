@@ -74,7 +74,7 @@ export interface PortfolioData {
       author: string;
       category: string;
       date: string;
-      comments: number;
+      comments?: number;
       excerpt: string;
       url: string;
       delay: string;

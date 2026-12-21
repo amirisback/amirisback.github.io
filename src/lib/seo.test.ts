@@ -5,6 +5,8 @@ import {
   generateTwitterMetadata,
   generateWebsiteJsonLd,
   generatePersonJsonLd,
+  generateProfilePageJsonLd,
+  generateProjectJsonLd,
   generatePageSeo,
   seoConfig,
 } from "./seo";
@@ -285,5 +287,38 @@ describe("seoConfig", () => {
   it("should have siteUrl as a valid URL string", () => {
     expect(typeof seoConfig.siteUrl).toBe("string");
     expect(seoConfig.siteUrl).toMatch(/^https?:\/\//);
+  });
+});
+
+describe("generateProfilePageJsonLd & generateProjectJsonLd", () => {
+  it("builds ProfilePage JSON-LD with Person mainEntity", () => {
+    const schema = generateProfilePageJsonLd("en");
+    expect(schema["@type"]).toBe("ProfilePage");
+    expect(schema.url).toBe(`${seoConfig.siteUrl}/cv`);
+    expect(schema.inLanguage).toBe("en-US");
+    expect(schema.mainEntity["@type"]).toBe("Person");
+  });
+
+  it("builds SoftwareSourceCode when githubUrl exists and CreativeWork otherwise", () => {
+    const repoSchema = generateProjectJsonLd({
+      slug: "demo-app",
+      title: "Demo App",
+      description: "Desc",
+      githubUrl: "https://github.com/amirisback/demo-app",
+      image: "/img/projects/demo.webp",
+      tags: ["Next.js", "TypeScript"],
+    });
+    expect(repoSchema["@type"]).toBe("SoftwareSourceCode");
+    expect(repoSchema.codeRepository).toBe("https://github.com/amirisback/demo-app");
+    expect(repoSchema.image).toBe(`${seoConfig.siteUrl}/img/projects/demo.webp`);
+
+    const workSchema = generateProjectJsonLd({
+      slug: "web-app",
+      title: "Web App",
+      description: "Desc",
+      image: "https://example.com/img.png",
+    });
+    expect(workSchema["@type"]).toBe("CreativeWork");
+    expect(workSchema.image).toBe("https://example.com/img.png");
   });
 });

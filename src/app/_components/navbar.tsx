@@ -18,6 +18,7 @@ interface NavbarProps {
       project: string;
       experience: string;
       blog: string;
+      cv?: string;
       language: string;
     };
   };
@@ -161,6 +162,19 @@ export function Navbar({ brand, links, dict, currentLang, onLocaleChange }: Navb
                 : "border-white/20"
             }`}
           >
+            {/* Direct CV Link */}
+            <Link
+              href="/cv"
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-md border transition-all duration-200 ${
+                isSticky
+                  ? "border-cyan-500/40 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500 hover:text-white"
+                  : "border-white/25 text-white hover:bg-white/15"
+              }`}
+            >
+              <i className="fas fa-file-lines text-[11px]" aria-hidden="true" />
+              <span>{dict.nav.cv || "CV"}</span>
+            </Link>
+
             {/* Theme Toggle */}
             <ThemeToggle isSticky={isSticky} />
 
@@ -273,6 +287,14 @@ export function Navbar({ brand, links, dict, currentLang, onLocaleChange }: Navb
               <span>{getLinkLabel(link.href, link.label)}</span>
             </a>
           ))}
+          <Link
+            href="/cv"
+            onClick={() => setIsOpen(false)}
+            className="group flex items-center gap-3 text-base font-semibold py-2 pl-4 text-cyan-600 dark:text-cyan-400 hover:translate-x-1 transition-transform duration-200 motion-reduce:transition-none border-t border-zinc-200/60 dark:border-zinc-800/60 pt-4 mt-1"
+          >
+            <i className="fas fa-file-lines text-xs w-4 text-center shrink-0" aria-hidden="true" />
+            <span>{dict.nav.cv || "CV"}</span>
+          </Link>
         </div>
       )}
     </nav>

@@ -71,8 +71,12 @@ describe("Home Page Component", () => {
     expect(screen.getByTestId("mock-navbar")).toBeInTheDocument();
     expect(screen.getByTestId("mock-hero")).toBeInTheDocument();
     expect(screen.getByTestId("mock-about")).toBeInTheDocument();
-    expect(screen.getByTestId("mock-projects")).toBeInTheDocument();
     expect(screen.getByTestId("mock-experience")).toBeInTheDocument();
+    expect(screen.getByTestId("mock-projects")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("mock-experience").compareDocumentPosition(screen.getByTestId("mock-projects")) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
     expect(screen.getByTestId("mock-blog")).toBeInTheDocument();
     expect(screen.getByTestId("mock-contact")).toBeInTheDocument();
     expect(screen.getByTestId("mock-footer")).toBeInTheDocument();

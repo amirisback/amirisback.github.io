@@ -82,6 +82,11 @@ export interface ContactProps {
       submittedNotice?: string;
       successTitle?: string;
       successDesc?: string;
+      directSuccessTitle?: string;
+      directSuccessDesc?: string;
+      submitError?: string;
+      submitDirectButton?: string;
+      submittingDirectButton?: string;
       resetForm?: string;
       errorRequired?: string;
       errorEmailInvalid?: string;
@@ -90,18 +95,30 @@ export interface ContactProps {
   };
 }
 
+function openMailClient(mailtoUrl: string): void {
+  if (typeof window !== "undefined") {
+    window.location.href = mailtoUrl;
+  }
+}
+
 export function Contact({ data, dict }: ContactProps) {
   const contactDict = dict.contact || {};
 
   // Interactive Form State
+  const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || "";
+  const hasDirectDelivery = web3FormsKey.length > 0;
+
   const [selectedTopic, setSelectedTopic] = useState<"project" | "career" | "advisory" | "chat">("project");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState("");
 
   // Validation & Submission States
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [deliveryMode, setDeliveryMode] = useState<"direct" | "mailto">("mailto");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -191,14 +208,55 @@ export function Contact({ data, dict }: ContactProps) {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Handle Form Submission
-  const handleSubmit = (e: React.FormEvent) => {
+  // Handle Form Submission (supports Web3Forms serverless delivery when configured, mailto fallback otherwise)
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (botcheck) return;
     if (!validateForm()) return;
 
+    setSubmitError(null);
     setIsSubmitting(true);
 
     const activeTopicLabel = topicLabels[selectedTopic];
+
+    if (hasDirectDelivery) {
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name: name.trim(),
+            email: email.trim(),
+            subject: subject.trim(),
+            topic: activeTopicLabel,
+            message: message.trim(),
+            botcheck: false,
+          }),
+        });
+
+        const payload = (await res.json()) as { success?: boolean; message?: string };
+        if (!res.ok || !payload.success) {
+          throw new Error(payload.message || "Submission failed");
+        }
+
+        setDeliveryMode("direct");
+        setIsSubmitted(true);
+        setIsSubmitting(false);
+        return;
+      } catch {
+        setSubmitError(
+          contactDict.submitError ||
+            "Failed to send message automatically. Please try again or use your email client."
+        );
+        setIsSubmitting(false);
+        return;
+      }
+    }
+
     const emailBody = [
       `Name: ${name.trim()}`,
       `Email: ${email.trim()}`,
@@ -213,10 +271,9 @@ export function Contact({ data, dict }: ContactProps) {
     )}&body=${encodeURIComponent(emailBody)}`;
 
     // Trigger user mail client safely
-    if (typeof window !== "undefined") {
-      window.location.href = mailtoUrl;
-    }
+    openMailClient(mailtoUrl);
 
+    setDeliveryMode("mailto");
     setIsSubmitting(false);
     setIsSubmitted(true);
   };
@@ -227,7 +284,9 @@ export function Contact({ data, dict }: ContactProps) {
     setEmail("");
     setSubject("");
     setMessage("");
+    setBotcheck("");
     setErrors({});
+    setSubmitError(null);
     setIsSubmitted(false);
   };
 
@@ -498,12 +557,17 @@ export function Contact({ data, dict }: ContactProps) {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg text-emerald-800 dark:text-emerald-200">
-                      {contactDict.successTitle || "Draft Prepared in Mail Client!"}
+                      {deliveryMode === "direct"
+                        ? contactDict.directSuccessTitle || "Message Sent Successfully!"
+                        : contactDict.successTitle || "Draft Prepared in Mail Client!"}
                     </h4>
                     <p className="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 mt-1.5 max-w-md mx-auto leading-relaxed">
-                      {contactDict.successDesc ||
-                        contactDict.submittedNotice ||
-                        "Your message has been formatted and opened in your email application. If it didn't open automatically, send directly to faisalamircs@gmail.com."}
+                      {deliveryMode === "direct"
+                        ? contactDict.directSuccessDesc ||
+                          "Thanks for reaching out. Your message has been received and I will reply as soon as possible."
+                        : contactDict.successDesc ||
+                          contactDict.submittedNotice ||
+                          "Your message has been formatted and opened in your email application. If it didn't open automatically, send directly to faisalamircs@gmail.com."}
                     </p>
                   </div>
                   <button
@@ -517,6 +581,18 @@ export function Contact({ data, dict }: ContactProps) {
                 </div>
               ) : (
                 <form noValidate onSubmit={handleSubmit} className="space-y-5" data-testid="contact-form">
+                  {/* Anti-spam honeypot field */}
+                  <input
+                    type="text"
+                    name="botcheck"
+                    value={botcheck}
+                    onChange={(e) => setBotcheck(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
                   {/* Topic Selector Chips */}
                   <div>
                     <label className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2 block">
@@ -723,6 +799,17 @@ export function Contact({ data, dict }: ContactProps) {
                     )}
                   </div>
 
+                  {/* Submit Error Banner */}
+                  {submitError && (
+                    <div
+                      role="alert"
+                      data-testid="contact-submit-error"
+                      className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs sm:text-sm text-rose-600 dark:text-rose-400"
+                    >
+                      {submitError}
+                    </div>
+                  )}
+
                   {/* Submit Button */}
                   <div className="pt-2">
                     <button
@@ -734,8 +821,12 @@ export function Contact({ data, dict }: ContactProps) {
                       <i className="fas fa-paper-plane text-xs" aria-hidden="true" />
                       <span>
                         {isSubmitting
-                          ? contactDict.submittingButton || "Launching Mail Client..."
-                          : contactDict.submitButton || "Send Message via Mail Client"}
+                          ? hasDirectDelivery
+                            ? contactDict.submittingDirectButton || "Sending Message..."
+                            : contactDict.submittingButton || "Launching Mail Client..."
+                          : hasDirectDelivery
+                            ? contactDict.submitDirectButton || "Send Message"
+                            : contactDict.submitButton || "Send Message via Mail Client"}
                       </span>
                     </button>
                   </div>

@@ -1,43 +1,52 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { cvData, type CvContentLocale } from "./cv-data";
 import { setLocaleAction } from "@/lib/i18n-actions";
 import type { Locale } from "@/i18n/config";
 
+interface CvDictSection {
+  title?: string;
+  subtitle?: string;
+  backToHome?: string;
+  printCv?: string;
+  downloadPdf?: string;
+  downloadEnPdf?: string;
+  downloadIdPdf?: string;
+  printTip?: string;
+  language?: string;
+  summaryTitle?: string;
+  skillsTitle?: string;
+  experienceTitle?: string;
+  projectsTitle?: string;
+  educationTitle?: string;
+  languagesTitle?: string;
+  present?: string;
+}
+
 interface CvViewProps {
   initialLocale: Locale;
   dict: {
-    cv?: {
-      title?: string;
-      subtitle?: string;
-      backToHome?: string;
-      printCv?: string;
-      downloadPdf?: string;
-      downloadEnPdf?: string;
-      downloadIdPdf?: string;
-      printTip?: string;
-      language?: string;
-      summaryTitle?: string;
-      skillsTitle?: string;
-      experienceTitle?: string;
-      projectsTitle?: string;
-      educationTitle?: string;
-      languagesTitle?: string;
-      present?: string;
-    };
+    cv?: CvDictSection;
   };
+  dictionaries?: Partial<Record<Locale, { cv?: CvDictSection }>>;
 }
 
-export function CvView({ initialLocale, dict }: CvViewProps) {
+export function CvView({ initialLocale, dict, dictionaries }: CvViewProps) {
   const [currentLocale, setCurrentLocale] = useState<Locale>(
     initialLocale === "en" ? "en" : "id"
   );
   const [, startTransition] = useTransition();
 
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = currentLocale;
+    }
+  }, [currentLocale]);
+
   const activeLocaleData: CvContentLocale = cvData[currentLocale];
-  const cvDict = dict.cv || {};
+  const cvDict = dictionaries?.[currentLocale]?.cv || dict.cv || {};
 
   const handleLanguageSwitch = (newLocale: Locale) => {
     setCurrentLocale(newLocale);

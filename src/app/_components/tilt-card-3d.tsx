@@ -27,28 +27,12 @@ export function TiltCard3D({
   disabled = false,
   className = "",
   style,
+  "data-testid": dataTestId = "tilt-card-3d",
   ...restProps
 }: TiltCard3DProps): React.JSX.Element {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [tiltStyle, setTiltStyle] = useState<{
-    transform: string;
-    transition: string;
-  }>({
-    transform: `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`,
-    transition: "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
-  });
-
-  const [glarePosition, setGlarePosition] = useState<{
-    x: number;
-    y: number;
-    opacity: number;
-    angle: number;
-  }>({
-    x: 50,
-    y: 50,
-    opacity: 0,
-    angle: 0,
-  });
+  const prismaticRef = useRef<HTMLDivElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
 
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
     if (typeof window !== "undefined" && window.matchMedia) {
@@ -87,47 +71,42 @@ export function TiltCard3D({
       const xPct = (mouseX / width) * 100;
       const yPct = (mouseY / height) * 100;
 
-      // Normalization from -1 to 1
       const normalizedX = (mouseX / width - 0.5) * 2;
       const normalizedY = (mouseY / height - 0.5) * 2;
 
-      // Calculate tilt angles (rotateX is driven by Y coordinate, rotateY by X coordinate)
       const rotateX = -normalizedY * maxTilt;
       const rotateY = normalizedX * maxTilt;
-
-      // Calculate virtual light angle for prismatic sheen
       const angle = Math.atan2(normalizedY, normalizedX) * (180 / Math.PI) + 180;
 
-      setTiltStyle({
-        transform: `perspective(${perspective}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`,
-        transition: "transform 0.1s ease-out",
-      });
+      // Direct DOM mutation avoids React re-renders on every pointermove event
+      containerRef.current.style.transform = `perspective(${perspective}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+      containerRef.current.style.transition = "transform 0.1s ease-out";
 
-      if (glare || prismatic) {
-        setGlarePosition({
-          x: xPct,
-          y: yPct,
-          opacity: glareMaxOpacity,
-          angle,
-        });
+      if (prismatic && prismaticRef.current) {
+        prismaticRef.current.style.opacity = glareMaxOpacity > 0 ? "0.7" : "0";
+        prismaticRef.current.style.background = `conic-gradient(from ${angle.toFixed(1)}deg at 50% 50%, rgba(34, 211, 238, 0.7), rgba(99, 102, 241, 0.7), rgba(192, 132, 252, 0.7), rgba(34, 211, 238, 0.7))`;
+      }
+
+      if (glare && glareRef.current) {
+        glareRef.current.style.opacity = String(glareMaxOpacity);
+        glareRef.current.style.background = `radial-gradient(circle at ${xPct}% ${yPct}%, rgba(255, 255, 255, 0.35) 0%, rgba(34, 211, 238, 0.15) 30%, transparent 70%)`;
       }
     },
     [disabled, prefersReducedMotion, maxTilt, perspective, scale, glare, glareMaxOpacity, prismatic]
   );
 
   const handlePointerLeave = useCallback(() => {
-    if (disabled || prefersReducedMotion) return;
+    if (disabled || prefersReducedMotion || !containerRef.current) return;
 
-    setTiltStyle({
-      transform: `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`,
-      transition: "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
-    });
+    containerRef.current.style.transform = `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    containerRef.current.style.transition = "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)";
 
-    if (glare || prismatic) {
-      setGlarePosition((prev) => ({
-        ...prev,
-        opacity: 0,
-      }));
+    if (prismatic && prismaticRef.current) {
+      prismaticRef.current.style.opacity = "0";
+    }
+
+    if (glare && glareRef.current) {
+      glareRef.current.style.opacity = "0";
     }
   }, [disabled, prefersReducedMotion, perspective, glare, prismatic]);
 
@@ -140,20 +119,27 @@ export function TiltCard3D({
       onPointerLeave={handlePointerLeave}
       className={`relative [transform-style:preserve-3d] ${className}`}
       style={{
-        ...(isMotionDisabled ? {} : { transform: tiltStyle.transform, transition: tiltStyle.transition }),
+        ...(isMotionDisabled
+          ? {}
+          : {
+              transform: `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`,
+              transition: "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
+            }),
         ...style,
       }}
-      data-testid={restProps["data-testid"] || "tilt-card-3d"}
+      data-testid={dataTestId}
       {...restProps}
     >
       {/* Prismatic Holographic Rim Light */}
       {prismatic && !isMotionDisabled && (
         <div
+          ref={prismaticRef}
           data-testid="tilt-prismatic"
           className="pointer-events-none absolute -inset-[1.5px] z-20 rounded-[inherit] transition-opacity duration-300"
           style={{
-            opacity: glarePosition.opacity > 0 ? 0.7 : 0,
-            background: `conic-gradient(from ${glarePosition.angle.toFixed(1)}deg at 50% 50%, rgba(34, 211, 238, 0.7), rgba(99, 102, 241, 0.7), rgba(192, 132, 252, 0.7), rgba(34, 211, 238, 0.7))`,
+            opacity: 0,
+            background:
+              "conic-gradient(from 0deg at 50% 50%, rgba(34, 211, 238, 0.7), rgba(99, 102, 241, 0.7), rgba(192, 132, 252, 0.7), rgba(34, 211, 238, 0.7))",
             WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
             WebkitMaskComposite: "xor",
             maskComposite: "exclude",
@@ -167,11 +153,13 @@ export function TiltCard3D({
 
       {glare && !isMotionDisabled && (
         <div
+          ref={glareRef}
           data-testid="tilt-glare"
           className="pointer-events-none absolute inset-0 z-30 rounded-[inherit] overflow-hidden transition-opacity duration-300"
           style={{
-            opacity: glarePosition.opacity,
-            background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(255, 255, 255, 0.35) 0%, rgba(34, 211, 238, 0.15) 30%, transparent 70%)`,
+            opacity: 0,
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(34, 211, 238, 0.15) 30%, transparent 70%)",
           }}
           aria-hidden="true"
         />

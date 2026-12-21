@@ -106,7 +106,7 @@ export function generatePersonJsonLd() {
     "@type": "Person",
     name: seoConfig.siteName,
     url: seoConfig.siteUrl,
-    image: `${seoConfig.siteUrl}/img/hero.png`,
+    image: `${seoConfig.siteUrl}/img/hero.webp`,
     jobTitle: "Software Engineer",
     description:
       "Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript).",
@@ -118,6 +118,65 @@ export function generatePersonJsonLd() {
       "https://www.instagram.com/faisalamircs/",
       "https://www.youtube.com/channel/UCl6r1ZXaZNY1ED0rd1rtJxg",
     ],
+  };
+}
+
+/**
+ * Generate JSON-LD structured data for a ProfilePage (CV / Resume)
+ */
+export function generateProfilePageJsonLd(locale: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: `Curriculum Vitae — ${seoConfig.siteName}`,
+    url: `${seoConfig.siteUrl}/cv`,
+    inLanguage: locale === "id" ? "id-ID" : "en-US",
+    mainEntity: generatePersonJsonLd(),
+  };
+}
+
+/**
+ * Generate JSON-LD structured data for a Project / Case Study page
+ */
+export function generateProjectJsonLd({
+  slug,
+  title,
+  description,
+  url,
+  githubUrl,
+  image,
+  tags,
+}: {
+  slug: string;
+  title: string;
+  description: string;
+  url?: string;
+  githubUrl?: string;
+  image?: string;
+  tags?: string[];
+}) {
+  const canonicalUrl = `${seoConfig.siteUrl}/projects/${slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": githubUrl ? "SoftwareSourceCode" : "CreativeWork",
+    name: title,
+    description,
+    url: url || canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    ...(githubUrl ? { codeRepository: githubUrl } : {}),
+    ...(image
+      ? {
+          image: image.startsWith("http")
+            ? image
+            : `${seoConfig.siteUrl}${image.startsWith("/") ? image : `/${image}`}`,
+        }
+      : {}),
+    ...(tags && tags.length > 0 ? { keywords: tags.join(", ") } : {}),
+    author: {
+      "@type": "Person",
+      name: seoConfig.siteName,
+      url: seoConfig.siteUrl,
+    },
   };
 }
 

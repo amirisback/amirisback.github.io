@@ -386,4 +386,52 @@ describe("Contact Component", () => {
     expect(screen.getByTestId("contact-subject-input")).not.toHaveAttribute("aria-invalid", "true");
     expect(screen.getByTestId("contact-message-input")).not.toHaveAttribute("aria-invalid", "true");
   });
+
+  it("submits directly via Web3Forms when NEXT_PUBLIC_WEB3FORMS_KEY is configured and handles errors", async () => {
+    const prevKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY = "test-access-key";
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ success: true }),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: false,
+        json: async () => ({ success: false, message: "Rate limited" }),
+      } as Response);
+
+    try {
+      render(<Contact data={mockData} dict={mockDictEn} />);
+
+      fireEvent.change(screen.getByTestId("contact-name-input"), { target: { value: "Alice" } });
+      fireEvent.change(screen.getByTestId("contact-email-input"), { target: { value: "alice@example.com" } });
+      fireEvent.change(screen.getByTestId("contact-subject-input"), { target: { value: "Hello" } });
+      fireEvent.change(screen.getByTestId("contact-message-input"), { target: { value: "Let's talk" } });
+      fireEvent.click(screen.getByTestId("contact-submit-btn"));
+
+      expect(await screen.findByText("Message Sent Successfully!")).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledWith(
+        "https://api.web3forms.com/submit",
+        expect.objectContaining({ method: "POST" })
+      );
+
+      // Reset and test error path
+      fireEvent.click(screen.getByRole("button", { name: /Write Another Message/i }));
+      fireEvent.change(screen.getByTestId("contact-name-input"), { target: { value: "Bob" } });
+      fireEvent.change(screen.getByTestId("contact-email-input"), { target: { value: "bob@example.com" } });
+      fireEvent.change(screen.getByTestId("contact-subject-input"), { target: { value: "Retry" } });
+      fireEvent.change(screen.getByTestId("contact-message-input"), { target: { value: "Testing error" } });
+      fireEvent.click(screen.getByTestId("contact-submit-btn"));
+
+      expect(await screen.findByTestId("contact-submit-error")).toBeInTheDocument();
+    } finally {
+      if (prevKey === undefined) {
+        delete process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+      } else {
+        process.env.NEXT_PUBLIC_WEB3FORMS_KEY = prevKey;
+      }
+    }
+  });
 });

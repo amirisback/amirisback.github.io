@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Muhammad Faisal Amir — Software Engineer",
+    "title": "Muhammad Faisal Amir — Android Programmer & Software Engineer",
     "keywords": "Muhammad Faisal Amir, Software Engineer, Android Developer, Kotlin, Jetpack Compose, Next.js, TypeScript, Frogo SDK",
-    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 7+ years of experience building Native Android apps and Modern Web solutions.",
+    "description": "Portfolio of Muhammad Faisal Amir, Android Programmer with 5+ years full-time experience (building Android apps since 2019), Kotlin, Jetpack Compose, and 1,150+ GitHub stars.",
     "favicon": "https://avatars.githubusercontent.com/u/24654871?v=4"
   },
   "navbar": {
@@ -17,12 +17,12 @@
         "label": "About"
       },
       {
-        "href": "#service",
-        "label": "Project"
-      },
-      {
         "href": "#experience",
         "label": "Experience"
+      },
+      {
+        "href": "#service",
+        "label": "Project"
       },
       {
         "href": "#blog",
@@ -38,9 +38,11 @@
     "greeting": "I'm",
     "name": "Muhammad Faisal Amir",
     "typedTexts": [
+      "Android Programmer",
+      "Kotlin & Jetpack Compose Dev",
       "Software Engineer"
     ],
-    "heroImage": "img/hero.png",
+    "heroImage": "img/hero.webp",
     "videoBackground": "1eeqZNn-k0Y",
     "buttons": [
       {
@@ -56,13 +58,198 @@
   "about": {
     "sectionLabel": "Learn About Me",
     "sectionTitle": "Information",
-    "image": "img/about.png",
-    "description": "I am a Software Engineer with over 7 years of experience engineering native Android applications and modern web solutions. My technical expertise centers on native Android development with Kotlin and Jetpack Compose, alongside modern web technologies including Next.js, TypeScript, and Tailwind CSS.\n\nThroughout my work across fintech, e-commerce, and digital health platforms, as well as maintaining open-source tools in the Frogo ecosystem, I focus on clean architecture, modular codebases, and maintainable software design. I am committed to solving complex technical challenges and building scalable, high-quality products that deliver lasting impact."
+    "image": "img/about.webp",
+    "description": "I am an Android Programmer and Software Engineer with over 5 years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Jetpack Compose, and Clean Architecture (MVVM/MVI), alongside supporting modern web apps in Next.js and TypeScript.\n\nAcross fintech (KoinWorks), enterprise, healthcare, and journalism apps—plus maintaining the Frogobox open-source ecosystem (1,150+ GitHub stars across top repositories, 760+ followers, 160+ public repos)—I focus on modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines."
   },
   "services": {
     "sectionLabel": "What have I been doing all this time?",
     "sectionTitle": "Awesome Project",
     "items": [
+      {
+        "icon": "fas fa-code",
+        "title": "automated-build-android-app-with-github-action",
+        "description": "Open-source Android CI/CD template automating Gradle builds, keystore signing, APK/AAB artifacts, and GitHub Releases (357+ stars, 65+ forks).",
+        "description_id": "Template CI/CD Android open-source yang mengotomatisasi build Gradle, signing keystore, APK/AAB, dan publikasi GitHub Release (357+ stars, 65+ forks).",
+        "delay": "0.1s",
+        "url": "https://github.com/amirisback/automated-build-android-app-with-github-action",
+        "badge": "Android CI/CD",
+        "featured": true,
+        "tags": [
+          "Kotlin",
+          "GitHub Actions",
+          "CI/CD",
+          "357+ Stars"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "keyboard",
+        "description": "Custom virtual Android keyboard built with InputMethodService architecture, inspired by Google Keyboard (144+ stars, 39+ forks).",
+        "description_id": "Keyboard virtual Android kustom berbasis InputMethodService terinspirasi Google Keyboard (144+ stars, 39+ forks).",
+        "delay": "0.4s",
+        "url": "https://github.com/amirisback/keyboard",
+        "badge": "Android App",
+        "featured": true,
+        "tags": [
+          "Kotlin",
+          "InputMethodService",
+          "Android SDK",
+          "144+ Stars"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "KoinWorks",
+        "description": "Core P2P lending, KYC onboarding, and financial modules on the KoinWorks Super App serving millions of users with >99.5% crash-free stability.",
+        "description_id": "Modul inti pinjaman P2P, onboarding KYC, dan finansial pada KoinWorks Super App untuk jutaan pengguna dengan stabilitas >99,5% crash-free.",
+        "delay": "0.3s",
+        "url": "https://play.google.com/store/search?q=koinworks&c=apps&hl=id",
+        "badge": "Fintech App",
+        "featured": true,
+        "tags": [
+          "Kotlin",
+          "Clean Architecture",
+          "MVVM",
+          "Fintech"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Frogo-Recycler-View",
+        "description": "Adapter-free Android RecyclerView library eliminating boilerplate code with smooth Jetpack Compose compatibility (162+ stars, 16+ forks).",
+        "description_id": "Library RecyclerView Android tanpa boilerplate adapter yang kompatibel dengan Jetpack Compose (162+ stars, 16+ forks).",
+        "delay": "0.2s",
+        "url": "https://github.com/amirisback/frogo-recycler-view",
+        "badge": "Android Library",
+        "featured": true,
+        "tags": [
+          "Kotlin",
+          "Jetpack Compose",
+          "RecyclerView",
+          "162+ Stars"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Android Library",
+        "description": "Modular Android libraries and SDKs to accelerate Android app development.",
+        "description_id": "Kumpulan pustaka dan SDK Android modular untuk mempermudah dan mempercepat pengembangan aplikasi Android.",
+        "delay": "0.6s",
+        "url": "https://github.com/amirisback",
+        "badge": "Android"
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Qomunal",
+        "description": "Architected production Android features for Qomunal Fintech using Kotlin, Clean Architecture, token auth, and offline caching.",
+        "description_id": "Merancang fitur Android produksi untuk Qomunal Fintech berbasis Kotlin, Clean Architecture, autentikasi token, dan offline caching.",
+        "delay": "0.4s",
+        "url": "https://play.google.com/store/apps/details?id=id.aot.qomunal&hl=id",
+        "badge": "Fintech",
+        "tags": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Clean Architecture"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "SJI (School of Journalism Indonesia)",
+        "description": "Delivered the SJI native Android app for digital journalism learning, built with modular Kotlin architecture and Play Store compliance.",
+        "description_id": "Mengembangkan aplikasi Android native SJI untuk platform jurnalisme digital dengan arsitektur Kotlin modular.",
+        "delay": "0.4s",
+        "url": "https://play.google.com/store/apps/details?id=com.qomunal.sji",
+        "badge": "Android",
+        "tags": [
+          "Kotlin",
+          "Android Jetpack",
+          "Play Store"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Hening",
+        "description": "Engineered mindfulness and audio playback experiences for the Hening native Android application.",
+        "description_id": "Membangun pengalaman audio dan mindfulness pada aplikasi Android native Hening.",
+        "delay": "0.4s",
+        "url": "https://play.google.com/store/apps/details?id=com.hening.android&hl=id",
+        "badge": "Android",
+        "tags": [
+          "Kotlin",
+          "Media Playback",
+          "Android"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "NewLife: For Mothers and Babies",
+        "description": "Built native Android maternal care and tracking features for NewLife using modern Kotlin and reactive state flows.",
+        "description_id": "Mengembangkan fitur kesehatan ibu dan bayi pada aplikasi Android native NewLife berbasis Kotlin dan StateFlow.",
+        "delay": "0.4s",
+        "url": "https://play.google.com/store/apps/details?id=com.qomunal.newlife.android",
+        "badge": "Android",
+        "tags": [
+          "Kotlin",
+          "StateFlow",
+          "Android"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Tokowibu Android",
+        "description": "Engineered the Tokowibu native Android e-commerce experience with responsive Compose UI and RESTful integration.",
+        "description_id": "Mengembangkan pengalaman e-commerce Android native Tokowibu dengan UI Compose responsif dan integrasi REST API.",
+        "delay": "0.4s",
+        "url": "https://play.google.com/store/apps/details?id=id.tokowibu.app.android",
+        "badge": "Android",
+        "tags": [
+          "Kotlin",
+          "Jetpack Compose",
+          "E-Commerce"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "frogo-sdk",
+        "description": "Core modular Android toolkit inside the Frogobox organization (26 repos, 180+ org stars) simplifying networking, UI, and common utilities.",
+        "description_id": "Toolkit inti Android modular pada organisasi Frogobox (26 repo, 180+ stars) untuk menyederhanakan jaringan, UI, dan utilitas.",
+        "delay": "0.4s",
+        "url": "https://github.com/frogobox/frogo-sdk",
+        "badge": "Open Source",
+        "tags": [
+          "Kotlin",
+          "Modular SDK",
+          "Frogobox"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Frogo AdMob",
+        "description": "Android monetization library simplifying Google Mobile Ads banner, interstitial, and rewarded integration (91+ stars, 29+ forks).",
+        "description_id": "Library monetisasi Android untuk integrasi cepat Google Mobile Ads banner, interstitial, dan rewarded (91+ stars, 29+ forks).",
+        "delay": "0.2s",
+        "url": "https://github.com/amirisback/frogo-admob",
+        "badge": "Mobile & SDK",
+        "tags": [
+          "Kotlin",
+          "AdMob",
+          "91+ Stars"
+        ]
+      },
+      {
+        "icon": "fab fa-android",
+        "title": "Nutrition Framework",
+        "description": "Android framework generator for nutrition apps awarded official Kemdiktisaintek Copyright Certificate (48+ stars).",
+        "description_id": "Generator framework aplikasi gizi berbasis Android bersertifikat Hak Cipta resmi Kemdiktisaintek (48+ stars).",
+        "delay": "0.3s",
+        "url": "https://github.com/amirisback/nutrition-framework",
+        "badge": "Open Source",
+        "tags": [
+          "Kotlin",
+          "Framework",
+          "HKI Kemdiktisaintek"
+        ]
+      },
       {
         "icon": "fas fa-cash-register",
         "title": "KulaPOS",
@@ -70,7 +257,7 @@
         "description_id": "Aplikasi Point of Sale (POS) modern, cepat, dan responsif untuk UMKM kedai kopi dan usaha kuliner.",
         "delay": "0.1s",
         "url": "https://kasir-web-seven.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkasir-web-seven.vercel.app%2F?w=800&h=450",
+        "thumbnail": "/img/projects/kulapos.webp",
         "badge": "Web POS"
       },
       {
@@ -80,10 +267,14 @@
         "description_id": "Kalkulator finansial dan bisnis terintegrasi regulasi Indonesia: BEP, BPHTB, KPR, Compound Interest, dan Depresiasi.",
         "delay": "0.2s",
         "url": "https://financial-math-amir.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Ffinancial-math-amir.vercel.app%2F?w=1200&h=675",
+        "thumbnail": "/img/projects/life-calculator-financial.webp",
         "badge": "Financial Engine",
-        "featured": true,
-        "tags": ["Next.js", "TypeScript", "Financial Math", "Indonesian Regulations"]
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "Financial Math",
+          "Indonesian Regulations"
+        ]
       },
       {
         "icon": "fas fa-hospital",
@@ -92,7 +283,7 @@
         "description_id": "Portal resmi layanan rawat jalan terpadu, poliklinik spesialis, serta reservasi laboratorium dan radiologi modern.",
         "delay": "0.3s",
         "url": "https://ambulatory-fawn.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fambulatory-fawn.vercel.app%2F?w=800&h=450",
+        "thumbnail": "/img/projects/rs-ambulatory-care.webp",
         "badge": "Healthcare Portal"
       },
       {
@@ -102,10 +293,14 @@
         "description_id": "Alat web profesional untuk memotong video menjadi klip dan memprosesnya secara otomatis dengan kecerdasan buatan.",
         "delay": "0.4s",
         "url": "https://clipper-magic.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fclipper-magic.vercel.app%2F?w=1200&h=675",
+        "thumbnail": "/img/projects/magic-clipper-ai.webp",
         "badge": "AI Video Tool",
-        "featured": true,
-        "tags": ["Next.js", "AI Video Processing", "Smart Trimming", "Web Media"]
+        "tags": [
+          "Next.js",
+          "AI Video Processing",
+          "Smart Trimming",
+          "Web Media"
+        ]
       },
       {
         "icon": "fas fa-camera-retro",
@@ -114,10 +309,14 @@
         "description_id": "Aplikasi web photobooth premium dengan penghapus latar belakang, teks kustom, dan filter visual kreatif.",
         "delay": "0.2s",
         "url": "https://photobooth-six-taupe.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fphotobooth-six-taupe.vercel.app%2F?w=1200&h=675",
+        "thumbnail": "/img/projects/photobooth-pro.webp",
         "badge": "Interactive Studio",
-        "featured": true,
-        "tags": ["Next.js", "Canvas API", "Background Removal", "Creative Filters"]
+        "tags": [
+          "Next.js",
+          "Canvas API",
+          "Background Removal",
+          "Creative Filters"
+        ]
       },
       {
         "icon": "fas fa-map-marked-alt",
@@ -126,10 +325,14 @@
         "description_id": "Portal direktori layanan warga Probolinggo: temukan tukang bangunan, pengangkut air, dan penyedia jasa terpercaya.",
         "delay": "0.3s",
         "url": "https://live-at-probolinggo.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Flive-at-probolinggo.vercel.app%2F?w=1200&h=675",
+        "thumbnail": "/img/projects/live-at-probolinggo.webp",
         "badge": "Community Portal",
-        "featured": true,
-        "tags": ["Next.js", "Directory Portal", "Local Services", "Community"]
+        "tags": [
+          "Next.js",
+          "Directory Portal",
+          "Local Services",
+          "Community"
+        ]
       },
       {
         "icon": "fas fa-envelope-open-text",
@@ -138,7 +341,7 @@
         "description_id": "Platform undangan digital interaktif dan responsif untuk tasyakuran Aqiqah Alyssa Hannah Azzahrah.",
         "delay": "0.4s",
         "url": "https://aqiqah-alyssa.vercel.app/id",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Faqiqah-alyssa.vercel.app%2Fid?w=800&h=450",
+        "thumbnail": "/img/projects/undangan-aqiqah-alyssa.webp",
         "badge": "Digital Invitation"
       },
       {
@@ -148,7 +351,7 @@
         "description_id": "Aplikasi web interaktif untuk membaca dokumen PDF dengan pengalaman visual flipbook realistis seperti buku fisik.",
         "delay": "0.2s",
         "url": "https://docuflip.vercel.app/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fdocuflip.vercel.app%2F?w=800&h=450",
+        "thumbnail": "/img/projects/docuflip.webp",
         "badge": "Flipbook Reader"
       },
       {
@@ -178,7 +381,7 @@
         "description_id": "Aplikasi interaktif pengenalan gestur tangan realtime berbasis web menggunakan MediaPipe dan Machine Learning.",
         "delay": "0.2s",
         "url": "https://amirisback.github.io/hobby-hands-recognition/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Famirisback.github.io%2Fhobby-hands-recognition%2F?w=800&h=450",
+        "thumbnail": "/img/projects/hobby-hands-recognition.webp",
         "badge": "Computer Vision"
       },
       {
@@ -188,18 +391,8 @@
         "description_id": "Halaman interaktif Wall of Fame untuk apresiasi sponsor dan donor ekosistem open-source Frogo dan proyek pribadi.",
         "delay": "0.3s",
         "url": "https://amirisback.github.io/wall-of-fame-angel-sponsor/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Famirisback.github.io%2Fwall-of-fame-angel-sponsor%2F?w=800&h=450",
+        "thumbnail": "/img/projects/wall-of-fame-angel-sponsor.webp",
         "badge": "Open Source"
-      },
-      {
-        "icon": "fas fa-heart",
-        "title": "A Journey of Us: Amir & Septian",
-        "description": "Interactive love story website celebrating special milestones with modern animation visuals.",
-        "description_id": "Website interaktif cerita perjalanan cinta dan momen spesial Amir dan Septian dengan visual animasi modern.",
-        "delay": "0.4s",
-        "url": "https://amirisback.github.io/propose-love/",
-        "thumbnail": "https://s0.wp.com/mshots/v1/https%3A%2F%2Famirisback.github.io%2Fpropose-love%2F?w=800&h=450",
-        "badge": "Interactive Story"
       },
       {
         "icon": "fas fa-bullseye",
@@ -488,87 +681,6 @@
         "badge": "E-Commerce"
       },
       {
-        "icon": "fab fa-android",
-        "title": "Android Library",
-        "description": "Modular Android libraries and SDKs to accelerate Android app development.",
-        "description_id": "Kumpulan pustaka dan SDK Android modular untuk mempermudah dan mempercepat pengembangan aplikasi Android.",
-        "delay": "0.6s",
-        "url": "https://github.com/amirisback",
-        "badge": "Android"
-      },
-      {
-        "icon": "fas fa-code",
-        "title": "automated-build-android-app-with-github-action",
-        "description": "Automated CI/CD build pipeline for Android applications using GitHub Actions.",
-        "description_id": "Alur otomasi CI/CD untuk membangun dan menguji aplikasi Android menggunakan GitHub Actions.",
-        "delay": "0.4s",
-        "url": "https://github.com/amirisback/automated-build-android-app-with-github-action",
-        "badge": "Mobile & SDK"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "keyboard",
-        "description": "Custom Android keyboard extension inspired by Google Keyboard.",
-        "description_id": "Papan ketik kustom untuk Android yang terinspirasi dari antarmuka Google Keyboard.",
-        "delay": "0.4s",
-        "url": "https://github.com/amirisback/keyboard",
-        "badge": "Mobile & SDK"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "KoinWorks",
-        "description": "Contributed to engineering the KoinWorks Android application while working at PT Lunaria Annua Teknologi.",
-        "description_id": "Berkontribusi dalam pengembangan aplikasi Android KoinWorks saat bekerja di PT Lunaria Annua Teknologi.",
-        "delay": "0.4s",
-        "url": "https://play.google.com/store/search?q=koinworks&c=apps&hl=id",
-        "badge": "Fintech"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "Qomunal",
-        "description": "Contributed to engineering the Qomunal Android application while working at PT Qomunal.",
-        "description_id": "Berkontribusi dalam pengembangan aplikasi Android Qomunal saat bekerja di PT Qomunal.",
-        "delay": "0.4s",
-        "url": "https://play.google.com/store/apps/details?id=id.aot.qomunal&hl=id",
-        "badge": "Fintech"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "SJI (School of Journalism Indonesia)",
-        "description": "Contributed to engineering the SJI Android application while working at PT Qomunal.",
-        "description_id": "Berkontribusi dalam pengembangan aplikasi Android SJI saat bekerja di PT Qomunal.",
-        "delay": "0.4s",
-        "url": "https://play.google.com/store/apps/details?id=com.qomunal.sji",
-        "badge": "Mobile & SDK"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "Hening",
-        "description": "Contributed to engineering the Hening Android application while working at PT Qomunal.",
-        "description_id": "Berkontribusi dalam pengembangan aplikasi Android Hening saat bekerja di PT Qomunal.",
-        "delay": "0.4s",
-        "url": "https://play.google.com/store/apps/details?id=com.hening.android&hl=id",
-        "badge": "Mobile & SDK"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "NewLife: For Mothers and Babies",
-        "description": "Contributed to engineering the NewLife Android application while working at PT Qomunal.",
-        "description_id": "Berkontribusi dalam pengembangan aplikasi Android NewLife saat bekerja di PT Qomunal.",
-        "delay": "0.4s",
-        "url": "https://play.google.com/store/apps/details?id=com.qomunal.newlife.android",
-        "badge": "Mobile & SDK"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "Tokowibu Android",
-        "description": "Contributed to engineering the Tokowibu Android application while working at PT Qomunal.",
-        "description_id": "Berkontribusi dalam pengembangan aplikasi Android Tokowibu saat bekerja di PT Qomunal.",
-        "delay": "0.4s",
-        "url": "https://play.google.com/store/apps/details?id=id.tokowibu.app.android",
-        "badge": "Android"
-      },
-      {
         "icon": "fas fa-code",
         "title": "Tokowibu Web",
         "description": "Contributed to engineering the Tokowibu Web application while working at PT Qomunal.",
@@ -576,24 +688,6 @@
         "delay": "0.4s",
         "url": "https://tokowibu.anievo.id/",
         "badge": "Web"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "Frogo-Recycler-View",
-        "description": "Adapter-free RecyclerView solution, fully compatible with Jetpack Compose.",
-        "description_id": "Solusi RecyclerView tanpa adapter, sepenuhnya kompatibel dengan Jetpack Compose.",
-        "delay": "0.4s",
-        "url": "https://github.com/amirisback/frogo-recycler-view",
-        "badge": "Mobile & SDK"
-      },
-      {
-        "icon": "fab fa-android",
-        "title": "frogo-sdk",
-        "description": "Frogo SDK, core toolkit for simplified Android and multiplatform development.",
-        "description_id": "Frogo SDK, pustaka inti untuk menyederhanakan pengembangan Android dan multiplatform.",
-        "delay": "0.4s",
-        "url": "https://github.com/frogobox/frogo-sdk",
-        "badge": "Open Source"
       }
     ]
   },
@@ -621,7 +715,15 @@
           "Membangun alur otomasi CI/CD yang mempercepat siklus pengujian dan rilis aplikasi.",
           "Menerapkan paradigma UI reaktif dan sistem desain modular berbasis Kotlin dan TypeScript."
         ],
-        "skills": ["Android Native", "Kotlin", "Next.js", "TypeScript", "Clean Architecture", "CI/CD", "Fintech"]
+        "skills": [
+          "Android Native",
+          "Kotlin",
+          "Next.js",
+          "TypeScript",
+          "Clean Architecture",
+          "CI/CD",
+          "Fintech"
+        ]
       },
       {
         "date": "Jun 2022 - Mar 2023",
@@ -643,16 +745,23 @@
           "Memodernisasi modul legacy menjadi arsitektur modern berbasis Kotlin Coroutines dan Jetpack Components.",
           "Bekerja sama erat dengan tim lintas fungsi manajemen risiko, produk, dan QA engineering."
         ],
-        "skills": ["Kotlin", "Android Jetpack", "Coroutines", "MVVM", "Fintech Security", "P2P Lending"]
+        "skills": [
+          "Kotlin",
+          "Android Jetpack",
+          "Coroutines",
+          "MVVM",
+          "Fintech Security",
+          "P2P Lending"
+        ]
       },
       {
-        "date": "Jun 2022 - Jun 2022",
+        "date": "Jun 2022 (1 Month)",
         "title": "Software Engineer",
         "company": "PT Rumahawan Karya Indonesia",
         "location": "Jakarta Selatan, DKI Jakarta, Indonesia",
         "side": "left",
-        "type": "Contract",
-        "type_id": "Kontrak",
+        "type": "Short-Term Contract",
+        "type_id": "Kontrak Jangka Pendek",
         "description": "Conducted comprehensive technical architecture consultation and rapid prototype audits for digital property and home services.",
         "description_id": "Melakukan konsultasi arsitektur teknis komprehensif dan audit prototipe cepat untuk platform properti digital dan layanan hunian.",
         "highlights": [
@@ -663,7 +772,12 @@
           "Melakukan audit basis kode aplikasi mobile dan merumuskan strategi optimalisasi performa.",
           "Menyusun standar komponen modular untuk skalabilitas pengembangan fitur di masa depan."
         ],
-        "skills": ["Mobile Architecture", "Kotlin", "Code Audit", "Technical Consulting"]
+        "skills": [
+          "Mobile Architecture",
+          "Kotlin",
+          "Code Audit",
+          "Technical Consulting"
+        ]
       },
       {
         "date": "Aug 2019 - Mar 2022",
@@ -685,7 +799,14 @@
           "Penelitian Tugas Akhir: 'Pengembang Framework untuk Membuat Aplikasi Seputar Permasalahan Gizi berbasis Platform Android'.",
           "Memperoleh Sertifikat Hak Cipta resmi dari Kemdiktisaintek untuk karya 'Generator Aplikasi MicroNutrient'."
         ],
-        "skills": ["Computer Science", "Android Platform", "Software Engineering", "Clean Architecture", "Framework Development", "Kotlin"]
+        "skills": [
+          "Computer Science",
+          "Android Platform",
+          "Software Engineering",
+          "Clean Architecture",
+          "Framework Development",
+          "Kotlin"
+        ]
       },
       {
         "date": "Jul 2020 - Dec 2020",
@@ -707,7 +828,14 @@
           "Mengoptimalkan penyimpanan lokal SQLite dan caching media untuk pengalaman offline yang mulus.",
           "Meningkatkan keandalan pengiriman push notification dan sinkronisasi latar belakang."
         ],
-        "skills": ["Instant Messaging", "WebSocket", "SQLite", "Real-time Protocols", "Kotlin", "Android SDK"]
+        "skills": [
+          "Instant Messaging",
+          "WebSocket",
+          "SQLite",
+          "Real-time Protocols",
+          "Kotlin",
+          "Android SDK"
+        ]
       },
       {
         "date": "Jun 2019 - Sep 2019",
@@ -729,7 +857,13 @@
           "Mengintegrasikan RESTful API dan menangani sinkronisasi data latar belakang.",
           "Berpartisipasi aktif dalam daily standup agile, review kode, dan retrospektif sprint."
         ],
-        "skills": ["Java", "Android SDK", "RESTful APIs", "Material Design", "Agile/Scrum"]
+        "skills": [
+          "Java",
+          "Android SDK",
+          "RESTful APIs",
+          "Material Design",
+          "Agile/Scrum"
+        ]
       },
       {
         "date": "Jan 2019 - May 2019",
@@ -749,7 +883,13 @@
           "Membuat komponen antarmuka Android yang intuitif dan mengintegrasikan database lokal SQLite.",
           "Menyelesaikan kasus tata letak responsif di berbagai resolusi layar Android."
         ],
-        "skills": ["Android UI", "Java", "SQLite", "Mobile Layouts", "Git"]
+        "skills": [
+          "Android UI",
+          "Java",
+          "SQLite",
+          "Mobile Layouts",
+          "Git"
+        ]
       }
     ]
   },

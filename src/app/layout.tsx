@@ -63,6 +63,8 @@ export default async function RootLayout({
       <head>
         {/* Blocking theme init — prevents flash of wrong theme */}
         <script>{getThemeInitScript()}</script>
+        {/* Preconnect for external icon CDN */}
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         {/* FontAwesome Icons 6.7.2 with SRI */}
         <link
           rel="stylesheet"

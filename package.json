@@ -8,11 +8,14 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "deploy:gh-pages": "bun run scripts/deploy-gh-pages.ts",
-    "update:screenshots": "bun run scripts/update-screenshots.ts"
+    "update:screenshots": "bun run scripts/update-screenshots.ts",
+    "sync:blog": "bun run scripts/sync-medium.ts",
+    "sync:cv": "bun run scripts/sync-cv.ts"
   },
   "dependencies": {
     "@serwist/next": "9.6.0",

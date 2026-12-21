@@ -78,11 +78,16 @@ export function HomeClient({
         {/* About Section */}
         <About data={content.about} dict={dict} />
 
-        {/* Projects Section */}
-        <Projects data={content.services} dict={dict} currentLang={locale} />
-
         {/* Experience Section */}
         <Experience data={content.experience} dict={dict} currentLang={locale} />
+
+        {/* Projects Section */}
+        <Projects
+          data={content.services}
+          dict={dict}
+          currentLang={locale}
+          defaultCategory="android"
+        />
 
         {/* Blog Section */}
         <Blog data={content.blog} dict={dict} />
