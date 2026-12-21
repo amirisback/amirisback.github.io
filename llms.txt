@@ -1,0 +1,15 @@
+# Muhammad Faisal Amir — Portfolio
+
+> Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript, Tailwind CSS).
+
+## Main Pages
+- [Home](https://amirisback.github.io/): Portfolio, featured projects, career timeline, articles, and contact.
+- [Curriculum Vitae](https://amirisback.github.io/cv): Bilingual EN/ID web resume with print and PDF downloads.
+- [CV PDF (EN)](https://amirisback.github.io/docs/cv/cv-muhammad-faisal-amir-en.pdf): Static English resume PDF.
+- [CV PDF (ID)](https://amirisback.github.io/docs/cv/cv-muhammad-faisal-amir-id.pdf): Static Indonesian resume PDF.
+
+## Profiles
+- GitHub: https://github.com/amirisback
+- LinkedIn: https://www.linkedin.com/in/faisalamircs/
+- Medium: https://medium.com/@faisalamircs
+- Contact: faisalamircs@gmail.com

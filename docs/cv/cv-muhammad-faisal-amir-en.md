@@ -1,116 +1,82 @@
 # Muhammad Faisal Amir
 **Senior Android Developer & Software Engineer**
 
-- **Location:** Jakarta / Probolinggo, East Java, Indonesia
-- **Email:** [faisalamircs@gmail.com](mailto:faisalamircs@gmail.com)
-- **Phone / WhatsApp:** [+62 813-5710-8568](https://wa.me/6281357108568)
-- **LinkedIn:** [linkedin.com/in/faisalamircs](https://www.linkedin.com/in/faisalamircs/)
-- **GitHub:** [github.com/amirisback](https://github.com/amirisback)
-- **Portfolio:** [amirisback.github.io](https://amirisback.github.io)
-- **Medium:** [medium.com/@faisalamircs](https://medium.com/@faisalamircs)
-
----
+Jakarta / Remote (Indonesia) • Open to Relocation | faisalamircs@gmail.com | +62 813-5710-8568
+GitHub: https://github.com/amirisback | LinkedIn: https://www.linkedin.com/in/faisalamircs/ | Portfolio: https://amirisback.github.io
 
 ## Professional Summary
+Android Programmer & Software Engineer with 5+ years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Java, Jetpack Compose, and Clean Architecture (MVVM/MVI). Proven track record shipping production apps across fintech (KoinWorks), enterprise, journalism, healthcare, and messaging, alongside supporting frontend web apps with Next.js and TypeScript. Founder and maintainer of the Frogobox open-source ecosystem with 1,150+ GitHub stars across top repositories, 760+ followers, and 160+ public repositories. Focused on maintainable modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.
 
-Accomplished and growth-oriented **Software Engineer** with over 7 years of hands-on experience specializing in **Native Android Development** (Kotlin, Java, Jetpack Compose) and modern **Frontend Web Development** (Next.js, TypeScript, Tailwind CSS). Demonstrated success in architecting scalable mobile applications, engineering reusable developer SDKs/libraries, and establishing automated CI/CD build pipelines. Founder and lead maintainer of the open-source **Frogobox** ecosystem (e.g., *Frogo-Recycler-View*, *Frogo SDK*). Proven background delivering mission-critical applications across fintech, e-commerce, journalism, healthcare, and enterprise messaging. Strong advocate of clean architecture (MVVM/MVI), reactive programming, and AI-accelerated modern development workflows.
-
----
-
-## Core Competencies & Skills
-
-- **Mobile Development:** Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, Play Store Publishing & Policy Compliance.
-- **Web & Frontend:** Next.js (App Router & Pages Router), React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Responsive Web Design, Progressive Web Apps (PWA / Serwist).
-- **Architecture & Patterns:** Clean Architecture, MVVM, MVI, Repository Pattern, Modularization, SOLID Principles, Reactive Programming.
-- **Testing & Quality:** Test-Driven Development (TDD), Unit Testing (JUnit, Mockito, Vitest, React Testing Library), Systematic Debugging, Android Profiler (Memory, CPU, Network), Lint Analysis.
-- **DevOps & Tooling:** Git, GitHub Actions (Automated Android CI/CD), Gradle (Kotlin DSL & Groovy), Bun, ESLint, Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).
-- **Methodologies:** Agile / Scrum, Cross-Functional Collaboration, Technical Documentation, Open-Source Maintenance, AI-Assisted Software Engineering & Agentic Workflows.
-
----
+## Core Competencies & Technical Skills
+- **Android & Mobile Development:** Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, InputMethodService, Play Store Publishing & Policy Compliance.
+- **Architecture & Engineering Patterns:** Clean Architecture, MVVM, MVI, Repository Pattern, Multi-Module Architecture, Library/SDK Authoring, SOLID Principles, Offline-First Caching, Reactive Programming.
+- **Testing, Performance & Quality:** Unit Testing (JUnit, Mockito, Vitest, React Testing Library), TDD, Systematic Debugging, Android Profiler (Memory, CPU, Network), Leak Analysis, Lint & Static Checks.
+- **DevOps & Android Tooling:** Git, GitHub Actions (Automated Android APK/AAB CI/CD & Signing), Gradle (Kotlin DSL & Groovy), Firebase (FCM, Crashlytics, Analytics), Android Studio, Postman, Vercel, Bun, ESLint.
+- **Supporting Web & Frontend Skills:** Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).
+- **Ways of Working:** Agile / Scrum, Cross-Functional Collaboration (Product, Backend, QA, Security), Technical Documentation, Code Reviews, Open-Source Maintenance.
 
 ## Professional Experience
+### Software Engineer — Android & Web (Full-time) — Qomunal (PT Qomunal / PT Aset Solusi Digital)
+*September 2023 – December 2026 (Available for Next Opportunity) | Jakarta Selatan, Indonesia*
 
-### **Qomunal (PT Qomunal / PT Aset Solusi Digital)** — Jakarta Selatan, Indonesia
-**Software Engineer (Android & Frontend Next.js)** | *September 2023 – December 2026*
+- Architected and delivered production Android apps across multiple business verticals: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Mindfulness/Audio), and NewLife (Maternal Care Companion).
+- Migrated legacy XML UI screens to Jetpack Compose and Kotlin Coroutines/Flow, cutting UI boilerplate by over 40% and improving rendering smoothness.
+- Implemented modular Clean Architecture, token-based REST authentication, offline caching, and automated GitHub Actions CI/CD release pipelines.
+- Collaborated closely with Product, UI/UX, and Backend squads to deliver stable Google Play Store releases adhering to Play Store policy requirements.
 
-- Architected and engineered both high-performance Android applications and modern Next.js web solutions across multiple business verticals.
-- Spearheaded the end-to-end development of notable production applications:
-  - **[Qomunal Android App](https://play.google.com/store/apps/details?id=id.aot.qomunal&hl=id):** Core mobile experience for collaborative and community management services.
-  - **Tokowibu ([Android](https://play.google.com/store/apps/details?id=id.tokowibu.app.android) & [Web](https://tokowibu.anievo.id/)):** Full e-commerce platform developed with Next.js web frontend and responsive Android native client.
-  - **[SJI (School of Journalism Indonesia)](https://play.google.com/store/apps/details?id=com.qomunal.sji):** Specialized journalism education, news distribution, and certification platform.
-  - **[Hening](https://play.google.com/store/apps/details?id=com.hening.android&hl=id):** Mental wellness, meditation, and mindfulness tracking application with rich media playback and custom UI.
-  - **[NewLife](https://play.google.com/store/apps/details?id=com.qomunal.newlife.android):** Digital healthcare companion assisting expectant mothers and infant care with milestone tracking.
-- Migrated legacy components to Jetpack Compose and Kotlin Coroutines/Flow, reducing UI boilerplate by over 40% and improving frame rendering rates.
-- Collaborated with UI/UX designers, product managers, and backend engineers to integrate RESTful endpoints, token authentication, and robust offline caching mechanisms.
+### Android Engineer (Full-time) — KoinWorks (PT Lunaria Annua Teknologi)
+*June 2022 – March 2023 | Jakarta Selatan, Indonesia*
 
-### **KoinWorks (PT Lunaria Annua Teknologi)** — Jakarta Selatan, Indonesia
-**Android Engineer** | *June 2022 – March 2023*
+- Engineered core P2P lending and financial modules on the KoinWorks Super Financial App serving millions of registered retail and business users.
+- Refactored legacy Java modules into Kotlin with Clean Architecture and MVVM, contributing to >99.5% crash-free user sessions.
+- Built KYC, digital onboarding, and automated payment flows alongside cross-functional Product, Backend, QA, and Security engineers.
+- Optimized Retrofit networking layers and Room SQLite queries to reduce screen startup latency and list jank, supported by JUnit/Mockito unit tests.
 
-- Engineered core financial features and peer-to-peer (P2P) lending modules for the **KoinWorks Super App**, serving millions of active retail and business users.
-- Collaborated in cross-functional agile squads with Product, Backend, QA, and Security teams to implement KYC (Know Your Customer), digital onboarding, and automated payment flows.
-- Refactored legacy Java modules into modern Kotlin following Clean Architecture and MVVM patterns, resulting in improved crash-free user sessions (>99.5%).
-- Optimized networking layers and Room database queries, cutting screen initialization and list rendering latency.
-- Conducted regular code reviews and assisted in maintaining unit test suites using JUnit and Mockito.
+### Android Engineer (Short-Term Contract) — PT Rumahawan Karya Indonesia
+*June 2022 (1-Month Engagement) | Jakarta Selatan, Indonesia*
 
-### **PT Rumahawan Karya Indonesia** — Jakarta Selatan, Indonesia
-**Android Engineer** | *June 2022 – June 2022*
+- Completed a focused 1-month mobile architecture audit and foundational Android prototype for residential property management workflows before joining KoinWorks full-time.
 
-- Contributed to mobile architecture design and foundational Android client features for residential property management services.
+### Android Programmer (Internship) — ChatAja Messenger
+*July 2020 – December 2020 | Bandung, West Java, Indonesia*
 
-### **ChatAja Messenger** — Bandung, West Java, Indonesia
-**Android Programmer (Internship)** | *July 2020 – December 2020*
+- Built native Android instant messaging modules for an enterprise chat platform, including chat UI, Firebase Cloud Messaging (FCM), and SQLite/Room sync.
+- Diagnosed and resolved threading bottlenecks and race conditions inside real-time socket messaging pipelines.
 
-- Participated in developing native Android features for an enterprise-grade instant messaging platform.
-- Implemented real-time chat UI components, background push notifications (FCM), and message synchronization with SQLite/Room.
-- Resolved race conditions and threading bottlenecks in real-time socket communication.
+### Android Programmer (Full-time) — GITS Indonesia
+*June 2019 – September 2019 | Bandung, West Java, Indonesia*
 
-### **GITS Indonesia** — Bandung, West Java, Indonesia
-**Android Programmer** | *June 2019 – September 2019*
+- Delivered custom native Android client applications adhering to MVVM and Google Material Design guidelines.
+- Integrated RESTful APIs, third-party authentication SDKs, and payment gateways under agile sprint cycles.
 
-- Developed custom Android client applications for enterprise clients adhering to standard MVVM patterns.
-- Integrated RESTful web services, third-party authentication SDKs, and payment gateways.
+### Android Programmer (Internship) — Kodelokus
+*January 2019 – May 2019 | Bandung, West Java, Indonesia*
 
-### **Kodelokus** — Bandung, West Java, Indonesia
-**Android Programmer (Internship)** | *January 2019 – May 2019*
+- Implemented responsive XML layouts and client feature modules across varied Android screen densities using Git-based agile workflows.
 
-- Built client application modules, crafted responsive XML layouts, and resolved UI/UX defects across varied screen densities.
-- Collaborated with lead developers in version-controlled workflows using Git and agile sprint routines.
+## Open-Source Android & Selected Projects
+- **automated-build-android-app-with-github-action** — Author • 357+ GitHub Stars, 65+ Forks (Kotlin) (https://github.com/amirisback/automated-build-android-app-with-github-action): Open-source Android CI/CD template automating Gradle builds, keystore signing, APK/AAB artifacts, and GitHub Release publishing via GitHub Actions.
+- **Frogo-Recycler-View** — Founder & Maintainer • 162+ GitHub Stars, 16+ Forks (Kotlin) (https://github.com/amirisback/frogo-recycler-view): Adapter-free Android RecyclerView library that eliminates repetitive boilerplate and bridges cleanly with Jetpack Compose.
+- **Keyboard Like Google** — Author • 144+ GitHub Stars, 39+ Forks (Kotlin) (https://github.com/amirisback/keyboard): Custom virtual Android keyboard exploring InputMethodService architecture, key handling, and responsive theming.
+- **Frogo AdMob** — Founder & Maintainer • 91+ GitHub Stars, 29+ Forks (Kotlin) (https://github.com/amirisback/frogo-admob): Android monetization helper library simplifying Google Mobile Ads banner, interstitial, and rewarded integration.
+- **Frogo SDK (Frogobox Organization)** — Founder & Lead Maintainer • 26 Repos, 180+ Org Stars (Kotlin) (https://github.com/frogobox): Modular Android SDK suite (frogo-sdk, frogo-core, frogo-notification) providing reusable networking, UI, and utility layers.
+- **Nutrition Framework (Kemdiktisaintek Copyright)** — Author • 48+ GitHub Stars (Kotlin) (https://github.com/amirisback/nutrition-framework): Android framework generator for nutrition apps developed during S1 Informatics thesis and awarded official copyright certification.
+- **Selected Web Projects (Life Calculator Financial, KulaPOS, Magic Clipper AI)** — Supporting Full-Stack / Web Showcase (Next.js, TypeScript) (https://amirisback.github.io/#service): Secondary web applications demonstrating end-to-end product delivery beyond native Android (financial calculators, MSME POS, AI video clipping).
 
----
+## Technical Publications
+- **Consumable Code by Amirisback (Part 1 & Part 2)** (https://medium.com/@faisalamircs): Technical writing explaining modular Android library design, clean architecture abstractions, and reusable Kotlin components.
 
-## Open-Source Contributions & Noteworthy Projects
+## Education & Credentials
+### Bachelor of Computer Science (S.Kom.) — S1 Informatics, School of Computing — Telkom University
+*2019 – 2022 | Bandung, Indonesia*
+- Graduated March 2, 2022 with Sarjana Komputer (S.Kom.) degree.
+- Thesis: 'Framework Developer for Creating Nutrition-Related Applications based on Android Platform'.
+- Intellectual Property: Official Copyright Certificate from Kemdiktisaintek for 'MicroNutrient Application Generator'.
 
-### **Frogobox Media Indonesia** — *Founder & Lead Maintainer*
-- **Frogo-Recycler-View:** High-performance Android library eliminating boilerplate adapter code for `RecyclerView` and bridging smoothly to Jetpack Compose. Widely adopted by Indonesian and global Android developers.
-- **Frogo SDK (`frogo-sdk`, `frogo-core`, `frogo-admob`):** Modular Android SDK collection providing consumable code utilities, networking wrappers, and rapid ad mediation setup.
-- **automated-build-android-app-with-github-action:** Open-source CI/CD template automating Android build artifacts, keystore signing, and GitHub release uploads.
-- **Keyboard Like Google:** Custom virtual keyboard implementation exploring Android InputMethodService.
-
-### **Selected Web Projects (Next.js / TypeScript)**
-- **[Life Calculator Financial](https://financial-math-amir.vercel.app/):** Integrated financial and business calculator tailored to Indonesian regulations (BEP, BPHTB, mortgages, compound interest, and depreciation).
-- **[Magic Clipper AI](https://clipper-magic.vercel.app/):** Web-based AI video clipping tool for automated trimming and clip processing.
-- **[KulaPOS](https://kasir-web-seven.vercel.app/):** Responsive Point of Sale (POS) web application built for coffee shops and culinary MSMEs.
-
-### **Technical Publications (Medium — @faisalamircs)**
-- Author of widely read developer articles, notably the series *"Consumable Code by Amirisback: Apa itu?"*, illustrating modular library design, clean architecture abstractions, and code reusability.
-
----
-
-## Education
-
-### **Telkom University** — Bandung, Indonesia
-**Bachelor of Computer Science (S.Kom.) — S1 Informatics, School of Computing** | *2019 – 2022*
-- **Research & Final Project:** *"Framework Developer for Creating Nutrition-Related Applications based on Android Platform"* (*Pengembang Framework untuk Membuat Aplikasi Seputar Permasalahan Gizi berbasis Platform Android*).
-- **Intellectual Property:** Formally awarded copyright certification from the Ministry (Kemdiktisaintek) for the *MicroNutrient Application Generator*.
-- **Graduation:** March 2, 2022 — Sarjana Komputer (S.Kom.).
-
-### **Telkom University** — Bandung, Indonesia
-**Associate Degree in Software Engineering (D3 Rekayasa Perangkat Lunak Aplikasi)** | *2016 – 2019*
-- **Key Project:** *Finpro (Final Project Guidance & Examination Management System)* Android application.
-
----
+### Associate Degree in Software Engineering (D3 Rekayasa Perangkat Lunak Aplikasi) — Telkom University
+*2016 – 2019 | Bandung, Indonesia*
+- Key Project: Finpro (Final Project Guidance & Examination Management System) Android & web application.
 
 ## Languages
-
 - **Indonesian:** Native proficiency
 - **English:** Professional working proficiency
