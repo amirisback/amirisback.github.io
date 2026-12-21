@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ScrollReveal } from "./scroll-reveal";
+import { ContactIllustration } from "./menu-illustrations";
 
 interface Social {
   icon: string;
@@ -234,7 +235,7 @@ export function Contact({ data, dict }: ContactProps) {
   const getSocialAriaLabel = (icon: string, index: number): string => {
     if (icon.includes("linkedin")) return "Connect on LinkedIn";
     if (icon.includes("github")) return "View GitHub Profile";
-    if (icon.includes("twitter")) return "Follow on Twitter";
+    if (icon.includes("twitter") || icon.includes("x-twitter")) return "Follow on X (Twitter)";
     if (icon.includes("instagram")) return "Connect on Instagram";
     if (icon.includes("youtube")) return "Visit YouTube Channel";
     if (icon.includes("facebook")) return "Visit Facebook Profile";
@@ -291,18 +292,25 @@ export function Contact({ data, dict }: ContactProps) {
             </div>
           </div>
 
-          <h2
-            id="contact-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white"
-          >
-            {contactDict.sectionTitle || "Let's Build Something High-Impact"}
-          </h2>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <h2
+                id="contact-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white"
+              >
+                {contactDict.sectionTitle || "Let's Build Something High-Impact"}
+              </h2>
 
-          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mt-3">
-            {contactDict.sectionSubtitle ||
-              contactDict.subtitle ||
-              "Have an engineering project, mobile architecture challenge, or technical advisory inquiry? Reach out directly or drop a message below."}
-          </p>
+              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mt-3">
+                {contactDict.sectionSubtitle ||
+                  contactDict.subtitle ||
+                  "Have an engineering project, mobile architecture challenge, or technical advisory inquiry? Reach out directly or drop a message below."}
+              </p>
+            </div>
+            <div className="illus-scroll-settle hidden md:block shrink-0">
+              <ContactIllustration className="w-[180px] h-[95px] lg:w-[216px] lg:h-[114px] opacity-90" />
+            </div>
+          </div>
         </ScrollReveal>
 
         {/* Two-Column Grid: Executive Connect Hub (Left) & Message Composer (Right) */}

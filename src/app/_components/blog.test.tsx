@@ -3,8 +3,27 @@ import { describe, it, expect, vi } from "vitest";
 import { Blog } from "./blog";
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, ...props }: { src: string; alt?: string; [key: string]: unknown }) => {
-    // eslint-disable-next-line @next/next/no-img-element
+  default: ({
+    src,
+    alt,
+    fill: _fill,
+    preload: _preload,
+    priority: _priority,
+    unoptimized: _unoptimized,
+    ...props
+  }: {
+    src: string;
+    alt?: string;
+    fill?: boolean;
+    preload?: boolean;
+    priority?: boolean;
+    unoptimized?: boolean;
+    [key: string]: unknown;
+  }) => {
+    void _fill;
+    void _preload;
+    void _priority;
+    void _unoptimized;
     return <img src={src} alt={alt || ""} {...props} />;
   },
 }));
@@ -62,5 +81,12 @@ describe("Blog Component", () => {
     expect(pattern).toHaveAttribute("aria-hidden", "true");
     expect(pattern.className).toContain("pointer-events-none");
     expect(pattern.className).toContain("absolute");
+  });
+
+  it("should render decorative blog illustration with aria-hidden", () => {
+    render(<Blog data={mockBlogData} dict={mockDict} />);
+    const illustration = screen.getByTestId("illustration-blog");
+    expect(illustration).toBeInTheDocument();
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
   });
 });

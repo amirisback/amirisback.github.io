@@ -137,4 +137,11 @@ describe("Experience Component", () => {
     expect(pattern.className).toContain("pointer-events-none");
     expect(pattern.className).toContain("absolute");
   });
+
+  it("should render decorative experience illustration with aria-hidden", () => {
+    render(<Experience data={mockExperienceData} dict={mockDictEn} currentLang="en" />);
+    const illustration = screen.getByTestId("illustration-experience");
+    expect(illustration).toBeInTheDocument();
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
+  });
 });

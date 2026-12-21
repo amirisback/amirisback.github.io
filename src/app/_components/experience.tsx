@@ -1,5 +1,6 @@
 import { ScrollReveal } from "./scroll-reveal";
 import { TiltCard3D } from "./tilt-card-3d";
+import { ExperienceIllustration } from "./menu-illustrations";
 
 interface ExperienceItem {
   date: string;
@@ -79,6 +80,9 @@ export function Experience({ data, dict, currentLang }: ExperienceProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center">
+          <div className="illus-scroll-settle flex justify-center mb-4">
+            <ExperienceIllustration className="w-[176px] h-[77px] sm:w-[216px] sm:h-[94px]" />
+          </div>
           <div className="flex items-center space-x-3 mb-2">
             <span className="section-accent-line" />
             <span className="text-sm font-bold uppercase tracking-wider section-label">

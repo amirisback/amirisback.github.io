@@ -5,6 +5,8 @@ import path from "path";
 const rootDir = process.cwd();
 const outDir = path.join(rootDir, "out");
 const routePath = path.join(rootDir, "src/app/api/content/route.ts");
+const routeTestPath = path.join(rootDir, "src/app/api/content/route.test.ts");
+const routeTestBackupPath = path.join(rootDir, "src/app/api/content/route.test.ts.bak");
 const i18nActionsPath = path.join(rootDir, "src/lib/i18n-actions.ts");
 
 console.log("🚀 Starting Static Export Build for GitHub Pages...");
@@ -12,8 +14,14 @@ console.log("🚀 Starting Static Export Build for GitHub Pages...");
 // 1. Backup original files
 const routeOriginal = fs.readFileSync(routePath, "utf-8");
 const i18nOriginal = fs.readFileSync(i18nActionsPath, "utf-8");
+const hasRouteTest = fs.existsSync(routeTestPath);
 
 try {
+  // Next.js 16 static export only allows GET in route handlers and type-checks *.test.ts during build.
+  if (hasRouteTest) {
+    fs.renameSync(routeTestPath, routeTestBackupPath);
+  }
+
   // 2. Prepare files for static export
   const routeStatic = `import { NextResponse } from "next/server";
 import { readContent } from "@/lib/content";
@@ -55,7 +63,12 @@ export async function setLocaleAction(locale: Locale) {
   console.log("📦 Building Next.js static export...");
   execSync("bun x next build --webpack", {
     stdio: "inherit",
-    env: { ...process.env, OUTPUT_EXPORT: "true" },
+    env: {
+      ...process.env,
+      OUTPUT_EXPORT: "true",
+      NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || "https://amirisback.github.io",
+      NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || "Muhammad Faisal Amir",
+    },
   });
 
   // 4. Ensure .nojekyll exists in out/
@@ -73,6 +86,9 @@ export async function setLocaleAction(locale: Locale) {
   // Always restore original files
   fs.writeFileSync(routePath, routeOriginal, "utf-8");
   fs.writeFileSync(i18nActionsPath, i18nOriginal, "utf-8");
+  if (fs.existsSync(routeTestBackupPath)) {
+    fs.renameSync(routeTestBackupPath, routeTestPath);
+  }
   console.log("🔄 Restored source files to original dynamic state.");
 }
 

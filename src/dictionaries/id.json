@@ -49,6 +49,7 @@
     "flagshipSubtitle": "4 proyek web pilihan dengan arsitektur interaktif dan kapabilitas komputasi modern.",
     "allProjectsTitle": "Pustaka Proyek & Karya Lainnya",
     "allProjectsSubtitle": "Eksplorasi aplikasi web, pustaka Android modular, dan kontribusi open source.",
+    "catalogLabel": "Katalog & Arsip",
     "liveDemo": "Live Demo",
     "visitApp": "Kunjungi Website"
   },
@@ -68,6 +69,8 @@
     "sectionLabel": "Pelajari Tentang Saya",
     "sectionTitle": "Informasi & Arsitektur Rekayasa",
     "description": "Saya adalah seorang Software Engineer dengan pengalaman lebih dari 6 tahun dalam mengembangkan aplikasi native Android dan solusi web modern. Keahlian teknis saya berfokus pada pengembangan native Android dengan Kotlin dan Jetpack Compose, serta teknologi web modern termasuk Next.js, TypeScript, dan Tailwind CSS.\n\nSepanjang perjalanan karier saya di berbagai platform fintech, e-commerce, dan kesehatan digital, serta mengelola alat open-source dalam ekosistem Frogo, saya berfokus pada arsitektur yang bersih, basis kode modular, dan desain perangkat lunak yang mudah dikembangkan. Saya berkomitmen untuk memecahkan tantangan teknis yang kompleks dan membangun produk berkualitas tinggi serta terukur yang memberikan dampak berkelanjutan.",
+    "exploreProjects": "Jelajahi Proyek Pilihan",
+    "careerTimeline": "Linimasa Karier",
     "badges": {
       "experience": "6+ Tahun Rekayasa",
       "openSource": "Frogo Open Source",
@@ -161,18 +164,9 @@
     "errorRequired": "Bidang ini wajib diisi.",
     "errorEmailInvalid": "Harap masukkan format alamat email yang valid."
   },
-  "home": {
-    "title": "Selamat Datang",
-    "subtitle": "Untuk memulai, edit file page.tsx.",
-    "description": "Mencari titik awal atau instruksi lebih lanjut? Kunjungi",
-    "templates": "Template",
-    "learning": "Pusat Belajar",
-    "deployNow": "Deploy Sekarang",
-    "documentation": "Dokumentasi"
-  },
   "metadata": {
-    "title": "Muhammad Faisal Amir",
-    "description": "Muhammad Faisal Amir, Aplikasi Web Progresif"
+    "title": "Muhammad Faisal Amir — Software Engineer",
+    "description": "Portofolio Muhammad Faisal Amir, Software Engineer berpengalaman 6+ tahun di Native Android (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
   },
   "error": {
     "notFound": "Halaman tidak ditemukan",
@@ -186,27 +180,6 @@
     "madeWith": "Dibuat dengan",
     "location": "di Indonesia",
     "connectSocials": "Terhubung di Media Sosial"
-  },
-  "demo": {
-    "title": "Enkripsi & Penyamaran ID",
-    "subtitle": "Keamanan tingkat tinggi & URL yang bersih untuk Next.js",
-    "intro": "Halaman ini menunjukkan implementasi dari dua teknik pengamanan ID yang telah diintegrasikan ke dalam template ini.",
-    "obfuscationTitle": "1. Penyamaran ID (Sqids)",
-    "obfuscationDesc": "Mengubah ID integer berurutan (misal dari database) menjadi string acak pendek dan ramah URL. Cocok untuk menyembunyikan ID agar tidak ditebak.",
-    "obfuscationPlaceholder": "Masukkan ID angka positif (misal: 12345)",
-    "obfuscateButton": "Samarkan ID",
-    "deobfuscateButton": "Kembalikan ID",
-    "encryptionTitle": "2. Enkripsi Kriptografis (AES-256-GCM)",
-    "encryptionDesc": "Enkripsi tingkat tinggi yang aman, terautentikasi (AES-GCM), dan anti-manipulasi. Hanya berjalan di sisi server (Server Component / Action).",
-    "encryptionPlaceholder": "Masukkan teks atau UUID sensitif",
-    "encryptButton": "Enkripsi Teks",
-    "decryptButton": "Dekripsi Teks",
-    "result": "Hasil",
-    "original": "Asli",
-    "processed": "Hasil Proses",
-    "errorInvalidNumber": "Silakan masukkan angka positif yang valid.",
-    "errorEmptyText": "Teks tidak boleh kosong.",
-    "success": "Sukses!"
   },
   "cv": {
     "title": "Curriculum Vitae",

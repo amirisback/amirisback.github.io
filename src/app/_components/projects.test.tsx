@@ -164,4 +164,11 @@ describe("Projects Component", () => {
 
     expect(container.querySelector("a a")).toBeNull();
   });
+
+  it("should render decorative project illustration with aria-hidden", () => {
+    render(<Projects data={mockProjectsData} dict={mockDict} />);
+    const illustration = screen.getByTestId("illustration-project");
+    expect(illustration).toBeInTheDocument();
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
+  });
 });

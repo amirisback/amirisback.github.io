@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { Navbar } from "./navbar";
+import { Navbar, getNavIconClass } from "./navbar";
 import { setLocaleAction } from "@/lib/i18n-actions";
 
 const refreshMock = vi.fn();
@@ -151,5 +151,70 @@ describe("Navbar Component", () => {
       fireEvent.click(mobileEnBtn);
     });
     expect(setLocaleAction).toHaveBeenCalledWith("en");
+  });
+
+  it("maps every known nav href to its FontAwesome icon and provides a neutral fallback", () => {
+    expect(getNavIconClass("#home")).toBe("fas fa-house");
+    expect(getNavIconClass("#about")).toBe("fas fa-user");
+    expect(getNavIconClass("#service")).toBe("fas fa-layer-group");
+    expect(getNavIconClass("#experience")).toBe("fas fa-briefcase");
+    expect(getNavIconClass("#blog")).toBe("fas fa-pen-nib");
+    expect(getNavIconClass("#contact")).toBe("fas fa-paper-plane");
+    expect(getNavIconClass("#unknown")).toBe("fas fa-compass");
+    expect(getNavIconClass("")).toBe("fas fa-compass");
+  });
+
+  it("renders aria-hidden on desktop, toggle, and mobile drawer icons and animates mobile drawer entry", () => {
+    const customLinks = [
+      { href: "#home", label: "Home" },
+      { href: "#about", label: "About" },
+      { href: "#service", label: "Projects" },
+      { href: "#experience", label: "Experience" },
+      { href: "#blog", label: "Blog" },
+      { href: "#contact", label: "Contact" },
+    ];
+    const { container } = render(
+      <Navbar brand="TestBrand" links={customLinks} dict={dict} currentLang="id" />
+    );
+
+    const desktopIcons = container.querySelectorAll("a i");
+    expect(desktopIcons).toHaveLength(6);
+    desktopIcons.forEach((icon) => {
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+    });
+
+    const toggleBtn = screen.getByRole("button", { name: "Toggle Menu" });
+    const toggleIcon = toggleBtn.querySelector("i");
+    expect(toggleIcon).toHaveAttribute("aria-hidden", "true");
+
+    fireEvent.click(toggleBtn);
+    const mobilePanel = screen.getByTestId("mobile-menu-panel");
+    expect(mobilePanel).toHaveClass("menu-panel-enter");
+
+    const mobileIcons = mobilePanel.querySelectorAll("a i");
+    expect(mobileIcons).toHaveLength(6);
+    mobileIcons.forEach((icon) => {
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+    });
+  });
+
+  it("invokes onLocaleChange when switching back to Indonesian from English", async () => {
+    const onLocaleChange = vi.fn();
+    render(
+      <Navbar
+        brand="TestBrand"
+        links={links}
+        dict={dict}
+        currentLang="en"
+        onLocaleChange={onLocaleChange}
+      />
+    );
+
+    const desktopIdBtn = screen.getAllByText("ID")[0];
+    await act(async () => {
+      fireEvent.click(desktopIdBtn);
+    });
+    expect(onLocaleChange).toHaveBeenCalledWith("id");
+    expect(setLocaleAction).toHaveBeenCalledWith("id");
   });
 });

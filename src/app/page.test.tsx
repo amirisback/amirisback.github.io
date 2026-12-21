@@ -2,20 +2,23 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import Home from "./page";
 
-// Mock i18n-server
+// Mock i18n-server and dictionaries
 vi.mock("@/lib/i18n-server", () => ({
-  getCurrentDictionary: async () => ({
-    locale: "id",
-    dict: {
-      home: { title: "Home" },
-      about: { sectionLabel: "About", sectionTitle: "Title" },
-      portfolio: { sectionLabel: "Projects", sectionTitle: "Title", viewProject: "View" },
-      experience: { sectionLabel: "Resume", sectionTitle: "Title" },
-      blog: { sectionLabel: "Blog", sectionTitle: "Title", readMore: "Read" },
-      contact: { sectionLabel: "Contact", sectionTitle: "Title", address: "Addr", phone: "Phone", email: "Email" },
-      footer: { copyright: "© 2026", madeWith: "Made" },
-    },
-  }),
+  getCurrentLocale: async () => "id",
+}));
+
+const mockDict = {
+  nav: { home: "Home", about: "About", contact: "Contact", project: "Projects", experience: "Experience", blog: "Blog", language: "Language" },
+  about: { sectionLabel: "About", sectionTitle: "Title" },
+  portfolio: { sectionLabel: "Projects", sectionTitle: "Title", viewProject: "View" },
+  experience: { sectionLabel: "Resume", sectionTitle: "Title" },
+  blog: { sectionLabel: "Blog", sectionTitle: "Title", readMore: "Read" },
+  contact: { sectionLabel: "Contact", sectionTitle: "Title", address: "Addr", phone: "Phone", email: "Email" },
+  footer: { copyright: "© 2026", madeWith: "Made" },
+};
+
+vi.mock("@/lib/dictionaries", () => ({
+  getDictionary: async () => mockDict,
 }));
 
 // Mock content loader

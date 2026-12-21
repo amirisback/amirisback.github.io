@@ -3,8 +3,27 @@ import { describe, it, expect, vi } from "vitest";
 import { About } from "./about";
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, ...props }: { src: string; alt?: string; [key: string]: unknown }) => {
-    // eslint-disable-next-line @next/next/no-img-element
+  default: ({
+    src,
+    alt,
+    fill: _fill,
+    preload: _preload,
+    priority: _priority,
+    unoptimized: _unoptimized,
+    ...props
+  }: {
+    src: string;
+    alt?: string;
+    fill?: boolean;
+    preload?: boolean;
+    priority?: boolean;
+    unoptimized?: boolean;
+    [key: string]: unknown;
+  }) => {
+    void _fill;
+    void _preload;
+    void _priority;
+    void _unoptimized;
     return <img src={src} alt={alt || ""} {...props} />;
   },
 }));
@@ -133,5 +152,12 @@ describe("About Component", () => {
     expect(screen.getByText("Information")).toBeInTheDocument();
     expect(screen.getByTestId("about-badge-experience")).toBeInTheDocument();
     expect(screen.getByTestId("about-pillar-card-0")).toBeInTheDocument();
+  });
+
+  it("should render decorative about illustration with aria-hidden", () => {
+    render(<About data={mockAboutData} dict={mockDict} />);
+    const illustration = screen.getByTestId("illustration-about");
+    expect(illustration).toBeInTheDocument();
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
   });
 });

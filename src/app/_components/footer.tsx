@@ -43,6 +43,17 @@ export function Footer({ data, dict }: FooterProps) {
     ? dict.footer.copyright.replace("{year}", currentYear.toString())
     : `© ${currentYear} ${data.name}. All rights reserved.`;
 
+  // Social Network Name Helper for Clean ARIA Labels
+  const getSocialAriaLabel = (icon: string, index: number): string => {
+    if (icon.includes("linkedin")) return "Connect on LinkedIn";
+    if (icon.includes("github")) return "View GitHub Profile";
+    if (icon.includes("twitter") || icon.includes("x-twitter")) return "Follow on X (Twitter)";
+    if (icon.includes("instagram")) return "Connect on Instagram";
+    if (icon.includes("youtube")) return "Visit YouTube Channel";
+    if (icon.includes("facebook")) return "Visit Facebook Profile";
+    return `Social link ${index + 1}`;
+  };
+
   return (
     <footer className="relative bg-white dark:bg-zinc-950 py-16 overflow-hidden" data-testid="footer">
       {/* Gradient top border accent */}
@@ -120,7 +131,7 @@ export function Footer({ data, dict }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="relative flex items-center justify-center w-12 h-12 rounded-xl border border-zinc-200/60 dark:border-zinc-800/50 text-zinc-500 dark:text-zinc-400 hover:text-white hover:border-transparent hover:-translate-y-2 hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-500 group/social overflow-hidden"
-                  aria-label={`Social link ${idx + 1}`}
+                  aria-label={getSocialAriaLabel(social.icon, idx)}
                 >
                   {/* Hover gradient bg */}
                   <span className="absolute inset-0 bg-gradient-to-br from-cyan-500 via-indigo-500 to-violet-500 opacity-0 group-hover/social:opacity-100 transition-opacity duration-300 rounded-xl" />

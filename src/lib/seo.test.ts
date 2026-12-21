@@ -4,7 +4,7 @@ import {
   generateOgMetadata,
   generateTwitterMetadata,
   generateWebsiteJsonLd,
-  generateOrganizationJsonLd,
+  generatePersonJsonLd,
   generatePageSeo,
   seoConfig,
 } from "./seo";
@@ -66,7 +66,7 @@ describe("generateOgMetadata", () => {
       description: "Desc",
       locale: "id",
     });
-    expect(result?.type).toBe("website");
+    expect(result).toMatchObject({ type: "website" });
   });
 
   it("should include alternateLocale excluding current locale", () => {
@@ -120,7 +120,7 @@ describe("generateTwitterMetadata", () => {
       title: "Test",
       description: "Desc",
     });
-    expect(result?.card).toBe("summary_large_image");
+    expect(result).toMatchObject({ card: "summary_large_image" });
   });
 
   it("should set title and description", () => {
@@ -163,12 +163,6 @@ describe("generateWebsiteJsonLd", () => {
     expect(result.inLanguage).toBe("en-US");
   });
 
-  it("should include search action with url template", () => {
-    const result = generateWebsiteJsonLd("id");
-    expect(result.potentialAction).toBeDefined();
-    expect(result.potentialAction["@type"]).toBe("SearchAction");
-  });
-
   it("should use siteUrl for URL", () => {
     const result = generateWebsiteJsonLd("en");
     expect(result.url).toBe(seoConfig.siteUrl);
@@ -176,29 +170,30 @@ describe("generateWebsiteJsonLd", () => {
 });
 
 // ============================================================
-// generateOrganizationJsonLd
+// generatePersonJsonLd
 // ============================================================
-describe("generateOrganizationJsonLd", () => {
-  it("should return Organization schema type", () => {
-    const result = generateOrganizationJsonLd();
-    expect(result["@type"]).toBe("Organization");
+describe("generatePersonJsonLd", () => {
+  it("should return Person schema type", () => {
+    const result = generatePersonJsonLd();
+    expect(result["@type"]).toBe("Person");
     expect(result["@context"]).toBe("https://schema.org");
   });
 
   it("should use siteUrl for url", () => {
-    const result = generateOrganizationJsonLd();
+    const result = generatePersonJsonLd();
     expect(result.url).toBe(seoConfig.siteUrl);
   });
 
   it("should use siteName for name", () => {
-    const result = generateOrganizationJsonLd();
+    const result = generatePersonJsonLd();
     expect(result.name).toBe(seoConfig.siteName);
   });
 
-  it("should include logo URL", () => {
-    const result = generateOrganizationJsonLd();
-    expect(result.logo).toContain(seoConfig.siteUrl);
-    expect(result.logo).toContain("icon-512x512.svg");
+  it("should include image URL and social sameAs links", () => {
+    const result = generatePersonJsonLd();
+    expect(result.image).toContain(seoConfig.siteUrl);
+    expect(result.sameAs.length).toBeGreaterThan(0);
+    expect(result.sameAs).toContain("https://github.com/amirisback");
   });
 });
 

@@ -9,8 +9,27 @@ import idDict from "@/dictionaries/id.json";
 import enDict from "@/dictionaries/en.json";
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, ...props }: { src: string; alt?: string; [key: string]: unknown }) => {
-    // eslint-disable-next-line @next/next/no-img-element
+  default: ({
+    src,
+    alt,
+    fill: _fill,
+    preload: _preload,
+    priority: _priority,
+    unoptimized: _unoptimized,
+    ...props
+  }: {
+    src: string;
+    alt?: string;
+    fill?: boolean;
+    preload?: boolean;
+    priority?: boolean;
+    unoptimized?: boolean;
+    [key: string]: unknown;
+  }) => {
+    void _fill;
+    void _preload;
+    void _priority;
+    void _unoptimized;
     return <img src={src} alt={alt || ""} {...props} />;
   },
 }));

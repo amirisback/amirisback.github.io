@@ -107,7 +107,6 @@ describe("CmsDashboard Component", () => {
     },
   };
 
-  const mockDict = {};
 
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn());
@@ -118,7 +117,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("renders correctly with form tabs and local save button", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
 
     expect(screen.getByText("CMS visual editor")).toBeInTheDocument();
     expect(screen.getByText("Save Locally")).toBeInTheDocument();
@@ -130,7 +129,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("switches tabs and displays respective section configuration forms", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
 
     // Click Hero Banner Tab
     fireEvent.click(screen.getByRole("button", { name: "Hero Banner" }));
@@ -174,7 +173,7 @@ describe("CmsDashboard Component", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
 
     const saveBtn = screen.getByText("Save Locally");
     fireEvent.click(saveBtn);
@@ -189,7 +188,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("handles validation in Raw JSON tab", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
 
     // Switch to Raw JSON Editor Tab
     fireEvent.click(screen.getByText("Raw JSON Editor"));
@@ -220,7 +219,7 @@ describe("CmsDashboard Component", () => {
       });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
 
     // Open Modal
     fireEvent.click(screen.getByText("Sync to GitHub"));
@@ -261,7 +260,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("handles adding navbar links in the form list", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     const addLinkBtn = screen.getByRole("button", { name: /Add Link/i });
     fireEvent.click(addLinkBtn);
@@ -270,7 +269,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("handles deleting navbar links in the form list", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     expect(screen.getByDisplayValue("Home")).toBeInTheDocument();
     
@@ -284,7 +283,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("handles moving items up and down in lists", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     const addLinkBtn = screen.getByRole("button", { name: /Add Link/i });
     fireEvent.click(addLinkBtn); // index 1
@@ -328,7 +327,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("handles hero typed texts modifications (string lists)", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     fireEvent.click(screen.getByRole("button", { name: "Hero Banner" }));
     
@@ -349,7 +348,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("shows error if github sync is triggered without token or invalid repo", async () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     // Open GitHub modal
     fireEvent.click(screen.getByText("Sync to GitHub"));
@@ -381,7 +380,7 @@ describe("CmsDashboard Component", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     fireEvent.click(screen.getByText("Sync to GitHub"));
     
@@ -409,7 +408,7 @@ describe("CmsDashboard Component", () => {
       });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     fireEvent.click(screen.getByText("Sync to GitHub"));
     
@@ -430,7 +429,7 @@ describe("CmsDashboard Component", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     const saveBtn = screen.getByText("Save Locally");
     fireEvent.click(saveBtn);
@@ -447,7 +446,7 @@ describe("CmsDashboard Component", () => {
       window.localStorage.setItem("cms_git_branch", "saved-branch");
     }
 
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
     
     fireEvent.click(screen.getByText("Sync to GitHub"));
     
@@ -459,7 +458,7 @@ describe("CmsDashboard Component", () => {
   });
 
   it("interacts with all other section forms and fields to ensure full functions coverage", () => {
-    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} dict={mockDict} lang="en" />);
+    render(<CmsDashboard initialContent={JSON.parse(JSON.stringify(mockInitialContent))} />);
 
     // 1. About Tab
     fireEvent.click(screen.getByRole("button", { name: "About & Skills" }));

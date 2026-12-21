@@ -36,6 +36,6 @@ describe("CvPage Server Component", () => {
 
     expect(metadata.title).toContain("Muhammad Faisal Amir");
     expect(metadata.description).toBeDefined();
-    expect(metadata.openGraph?.type).toBe("profile");
+    expect(metadata.openGraph).toMatchObject({ type: "profile" });
   });
 });

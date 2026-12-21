@@ -22,9 +22,29 @@ interface NavbarProps {
     };
   };
   currentLang: Locale;
+  onLocaleChange?: (newLocale: Locale) => void;
 }
 
-export function Navbar({ brand, links, dict, currentLang }: NavbarProps) {
+export function getNavIconClass(href: string): string {
+  switch (href) {
+    case "#home":
+      return "fas fa-house";
+    case "#about":
+      return "fas fa-user";
+    case "#service":
+      return "fas fa-layer-group";
+    case "#experience":
+      return "fas fa-briefcase";
+    case "#blog":
+      return "fas fa-pen-nib";
+    case "#contact":
+      return "fas fa-paper-plane";
+    default:
+      return "fas fa-compass";
+  }
+}
+
+export function Navbar({ brand, links, dict, currentLang, onLocaleChange }: NavbarProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [isSticky, setIsSticky] = useState(false);
@@ -57,9 +77,14 @@ export function Navbar({ brand, links, dict, currentLang }: NavbarProps) {
 
   const changeLanguage = (newLang: Locale) => {
     if (newLang === currentLang || isPending) return;
+    if (onLocaleChange) {
+      onLocaleChange(newLang);
+    }
     startTransition(async () => {
       await setLocaleAction(newLang);
-      router.refresh();
+      if (!onLocaleChange) {
+        router.refresh();
+      }
     });
   };
 
@@ -103,57 +128,71 @@ export function Navbar({ brand, links, dict, currentLang }: NavbarProps) {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center space-x-8">
+        <div className="hidden lg:flex items-center lg:gap-1 xl:gap-2">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`relative text-sm font-medium tracking-wide transition-all duration-300 ${
+              className={`group relative inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] xl:text-sm font-medium tracking-wide px-2.5 xl:px-3.5 py-1.5 transition-[color,background-color,box-shadow,transform] duration-200 motion-reduce:transition-none ${
                 isSticky
                   ? activeHash === link.href
-                    ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white px-4 py-1.5 rounded-full shadow-md shadow-cyan-500/20"
-                    : "text-zinc-600 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-400 px-4 py-1.5 nav-link-underline"
+                    ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white rounded-full shadow-md shadow-cyan-500/20"
+                    : "text-zinc-600 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-400 nav-link-underline"
                   : activeHash === link.href
-                  ? "text-white font-semibold px-4 py-1.5 bg-white/10 rounded-full backdrop-blur-sm"
-                  : "text-white/80 hover:text-white px-4 py-1.5"
+                  ? "text-white font-semibold bg-white/10 rounded-full backdrop-blur-sm"
+                  : "text-white/80 hover:text-white"
               }`}
             >
-              {getLinkLabel(link.href, link.label)}
+              <i
+                className={`${getNavIconClass(link.href)} text-[11px] w-3.5 text-center shrink-0 opacity-75 transition-transform duration-200 motion-reduce:transition-none group-hover:-translate-y-px group-hover:opacity-100 ${
+                  activeHash === link.href ? "opacity-100" : ""
+                }`}
+                aria-hidden="true"
+              />
+              <span>{getLinkLabel(link.href, link.label)}</span>
             </a>
           ))}
 
+          {/* Utility Controls Divider */}
+          <div
+            className={`flex items-center gap-2 ml-2 xl:ml-3 pl-2 xl:pl-3 border-l ${
+              isSticky
+                ? "border-zinc-300/60 dark:border-zinc-700/60"
+                : "border-white/20"
+            }`}
+          >
+            {/* Theme Toggle */}
+            <ThemeToggle isSticky={isSticky} />
 
-          {/* Theme Toggle */}
-          <ThemeToggle isSticky={isSticky} />
-
-          {/* Language Switcher */}
-          <div className="flex items-center space-x-1 border border-zinc-300/30 rounded-md p-0.5">
-            <button
-              onClick={() => changeLanguage("id")}
-              disabled={isPending}
-              className={`px-2 py-0.5 text-xs rounded font-semibold cursor-pointer transition-all ${
-                currentLang === "id"
-                  ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-md shadow-cyan-500/20"
-                  : isSticky
-                  ? "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                  : "text-white/70 hover:bg-white/10"
-              } ${isPending ? "opacity-60 cursor-wait" : ""}`}
-            >
-              ID
-            </button>
-            <button
-              onClick={() => changeLanguage("en")}
-              disabled={isPending}
-              className={`px-2 py-0.5 text-xs rounded font-semibold cursor-pointer transition-all ${
-                currentLang === "en"
-                  ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-md shadow-cyan-500/20"
-                  : isSticky
-                  ? "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                  : "text-white/70 hover:bg-white/10"
-              } ${isPending ? "opacity-60 cursor-wait" : ""}`}
-            >
-              EN
-            </button>
+            {/* Language Switcher */}
+            <div className="flex items-center space-x-1 border border-zinc-300/30 rounded-md p-0.5">
+              <button
+                onClick={() => changeLanguage("id")}
+                disabled={isPending}
+                className={`px-2 py-0.5 text-xs rounded font-semibold cursor-pointer transition-all ${
+                  currentLang === "id"
+                    ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-md shadow-cyan-500/20"
+                    : isSticky
+                    ? "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    : "text-white/70 hover:bg-white/10"
+                } ${isPending ? "opacity-60 cursor-wait" : ""}`}
+              >
+                ID
+              </button>
+              <button
+                onClick={() => changeLanguage("en")}
+                disabled={isPending}
+                className={`px-2 py-0.5 text-xs rounded font-semibold cursor-pointer transition-all ${
+                  currentLang === "en"
+                    ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-md shadow-cyan-500/20"
+                    : isSticky
+                    ? "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    : "text-white/70 hover:bg-white/10"
+                } ${isPending ? "opacity-60 cursor-wait" : ""}`}
+              >
+                EN
+              </button>
+            </div>
           </div>
         </div>
 
@@ -201,26 +240,37 @@ export function Navbar({ brand, links, dict, currentLang }: NavbarProps) {
             }`}
             aria-label="Toggle Menu"
           >
-            <i className={`fas ${isOpen ? "fa-times" : "fa-bars"} text-lg`} />
+            <i className={`fas ${isOpen ? "fa-times" : "fa-bars"} text-lg`} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Mobile Menu Panel */}
       {isOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl backdrop-saturate-150 border-b border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl shadow-black/10 dark:shadow-black/30 py-6 px-6 flex flex-col space-y-3">
+        <div
+          className="menu-panel-enter lg:hidden absolute top-full left-0 right-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl backdrop-saturate-150 border-b border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl shadow-black/10 dark:shadow-black/30 py-6 px-6 flex flex-col space-y-3"
+          data-testid="mobile-menu-panel"
+        >
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className={`text-base font-semibold py-2 transition-colors ${
+              className={`group flex items-center gap-3 text-base font-semibold py-2 transition-[transform,color,background-color] duration-200 motion-reduce:transition-none ${
                 activeHash === link.href
                   ? "bg-gradient-to-r from-cyan-500/10 to-violet-500/10 text-cyan-600 dark:text-cyan-400 border-l-4 border-cyan-500 pl-4 rounded-r-xl"
-                  : "text-zinc-700 dark:text-zinc-300 pl-4 hover:pl-5 hover:text-cyan-600 dark:hover:text-cyan-400"
+                  : "text-zinc-700 dark:text-zinc-300 pl-4 hover:translate-x-1 hover:text-cyan-600 dark:hover:text-cyan-400"
               }`}
             >
-              {getLinkLabel(link.href, link.label)}
+              <i
+                className={`${getNavIconClass(link.href)} text-xs w-4 text-center shrink-0 transition-opacity duration-200 motion-reduce:transition-none ${
+                  activeHash === link.href
+                    ? "opacity-100 text-cyan-500 dark:text-cyan-400"
+                    : "opacity-70 group-hover:opacity-100"
+                }`}
+                aria-hidden="true"
+              />
+              <span>{getLinkLabel(link.href, link.label)}</span>
             </a>
           ))}
         </div>

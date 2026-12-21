@@ -3,8 +3,27 @@ import { describe, it, expect, vi } from "vitest";
 import { Hero } from "./hero";
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, ...props }: { src: string; alt?: string; [key: string]: unknown }) => {
-    // eslint-disable-next-line @next/next/no-img-element
+  default: ({
+    src,
+    alt,
+    fill: _fill,
+    preload: _preload,
+    priority: _priority,
+    unoptimized: _unoptimized,
+    ...props
+  }: {
+    src: string;
+    alt?: string;
+    fill?: boolean;
+    preload?: boolean;
+    priority?: boolean;
+    unoptimized?: boolean;
+    [key: string]: unknown;
+  }) => {
+    void _fill;
+    void _preload;
+    void _priority;
+    void _unoptimized;
     return <img src={src} alt={alt || ""} {...props} />;
   },
 }));
@@ -85,5 +104,12 @@ describe("Hero Component", () => {
     // Verify 3D gyroscopic orbital rings
     expect(screen.getByTestId("hero-orbit-ring-1")).toBeInTheDocument();
     expect(screen.getByTestId("hero-orbit-ring-2")).toBeInTheDocument();
+  });
+
+  it("should render decorative home illustration with aria-hidden", () => {
+    render(<Hero data={mockHeroData} />);
+    const illustration = screen.getByTestId("illustration-home");
+    expect(illustration).toBeInTheDocument();
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
   });
 });

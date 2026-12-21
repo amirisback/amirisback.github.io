@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Muhammad Faisal Amir",
-    "keywords": "Muhammad Faisal Amir",
-    "description": "Muhammad Faisal Amir",
+    "title": "Muhammad Faisal Amir — Software Engineer",
+    "keywords": "Muhammad Faisal Amir, Software Engineer, Android Developer, Kotlin, Jetpack Compose, Next.js, TypeScript, Frogo SDK",
+    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 6+ years of experience building Native Android apps and Modern Web solutions.",
     "favicon": "https://avatars.githubusercontent.com/u/24654871?v=4"
   },
   "navbar": {
@@ -534,7 +534,7 @@
       },
       {
         "icon": "fab fa-android",
-        "title": "SJI (School of Journalism) Indonesia)",
+        "title": "SJI (School of Journalism Indonesia)",
         "description": "Contributed to engineering the SJI Android application while working at PT Qomunal.",
         "description_id": "Berkontribusi dalam pengembangan aplikasi Android SJI saat bekerja di PT Qomunal.",
         "delay": "0.4s",
@@ -693,8 +693,8 @@
         "company": "Chat Aja Messenger",
         "location": "Bandung, Jawa Barat, Indonesia",
         "side": "left",
-        "type": "Full-time",
-        "type_id": "Penuh Waktu",
+        "type": "Internship",
+        "type_id": "Magang",
         "description": "Engineered core instant messaging and media distribution capabilities for an enterprise messaging platform.",
         "description_id": "Membangun kapabilitas pesan instan dan distribusi media untuk platform perpesanan tingkat enterprise.",
         "highlights": [
@@ -715,8 +715,8 @@
         "company": "GITS Indonesia",
         "location": "Jl. Margacinta No. 29 Bandung, Indonesia",
         "side": "right",
-        "type": "Internship",
-        "type_id": "Magang",
+        "type": "Full-time",
+        "type_id": "Penuh Waktu",
         "description": "Contributed to native Android client mobile applications for prominent enterprise and government clients under agile workflows.",
         "description_id": "Berkontribusi dalam pengembangan aplikasi native Android untuk klien enterprise dan instansi pemerintah terkemuka dengan metodologi agile.",
         "highlights": [
@@ -789,8 +789,8 @@
     "copyright": "Muhammad Faisal Amir, All Rights Reserved 2026",
     "socials": [
       {
-        "icon": "fab fa-twitter",
-        "url": "https://twitter.com/faisalamircs"
+        "icon": "fab fa-x-twitter",
+        "url": "https://x.com/faisalamircs"
       },
       {
         "icon": "fab fa-facebook-f",

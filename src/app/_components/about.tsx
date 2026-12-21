@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ScrollReveal } from "./scroll-reveal";
 import { TiltCard3D } from "./tilt-card-3d";
 import { AboutBackground3D } from "./about-background-3d";
+import { AboutIllustration } from "./menu-illustrations";
 
 interface Skill {
   name: string;
@@ -29,6 +30,8 @@ interface AboutProps {
       sectionLabel: string;
       sectionTitle: string;
       description?: string;
+      exploreProjects?: string;
+      careerTimeline?: string;
       badges?: {
         experience?: string;
         openSource?: string;
@@ -270,14 +273,14 @@ export function About({ data, dict }: AboutProps) {
                 className="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 text-white shadow-lg hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:scale-[1.02] transition-all duration-300"
               >
                 <i className="fas fa-layer-group mr-2 text-xs" />
-                <span>Explore Featured Projects</span>
+                <span>{dict.about.exploreProjects || "Explore Featured Projects"}</span>
               </a>
               <a
                 href="#experience"
                 className="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-zinc-100 dark:bg-white/10 text-zinc-800 dark:text-white border border-zinc-200 dark:border-white/20 hover:bg-zinc-200 dark:hover:bg-white/20 transition-all duration-300"
               >
-                <i className="fas fa-timeline mr-2 text-xs" />
-                <span>Career Timeline</span>
+                <i className="fas fa-clock-rotate-left mr-2 text-xs" />
+                <span>{dict.about.careerTimeline || "Career Timeline"}</span>
               </a>
             </ScrollReveal>
           </div>
@@ -286,6 +289,9 @@ export function About({ data, dict }: AboutProps) {
         {/* Bottom Section: 3 Interactive 3D Engineering Pillar Cards */}
         <div className="mt-24 pt-12 border-t border-zinc-200/60 dark:border-white/10">
           <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <div className="illus-scroll-settle flex justify-center mb-5">
+              <AboutIllustration className="w-[180px] h-[84px] sm:w-[220px] sm:h-[103px]" />
+            </div>
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
               {dict.about.pillarsTitle || "Pilar Rekayasa & Keahlian Utama"}
             </h3>

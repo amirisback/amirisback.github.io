@@ -5,8 +5,8 @@ import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 import { i18n } from "@/i18n/config";
 
-// Base URL for the site — update in .env for production
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+// Base URL for the site — update in .env / .env.production for production
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://amirisback.github.io";
 const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Muhammad Faisal Amir";
 
 export const seoConfig = {
@@ -94,27 +94,30 @@ export function generateWebsiteJsonLd(locale: Locale) {
     name: seoConfig.siteName,
     url: seoConfig.siteUrl,
     inLanguage: locale === "id" ? "id-ID" : "en-US",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${seoConfig.siteUrl}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
 /**
- * Generate JSON-LD structured data for an Organization
+ * Generate JSON-LD structured data for a Person (portfolio owner)
  */
-export function generateOrganizationJsonLd() {
+export function generatePersonJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "Person",
     name: seoConfig.siteName,
     url: seoConfig.siteUrl,
-    logo: `${seoConfig.siteUrl}/icon-512x512.svg`,
+    image: `${seoConfig.siteUrl}/img/hero.png`,
+    jobTitle: "Software Engineer",
+    description:
+      "Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript).",
+    sameAs: [
+      "https://github.com/amirisback",
+      "https://www.linkedin.com/in/faisalamircs/",
+      "https://medium.com/@faisalamircs",
+      "https://x.com/faisalamircs",
+      "https://www.instagram.com/faisalamircs/",
+      "https://www.youtube.com/channel/UCl6r1ZXaZNY1ED0rd1rtJxg",
+    ],
   };
 }
 
@@ -137,7 +140,8 @@ export function generatePageSeo({
   images?: string[];
   noIndex?: boolean;
 }): Metadata {
-  const fullTitle = pathname === "" || pathname === "/" ? title : `${title} — ${seoConfig.siteName}`;
+  const fullTitle =
+    pathname === "" || pathname === "/" ? title : `${title} — ${seoConfig.siteName}`;
 
   return {
     metadataBase: new URL(seoConfig.siteUrl),
@@ -145,14 +149,22 @@ export function generatePageSeo({
     description,
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true, "max-image-preview": "large" as const, "max-snippet": -1, "max-video-preview": -1 },
+      : {
+          index: true,
+          follow: true,
+          "max-image-preview": "large" as const,
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
     icons: {
       icon: [
+        { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
         { url: "/icon-192x192.svg", sizes: "192x192", type: "image/svg+xml" },
         { url: "/icon-512x512.svg", sizes: "512x512", type: "image/svg+xml" },
       ],
       apple: [
-        { url: "/icon-192x192.svg", sizes: "192x192", type: "image/svg+xml" },
+        { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
       ],
     },
     alternates: generateAlternates(pathname),

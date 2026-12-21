@@ -2,6 +2,7 @@ import Image from "next/image";
 import { TypingText } from "./typing-text";
 import { TiltCard3D } from "./tilt-card-3d";
 import { HeroBackground3D } from "./hero-background-3d";
+import { HeroIllustration } from "./menu-illustrations";
 
 interface HeroButton {
   label: string;
@@ -30,8 +31,14 @@ interface HeroProps {
 export function Hero({ data, dict }: HeroProps) {
   const videoId = data.videoBackground;
   const videoSrc = videoId
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&playlist=${videoId}`
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&controls=0&rel=0&playsinline=1&playlist=${videoId}`
     : null;
+  const heroImageSrc =
+    data.heroImage.startsWith("http://") ||
+    data.heroImage.startsWith("https://") ||
+    data.heroImage.startsWith("/")
+      ? data.heroImage
+      : `/${data.heroImage}`;
 
   return (
     <section
@@ -73,6 +80,7 @@ export function Hero({ data, dict }: HeroProps) {
               src={videoSrc}
               className="absolute top-0 left-0 w-full h-full border-0 object-cover"
               allow="autoplay; encrypted-media"
+              loading="lazy"
               title="Hero Background Video"
             />
           </div>
@@ -83,8 +91,9 @@ export function Hero({ data, dict }: HeroProps) {
 
       {/* Main Content Container */}
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 w-full z-20 py-16 lg:py-24">
-        <div className="glass-strong rounded-3xl p-8 md:p-12 lg:p-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="relative overflow-hidden glass-strong rounded-3xl p-8 md:p-12 lg:p-16">
+          <HeroIllustration className="hidden md:block absolute -bottom-2 -left-2 lg:bottom-3 lg:left-5 w-56 lg:w-64 opacity-35 z-0" />
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             {/* Hero Left Column (Content) */}
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-6">
               <p className="text-lg md:text-xl font-medium tracking-widest uppercase text-cyan-300/80">
@@ -199,10 +208,10 @@ export function Hero({ data, dict }: HeroProps) {
                   {/* Inner image container (fixed upright) */}
                   <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-900 shadow-2xl">
                     <Image
-                      src={`/${data.heroImage}`}
+                      src={heroImageSrc}
                       alt={data.name}
                       fill
-                      priority
+                      preload
                       className="object-cover"
                       sizes="(max-width: 1024px) 320px, 384px"
                     />

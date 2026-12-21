@@ -33,6 +33,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 bun-debug.log*
+eslint_*.log
+lint_output.txt
+
+# local env overrides
+.env.local
+.env.*.local
 
 # vercel
 .vercel

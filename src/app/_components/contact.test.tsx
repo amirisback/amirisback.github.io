@@ -347,4 +347,43 @@ describe("Contact Component", () => {
       value: originalLocation,
     });
   });
+
+  it("renders decorative contact illustration with aria-hidden", () => {
+    render(<Contact data={mockData} dict={mockDictEn} />);
+    const illustration = screen.getByTestId("illustration-contact");
+    expect(illustration).toBeInTheDocument();
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("uses fallback labels with minimal dictionary and clears field errors when editing", async () => {
+    const minimalData = {
+      name: "",
+      address: "",
+      phone: "",
+      email: "",
+      socials: [
+        { icon: "fab fa-youtube", url: "https://youtube.com" },
+        { icon: "fab fa-facebook", url: "https://facebook.com" },
+        { icon: "fas fa-globe", url: "https://example.com" },
+      ],
+    };
+    render(<Contact data={minimalData} dict={{ contact: {} }} />);
+
+    expect(screen.getByText("Contact Me")).toBeInTheDocument();
+    expect(screen.getByText("Let's Build Something High-Impact")).toBeInTheDocument();
+    expect(screen.getByLabelText("Visit YouTube Channel")).toBeInTheDocument();
+    expect(screen.getByLabelText("Visit Facebook Profile")).toBeInTheDocument();
+    expect(screen.getByLabelText("Social link 3")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("contact-submit-btn"));
+    expect(await screen.findAllByText("This field is required.")).toHaveLength(4);
+
+    fireEvent.change(screen.getByTestId("contact-email-input"), { target: { value: "a@b.com" } });
+    fireEvent.change(screen.getByTestId("contact-subject-input"), { target: { value: "Hi" } });
+    fireEvent.change(screen.getByTestId("contact-message-input"), { target: { value: "Hello" } });
+
+    expect(screen.getByTestId("contact-email-input")).not.toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByTestId("contact-subject-input")).not.toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByTestId("contact-message-input")).not.toHaveAttribute("aria-invalid", "true");
+  });
 });

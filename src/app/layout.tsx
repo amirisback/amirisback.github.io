@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { getCurrentLocale, getCurrentDictionary } from "@/lib/i18n-server";
-import { generatePageSeo, generateOrganizationJsonLd } from "@/lib/seo";
+import { generatePageSeo, generatePersonJsonLd, seoConfig } from "@/lib/seo";
 import { getThemeInitScript } from "@/lib/theme-init";
 import "./globals.css";
 
@@ -32,14 +32,14 @@ export async function generateMetadata(): Promise<Metadata> {
     formatDetection: {
       telephone: false,
     },
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+    metadataBase: new URL(seoConfig.siteUrl),
   };
 }
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -52,7 +52,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getCurrentLocale();
-  const organizationJsonLd = generateOrganizationJsonLd();
+  const personJsonLd = generatePersonJsonLd();
 
   return (
     <html
@@ -63,16 +63,19 @@ export default async function RootLayout({
       <head>
         {/* Blocking theme init — prevents flash of wrong theme */}
         <script>{getThemeInitScript()}</script>
-        {/* FontAwesome Icons */}
+        {/* FontAwesome Icons 6.7.2 with SRI */}
         <link
           rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
         />
-        {/* JSON-LD Structured Data — Organization */}
+        {/* JSON-LD Structured Data — Person */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(personJsonLd),
           }}
         />
       </head>

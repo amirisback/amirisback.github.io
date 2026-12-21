@@ -206,7 +206,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         role: "Author",
         description:
           "Custom virtual keyboard implementation exploring Android InputMethodService architecture.",
-        link: "https://github.com/amirisback/keyboard-like-google",
+        link: "https://github.com/amirisback/keyboard",
       },
     ],
     publications: [
@@ -398,7 +398,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         role: "Author",
         description:
           "Implementasi papan ketik virtual Android kustom menggunakan arsitektur InputMethodService.",
-        link: "https://github.com/amirisback/keyboard-like-google",
+        link: "https://github.com/amirisback/keyboard",
       },
     ],
     publications: [

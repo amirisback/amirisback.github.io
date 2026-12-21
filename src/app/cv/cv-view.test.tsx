@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { CvView } from "./cv-view";
 
@@ -89,7 +89,7 @@ describe("CvView Component", () => {
     printSpy.mockRestore();
   });
 
-  it("switches language to Indonesian and back to English interactively", () => {
+  it("switches language to Indonesian and back to English interactively", async () => {
     render(<CvView initialLocale="en" dict={mockDict} />);
 
     const idButton = screen.getByRole("button", { name: "ID" });
@@ -97,7 +97,7 @@ describe("CvView Component", () => {
 
     // Switch to Indonesian
     fireEvent.click(idButton);
-    expect(idButton).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() => expect(idButton).toHaveAttribute("aria-pressed", "true"));
     expect(
       screen.getByText(
         /Software Engineer yang berdedikasi dan berorientasi pada pencapaian/i
@@ -106,7 +106,7 @@ describe("CvView Component", () => {
 
     // Switch back to English
     fireEvent.click(enButton);
-    expect(enButton).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() => expect(enButton).toHaveAttribute("aria-pressed", "true"));
     expect(
       screen.getByText(
         /Accomplished and growth-oriented Software Engineer/i

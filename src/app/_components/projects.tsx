@@ -1,6 +1,7 @@
 import { ScrollReveal } from "./scroll-reveal";
 import { ProjectThumbnail } from "./project-thumbnail";
 import { TiltCard3D } from "./tilt-card-3d";
+import { ProjectsIllustration } from "./menu-illustrations";
 
 export interface ProjectItem {
   icon: string;
@@ -29,6 +30,7 @@ export interface ProjectsProps {
       flagshipSubtitle?: string;
       allProjectsTitle?: string;
       allProjectsSubtitle?: string;
+      catalogLabel?: string;
       liveDemo?: string;
       visitApp?: string;
     };
@@ -69,7 +71,7 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
         )}
 
         {/* Thumbnail / Mockup Preview */}
-        <div className={`[transform:translateZ(${isFeatured ? "22px" : "18px"})]`}>
+        <div className={isFeatured ? "[transform:translateZ(22px)]" : "[transform:translateZ(18px)]"}>
           <ProjectThumbnail
             title={item.title}
             thumbnail={item.thumbnail}
@@ -81,7 +83,7 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
         </div>
 
         {/* Title & Description */}
-        <div className={`space-y-2.5 [transform:translateZ(${isFeatured ? "30px" : "25px"})]`}>
+        <div className={`space-y-2.5 ${isFeatured ? "[transform:translateZ(30px)]" : "[transform:translateZ(25px)]"}`}>
           <div className="flex items-center gap-2.5">
             {!isFeatured && (
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-500/10 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0 shadow-sm">
@@ -156,9 +158,9 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
           {/* Project Link Action */}
           {item.url && (
             <div
-              className={`pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between gap-3 font-semibold [transform:translateZ(${
-                isFeatured ? "34px" : "15px"
-              })]`}
+              className={`pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between gap-3 font-semibold ${
+                isFeatured ? "[transform:translateZ(34px)]" : "[transform:translateZ(15px)]"
+              }`}
             >
               {hasSplitLinks ? (
                 <>
@@ -233,6 +235,9 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center">
+          <div className="illus-scroll-settle flex justify-center mb-4">
+            <ProjectsIllustration className="w-[170px] h-[85px] sm:w-[210px] sm:h-[105px]" />
+          </div>
           <div className="flex items-center space-x-3 mb-2">
             <span className="section-accent-line" />
             <span className="text-sm font-bold uppercase tracking-wider section-label">
@@ -272,7 +277,7 @@ export function Projects({ data, dict, currentLang }: ProjectsProps) {
             <div className="flex items-center space-x-3 mb-2">
               <span className="section-accent-line" />
               <span className="text-xs font-bold uppercase tracking-wider section-label">
-                Catalog & Archive
+                {dict.portfolio.catalogLabel || "Catalog & Archive"}
               </span>
               <span className="section-accent-line" />
             </div>
