@@ -10,8 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const description =
     locale === "id"
-      ? "Resume dan Curriculum Vitae profesional Muhammad Faisal Amir. Software Engineer berpengalaman 6+ tahun dalam ekosistem Android Native (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
-      : "Professional Curriculum Vitae & Resume of Muhammad Faisal Amir. Software Engineer with 6+ years of experience in Native Android (Kotlin, Jetpack Compose) & Modern Web (Next.js, TypeScript).";
+      ? "Resume dan Curriculum Vitae profesional Muhammad Faisal Amir. Software Engineer berpengalaman 7+ tahun dalam ekosistem Android Native (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
+      : "Professional Curriculum Vitae & Resume of Muhammad Faisal Amir. Software Engineer with 7+ years of experience in Native Android (Kotlin, Jetpack Compose) & Modern Web (Next.js, TypeScript).";
 
   return {
     title,

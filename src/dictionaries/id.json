@@ -68,16 +68,16 @@
   "about": {
     "sectionLabel": "Pelajari Tentang Saya",
     "sectionTitle": "Informasi & Arsitektur Rekayasa",
-    "description": "Saya adalah seorang Software Engineer dengan pengalaman lebih dari 6 tahun dalam mengembangkan aplikasi native Android dan solusi web modern. Keahlian teknis saya berfokus pada pengembangan native Android dengan Kotlin dan Jetpack Compose, serta teknologi web modern termasuk Next.js, TypeScript, dan Tailwind CSS.\n\nSepanjang perjalanan karier saya di berbagai platform fintech, e-commerce, dan kesehatan digital, serta mengelola alat open-source dalam ekosistem Frogo, saya berfokus pada arsitektur yang bersih, basis kode modular, dan desain perangkat lunak yang mudah dikembangkan. Saya berkomitmen untuk memecahkan tantangan teknis yang kompleks dan membangun produk berkualitas tinggi serta terukur yang memberikan dampak berkelanjutan.",
+    "description": "Saya adalah seorang Software Engineer dengan pengalaman lebih dari 7 tahun dalam mengembangkan aplikasi native Android dan solusi web modern. Keahlian teknis saya berfokus pada pengembangan native Android dengan Kotlin dan Jetpack Compose, serta teknologi web modern termasuk Next.js, TypeScript, dan Tailwind CSS.\n\nSepanjang perjalanan karier saya di berbagai platform fintech, e-commerce, dan kesehatan digital, serta mengelola alat open-source dalam ekosistem Frogo, saya berfokus pada arsitektur yang bersih, basis kode modular, dan desain perangkat lunak yang mudah dikembangkan. Saya berkomitmen untuk memecahkan tantangan teknis yang kompleks dan membangun produk berkualitas tinggi serta terukur yang memberikan dampak berkelanjutan.",
     "exploreProjects": "Jelajahi Proyek Pilihan",
     "careerTimeline": "Linimasa Karier",
     "badges": {
-      "experience": "6+ Tahun Rekayasa",
+      "experience": "7+ Tahun Rekayasa",
       "openSource": "Frogo Open Source",
       "architecture": "Arsitektur Bersih"
     },
     "metrics": {
-      "expYears": { "value": "6+", "label": "Tahun Pengalaman Rekayasa" },
+      "expYears": { "value": "7+", "label": "Tahun Pengalaman Rekayasa" },
       "openSource": { "value": "30+", "label": "Modul & Tools Open Source" },
       "enterpriseTier": { "value": "Enterprise", "label": "Skala Fintech & Kesehatan" },
       "modernStack": { "value": "100%", "label": "Arsitektur Modern & Bersih" }
@@ -166,7 +166,7 @@
   },
   "metadata": {
     "title": "Muhammad Faisal Amir — Software Engineer",
-    "description": "Portofolio Muhammad Faisal Amir, Software Engineer berpengalaman 6+ tahun di Native Android (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
+    "description": "Portofolio Muhammad Faisal Amir, Software Engineer berpengalaman 7+ tahun di Native Android (Kotlin, Jetpack Compose) dan Web Modern (Next.js, TypeScript)."
   },
   "error": {
     "notFound": "Halaman tidak ditemukan",

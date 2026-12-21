@@ -68,16 +68,16 @@
   "about": {
     "sectionLabel": "Learn About Me",
     "sectionTitle": "Information & Engineering Architecture",
-    "description": "I am a Software Engineer with over 6 years of experience engineering native Android applications and modern web solutions. My technical expertise centers on native Android development with Kotlin and Jetpack Compose, alongside modern web technologies including Next.js, TypeScript, and Tailwind CSS.\n\nThroughout my work across fintech, e-commerce, and digital health platforms, as well as maintaining open-source tools in the Frogo ecosystem, I focus on clean architecture, modular codebases, and maintainable software design. I am committed to solving complex technical challenges and building scalable, high-quality products that deliver lasting impact.",
+    "description": "I am a Software Engineer with over 7 years of experience engineering native Android applications and modern web solutions. My technical expertise centers on native Android development with Kotlin and Jetpack Compose, alongside modern web technologies including Next.js, TypeScript, and Tailwind CSS.\n\nThroughout my work across fintech, e-commerce, and digital health platforms, as well as maintaining open-source tools in the Frogo ecosystem, I focus on clean architecture, modular codebases, and maintainable software design. I am committed to solving complex technical challenges and building scalable, high-quality products that deliver lasting impact.",
     "exploreProjects": "Explore Featured Projects",
     "careerTimeline": "Career Timeline",
     "badges": {
-      "experience": "6+ Years Experience",
+      "experience": "7+ Years Experience",
       "openSource": "Frogo Open Source",
       "architecture": "Clean Architecture"
     },
     "metrics": {
-      "expYears": { "value": "6+", "label": "Years Engineering Experience" },
+      "expYears": { "value": "7+", "label": "Years Engineering Experience" },
       "openSource": { "value": "30+", "label": "Open Source Repos & Tools" },
       "enterpriseTier": { "value": "Enterprise", "label": "Fintech & Health Scale" },
       "modernStack": { "value": "100%", "label": "Modern Clean Architecture" }
@@ -166,7 +166,7 @@
   },
   "metadata": {
     "title": "Muhammad Faisal Amir — Software Engineer",
-    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 6+ years of experience in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript)."
+    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 7+ years of experience in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript)."
   },
   "error": {
     "notFound": "Page not found",

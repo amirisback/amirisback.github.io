@@ -101,7 +101,7 @@ describe("Comprehensive Localization & Antislop Verification", () => {
 
     expect(screen.getByText("Pelajari Tentang Saya")).toBeInTheDocument();
     expect(screen.getByText(/Informasi/i)).toBeInTheDocument();
-    expect(screen.getByText(/Saya adalah seorang Software Engineer dengan pengalaman lebih dari 6 tahun/i)).toBeInTheDocument();
+    expect(screen.getByText(/Saya adalah seorang Software Engineer dengan pengalaman lebih dari 7 tahun/i)).toBeInTheDocument();
   });
 
   it("Projects Component renders Indonesian description when currentLang is id", () => {

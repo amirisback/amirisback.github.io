@@ -2,7 +2,7 @@
   "meta": {
     "title": "Muhammad Faisal Amir — Software Engineer",
     "keywords": "Muhammad Faisal Amir, Software Engineer, Android Developer, Kotlin, Jetpack Compose, Next.js, TypeScript, Frogo SDK",
-    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 6+ years of experience building Native Android apps and Modern Web solutions.",
+    "description": "Portfolio of Muhammad Faisal Amir, Software Engineer with 7+ years of experience building Native Android apps and Modern Web solutions.",
     "favicon": "https://avatars.githubusercontent.com/u/24654871?v=4"
   },
   "navbar": {
@@ -57,7 +57,7 @@
     "sectionLabel": "Learn About Me",
     "sectionTitle": "Information",
     "image": "img/about.png",
-    "description": "I am a Software Engineer with over 6 years of experience engineering native Android applications and modern web solutions. My technical expertise centers on native Android development with Kotlin and Jetpack Compose, alongside modern web technologies including Next.js, TypeScript, and Tailwind CSS.\n\nThroughout my work across fintech, e-commerce, and digital health platforms, as well as maintaining open-source tools in the Frogo ecosystem, I focus on clean architecture, modular codebases, and maintainable software design. I am committed to solving complex technical challenges and building scalable, high-quality products that deliver lasting impact."
+    "description": "I am a Software Engineer with over 7 years of experience engineering native Android applications and modern web solutions. My technical expertise centers on native Android development with Kotlin and Jetpack Compose, alongside modern web technologies including Next.js, TypeScript, and Tailwind CSS.\n\nThroughout my work across fintech, e-commerce, and digital health platforms, as well as maintaining open-source tools in the Frogo ecosystem, I focus on clean architecture, modular codebases, and maintainable software design. I am committed to solving complex technical challenges and building scalable, high-quality products that deliver lasting impact."
   },
   "services": {
     "sectionLabel": "What have I been doing all this time?",
@@ -602,14 +602,14 @@
     "sectionTitle": "Working Experience",
     "items": [
       {
-        "date": "September 2023 - Now",
+        "date": "September 2023 - Dec 2026",
         "title": "Software Engineer",
         "company": "Qomunal",
         "location": "Jakarta Selatan, DKI Jakarta, Indonesia",
         "side": "left",
         "type": "Full-time",
         "type_id": "Penuh Waktu",
-        "description": "Architecting and engineering enterprise mobile and web applications across fintech, digital publishing, and wellness sectors. Leading frontend and mobile development with scalable clean architecture.",
+        "description": "Architected and engineered enterprise mobile and web applications across fintech, digital publishing, and wellness sectors. Led frontend and mobile development with scalable clean architecture.",
         "description_id": "Merancang arsitektur dan membangun aplikasi mobile dan web skala enterprise di sektor fintech, media digital, dan wellness. Memimpin pengembangan frontend dan mobile dengan arsitektur bersih yang skalabel.",
         "highlights": [
           "Engineered multi-platform applications including Qomunal Fintech, SJI, NewLife, and Tokowibu.",
@@ -676,12 +676,12 @@
         "description": "Graduated with Bachelor of Computer Science in Informatics from School of Computing, Telkom University. Specialized in Android mobile application frameworks, clean architecture, and modular software engineering.",
         "description_id": "Menyelesaikan pendidikan Strata 1 (S1) Teknik Informatika di Fakultas Informatika, Universitas Telkom. Berfokus pada perancangan framework aplikasi Android, arsitektur bersih, dan rekayasa perangkat lunak modular.",
         "highlights": [
-          "Awarded Bachelor of Computer Science (S.Kom.) under Rector Decree No. KR.149/AKD15/AKD-BAA/2022 (National Diploma No: 552012022001490).",
+          "Awarded Bachelor of Computer Science (S.Kom.), Telkom University (March 2022).",
           "Final Project Research: 'Framework Developer for Creating Nutrition-Related Applications based on Android Platform'.",
           "Formally awarded official Copyright Certificate from Kemdiktisaintek for 'MicroNutrient Application Generator'."
         ],
         "highlights_id": [
-          "Meraih gelar Sarjana Komputer (S.Kom.) berdasarkan SK Rektor No. KR.149/AKD15/AKD-BAA/2022 (No. Ijazah Nasional: 552012022001490).",
+          "Meraih gelar Sarjana Komputer (S.Kom.), Universitas Telkom (Maret 2022).",
           "Penelitian Tugas Akhir: 'Pengembang Framework untuk Membuat Aplikasi Seputar Permasalahan Gizi berbasis Platform Android'.",
           "Memperoleh Sertifikat Hak Cipta resmi dari Kemdiktisaintek untuk karya 'Generator Aplikasi MicroNutrient'."
         ],

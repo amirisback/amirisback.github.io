@@ -79,7 +79,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       mediumUrl: "https://medium.com/@faisalamircs",
     },
     summary:
-      "Accomplished and growth-oriented Software Engineer with over 6 years of hands-on experience specializing in Native Android Development (Kotlin, Java, Jetpack Compose) and modern Frontend Web Development (Next.js, TypeScript, Tailwind CSS). Demonstrated success in architecting scalable mobile applications, engineering reusable developer SDKs/libraries, and establishing automated CI/CD build pipelines. Founder and lead maintainer of the open-source Frogobox ecosystem (e.g., Frogo-Recycler-View, Frogo SDK). Proven background delivering mission-critical applications across fintech, e-commerce, journalism, healthcare, and enterprise messaging. Strong advocate of clean architecture (MVVM/MVI), reactive programming, and AI-accelerated modern development workflows.",
+      "Accomplished and growth-oriented Software Engineer with over 7 years of hands-on experience specializing in Native Android Development (Kotlin, Java, Jetpack Compose) and modern Frontend Web Development (Next.js, TypeScript, Tailwind CSS). Demonstrated success in architecting scalable mobile applications, engineering reusable developer SDKs/libraries, and establishing automated CI/CD build pipelines. Founder and lead maintainer of the open-source Frogobox ecosystem (e.g., Frogo-Recycler-View, Frogo SDK). Proven background delivering mission-critical applications across fintech, e-commerce, journalism, healthcare, and enterprise messaging. Strong advocate of clean architecture (MVVM/MVI), reactive programming, and AI-accelerated modern development workflows.",
     skills: [
       {
         category: "Mobile Development",
@@ -99,17 +99,17 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       {
         category: "Testing & Quality",
         skills:
-          "Test-Driven Development (TDD), Unit Testing (JUnit, Mockito), Systematic Debugging, Android Profiler (Memory, CPU, Network), Lint Analysis.",
+          "Test-Driven Development (TDD), Unit Testing (JUnit, Mockito, Vitest, React Testing Library), Systematic Debugging, Android Profiler (Memory, CPU, Network), Lint Analysis.",
       },
       {
         category: "DevOps & Tooling",
         skills:
-          "Git, GitHub Actions (Automated Android CI/CD), Gradle (Kotlin DSL & Groovy), Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).",
+          "Git, GitHub Actions (Automated Android CI/CD), Gradle (Kotlin DSL & Groovy), Bun, ESLint, Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).",
       },
       {
         category: "Methodologies",
         skills:
-          "Agile / Scrum, Cross-Functional Collaboration, Technical Documentation, Open-Source Maintenance, AI Vibes Coding & Prompt Engineering.",
+          "Agile / Scrum, Cross-Functional Collaboration, Technical Documentation, Open-Source Maintenance, AI-Assisted Software Engineering & Agentic Workflows.",
       },
     ],
     experience: [
@@ -117,9 +117,9 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         company: "Qomunal (PT Qomunal / PT Aset Solusi Digital)",
         location: "Jakarta Selatan, Indonesia",
         role: "Software Engineer (Android & Frontend Next.js)",
-        period: "September 2023 – Present",
+        period: "September 2023 – December 2026",
         bullets: [
-          "Architect and engineer high-performance Android applications and modern Next.js web solutions across multiple business verticals.",
+          "Architected and engineered high-performance Android applications and modern Next.js web solutions across multiple business verticals.",
           "Spearheaded end-to-end development of production applications: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Mindfulness/Audio App), and NewLife (Maternal Care Companion).",
           "Migrated legacy UI components to Jetpack Compose and Kotlin Coroutines/Flow, reducing UI boilerplate by over 40% and improving frame rendering rates.",
           "Collaborated closely with product designers, product managers, and backend engineers to integrate RESTful endpoints, token authentication, and robust offline caching mechanisms.",
@@ -208,6 +208,27 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
           "Custom virtual keyboard implementation exploring Android InputMethodService architecture.",
         link: "https://github.com/amirisback/keyboard",
       },
+      {
+        title: "Life Calculator Financial",
+        role: "Creator (Next.js / TypeScript)",
+        description:
+          "Integrated financial and business calculator tailored to Indonesian regulations (BEP, BPHTB, mortgages, compound interest, and depreciation).",
+        link: "https://financial-math-amir.vercel.app/",
+      },
+      {
+        title: "Magic Clipper AI",
+        role: "Creator (Next.js / AI Media)",
+        description:
+          "Web-based AI video clipping tool for automated trimming and clip processing.",
+        link: "https://clipper-magic.vercel.app/",
+      },
+      {
+        title: "KulaPOS",
+        role: "Creator (Next.js / Web POS)",
+        description:
+          "Responsive Point of Sale (POS) web application built for coffee shops and culinary MSMEs.",
+        link: "https://kasir-web-seven.vercel.app/",
+      },
     ],
     publications: [
       {
@@ -225,7 +246,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         degree: "Bachelor of Computer Science (S.Kom.) — S1 Informatics, School of Computing",
         period: "2019 – 2022",
         highlights: [
-          "Official Degree: Sarjana Komputer (S.Kom.) conferred under Rector Decree No. KR.149/AKD15/AKD-BAA/2022 (Graduation: March 2, 2022, Diploma No: 552012022001490).",
+          "Graduated March 2, 2022 with Sarjana Komputer (S.Kom.) degree.",
           "Research & Final Project: 'Framework Developer for Creating Nutrition-Related Applications based on Android Platform'.",
           "Intellectual Property: Awarded copyright certification from Kemdiktisaintek for the MicroNutrient Application Generator.",
         ],
@@ -238,13 +259,6 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         highlights: [
           "Key Project: Finpro (Final Project Guidance & Examination Management System) Android application.",
         ],
-      },
-      {
-        institution: "SMAN 1 Probolinggo",
-        location: "Probolinggo, East Java, Indonesia",
-        degree: "Natural Sciences (IPA)",
-        period: "2013 – 2016",
-        highlights: [],
       },
     ],
     languages: [
@@ -271,7 +285,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       mediumUrl: "https://medium.com/@faisalamircs",
     },
     summary:
-      "Software Engineer yang berdedikasi dan berorientasi pada pencapaian dengan pengalaman lebih dari 6 tahun yang berfokus pada Pengembangan Aplikasi Android Native (Kotlin, Java, Jetpack Compose) dan Frontend Web Modern (Next.js, TypeScript, Tailwind CSS). Terbukti sukses merancang arsitektur aplikasi mobile yang scalable dan berperforma tinggi, membangun library serta SDK modular yang dapat digunakan kembali, dan menyusun pipeline CI/CD otomatis. Merupakan founder dan maintainer ekosistem open-source Frogobox (antara lain Frogo-Recycler-View, Frogo SDK). Berpengalaman luas dalam meluncurkan aplikasi-aplikasi skala produksi di bidang fintech, e-commerce, media/jurnalisme, kesehatan, dan perpesanan enterprise. Memiliki komitmen mendalam terhadap penerapan Clean Architecture (MVVM/MVI), pengujian otomatis, serta alur kerja modern berbasis AI.",
+      "Software Engineer yang berdedikasi dan berorientasi pada pencapaian dengan pengalaman lebih dari 7 tahun yang berfokus pada Pengembangan Aplikasi Android Native (Kotlin, Java, Jetpack Compose) dan Frontend Web Modern (Next.js, TypeScript, Tailwind CSS). Terbukti sukses merancang arsitektur aplikasi mobile yang scalable dan berperforma tinggi, membangun library serta SDK modular yang dapat digunakan kembali, dan menyusun pipeline CI/CD otomatis. Merupakan founder dan maintainer ekosistem open-source Frogobox (antara lain Frogo-Recycler-View, Frogo SDK). Berpengalaman luas dalam meluncurkan aplikasi-aplikasi skala produksi di bidang fintech, e-commerce, media/jurnalisme, kesehatan, dan perpesanan enterprise. Memiliki komitmen mendalam terhadap penerapan Clean Architecture (MVVM/MVI), pengujian otomatis, serta alur kerja modern berbasis AI.",
     skills: [
       {
         category: "Mobile Development",
@@ -291,17 +305,17 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       {
         category: "Pengujian & Kualitas Perangkat Lunak",
         skills:
-          "Test-Driven Development (TDD), Unit Testing (JUnit, Mockito), Debugging Sistematis, Android Profiler (Memory, CPU, Network), Analisis Lint.",
+          "Test-Driven Development (TDD), Unit Testing (JUnit, Mockito, Vitest, React Testing Library), Debugging Sistematis, Android Profiler (Memory, CPU, Network), Analisis Lint.",
       },
       {
         category: "DevOps & Peralatan",
         skills:
-          "Git, GitHub Actions (Automasi CI/CD Android), Gradle (Kotlin DSL & Groovy), Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).",
+          "Git, GitHub Actions (Automasi CI/CD Android), Gradle (Kotlin DSL & Groovy), Bun, ESLint, Android Studio, Visual Studio Code, Postman, Vercel, Firebase (FCM, Crashlytics, Analytics).",
       },
       {
         category: "Metodologi",
         skills:
-          "Agile / Scrum, Kolaborasi Lintas Fungsi, Dokumentasi Teknis, Pemeliharaan Proyek Open-Source, AI Vibes Coding & Prompt Engineering.",
+          "Agile / Scrum, Kolaborasi Lintas Fungsi, Dokumentasi Teknis, Pemeliharaan Proyek Open-Source, AI-Assisted Software Engineering & Agentic Workflows.",
       },
     ],
     experience: [
@@ -309,7 +323,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         company: "Qomunal (PT Qomunal / PT Aset Solusi Digital)",
         location: "Jakarta Selatan, Indonesia",
         role: "Software Engineer (Android & Frontend Next.js)",
-        period: "September 2023 – Sekarang",
+        period: "September 2023 – Desember 2026",
         bullets: [
           "Bertanggung jawab merancang arsitektur dan mengembangkan aplikasi Android berperforma tinggi serta antarmuka web modern Next.js di berbagai lini produk.",
           "Memimpin pengembangan end-to-end aplikasi skala produksi: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Aplikasi Mindfulness/Audio), dan NewLife (Pendamping Kesehatan Ibu Hamil).",
@@ -400,6 +414,27 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
           "Implementasi papan ketik virtual Android kustom menggunakan arsitektur InputMethodService.",
         link: "https://github.com/amirisback/keyboard",
       },
+      {
+        title: "Life Calculator Financial",
+        role: "Creator (Next.js / TypeScript)",
+        description:
+          "Kalkulator finansial dan bisnis terintegrasi regulasi Indonesia (BEP, BPHTB, KPR, compound interest, dan depresiasi).",
+        link: "https://financial-math-amir.vercel.app/",
+      },
+      {
+        title: "Magic Clipper AI",
+        role: "Creator (Next.js / AI Media)",
+        description:
+          "Aplikasi web pemotong dan pemroses klip video otomatis berbasis kecerdasan buatan.",
+        link: "https://clipper-magic.vercel.app/",
+      },
+      {
+        title: "KulaPOS",
+        role: "Creator (Next.js / Web POS)",
+        description:
+          "Aplikasi Point of Sale (POS) web responsif untuk UMKM kedai kopi dan usaha kuliner.",
+        link: "https://kasir-web-seven.vercel.app/",
+      },
     ],
     publications: [
       {
@@ -417,7 +452,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         degree: "Sarjana Komputer (S.Kom.) — S1 Informatika, Fakultas Informatika",
         period: "2019 – 2022",
         highlights: [
-          "Gelar Resmi: Sarjana Komputer (S.Kom.) berdasarkan SK Rektor No. KR.149/AKD15/AKD-BAA/2022 (Yudisium: 2 Maret 2022, No. Ijazah Nasional: 552012022001490).",
+          "Lulus Yudisium 2 Maret 2022 dengan gelar Sarjana Komputer (S.Kom.).",
           "Penelitian / Tugas Akhir: 'Pengembang Framework untuk Membuat Aplikasi Seputar Permasalahan Gizi berbasis Platform Android'.",
           "Hak Cipta / HKI: Memperoleh Sertifikat Hak Cipta resmi dari Kemdiktisaintek untuk 'Generator Aplikasi MicroNutrient'.",
         ],
@@ -430,13 +465,6 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         highlights: [
           "Proyek Kunci: Aplikasi Android Finpro (Sistem Manajemen Bimbingan & Sidang Tugas Akhir).",
         ],
-      },
-      {
-        institution: "SMAN 1 Probolinggo",
-        location: "Probolinggo, Jawa Timur, Indonesia",
-        degree: "Ilmu Pengetahuan Alam (IPA)",
-        period: "2013 – 2016",
-        highlights: [],
       },
     ],
     languages: [
