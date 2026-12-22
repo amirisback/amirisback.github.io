@@ -102,8 +102,8 @@ export function Hero({ data, dict }: HeroProps) {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none gradient-text">
                 {data.name}
               </h1>
-              <div className="h-10 sm:h-12 flex items-center text-xl sm:text-2xl lg:text-3xl font-medium text-white/90">
-                <span className="mr-2">{dict?.hero?.iAmA || "I am a"}</span>
+              <div className="h-8 sm:h-10 flex items-center whitespace-nowrap text-sm sm:text-lg md:text-base lg:text-xl font-medium text-white/90">
+                <span className="mr-1.5 sm:mr-2 shrink-0">{dict?.hero?.iAmA || "I am a"}</span>
                 <TypingText texts={data.typedTexts} />
               </div>
               
