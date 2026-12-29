@@ -1,9 +1,8 @@
 User-Agent: *
 Allow: /
 Disallow: /api/
-Disallow: /_next/
-Disallow: /cms/
+Disallow: /cms
 Disallow: /private/
 
-Host: http://localhost:3000
-Sitemap: http://localhost:3000/sitemap.xml
+Host: https://amirisback.github.io
+Sitemap: https://amirisback.github.io/sitemap.xml
