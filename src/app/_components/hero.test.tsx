@@ -68,6 +68,18 @@ describe("Hero Component", () => {
     expect(githubBtn).toHaveAttribute("href", "https://github.com");
   });
 
+  it("should show role availability and a localized contact button", () => {
+    render(
+      <Hero
+        data={{ ...mockHeroData, buttons: [{ label: "Contact", href: "#contact" }] }}
+        dict={{ hero: { openTo: "Open to roles", contactMe: "Discuss a Role" } }}
+      />
+    );
+
+    expect(screen.getByTestId("hero-open-to")).toHaveTextContent("Open to roles");
+    expect(screen.getByText("Discuss a Role")).toHaveAttribute("href", "#contact");
+  });
+
   it("should render video background iframe when videoBackground is provided", () => {
     render(<Hero data={mockHeroData} />);
 

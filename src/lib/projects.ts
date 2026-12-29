@@ -10,6 +10,7 @@ export type ProjectCategoryId =
   | "ecommerce"
   | "catalog"
   | "android"
+  | "ai"
   | "opensource";
 
 export interface ProjectCategoryOption {
@@ -60,9 +61,12 @@ export function getProjectCategory(item: ProjectItem): Exclude<ProjectCategoryId
     return "android";
   }
 
+  if (/\bai\b/.test(badge) || badge === "computer vision") {
+    return "ai";
+  }
+
   if (
     badge === "open source" ||
-    badge === "computer vision" ||
     badge === "academic system" ||
     badge === "online exam" ||
     icon.includes("fa-github")
@@ -85,6 +89,7 @@ export function getProjectCategories(items: ProjectItem[]): ProjectCategoryOptio
     ecommerce: 0,
     catalog: 0,
     android: 0,
+    ai: 0,
     opensource: 0,
   };
 
@@ -99,12 +104,13 @@ export function getProjectCategories(items: ProjectItem[]): ProjectCategoryOptio
   const order: ProjectCategoryId[] = [
     "all",
     "featured",
+    "android",
+    "ai",
+    "opensource",
     "web-apps",
     "templates",
     "ecommerce",
     "catalog",
-    "android",
-    "opensource",
   ];
 
   return order

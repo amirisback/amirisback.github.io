@@ -4,9 +4,13 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 import { i18n } from "@/i18n/config";
+import { resolveSiteUrl } from "@/lib/site-url";
 
 // Base URL for the site — update in .env / .env.production for production
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://amirisback.github.io";
+const SITE_URL = resolveSiteUrl(
+  process.env.NEXT_PUBLIC_APP_URL,
+  process.env.NODE_ENV === "production"
+);
 const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Muhammad Faisal Amir";
 
 export const seoConfig = {
@@ -14,7 +18,55 @@ export const seoConfig = {
   siteName: SITE_NAME,
   defaultLocale: i18n.defaultLocale,
   locales: i18n.locales,
+  alternateNames: ["Faisal Amir", "amirisback"],
+  keywords: [
+    "Muhammad Faisal Amir",
+    "Faisal Amir",
+    "amirisback",
+    "Frogobox",
+    "Senior Software Engineer",
+    "Android Developer Indonesia",
+    "Android Programmer",
+    "Software Engineer Indonesia",
+    "Kotlin",
+    "Jetpack Compose",
+    "Next.js",
+    "TypeScript",
+    "AI-Assisted Development",
+    "AI Agents",
+  ],
 } as const;
+
+// Stable node ids so every page's JSON-LD refers to the same person and site
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/**
+ * Turn a site-relative asset path into an absolute URL
+ */
+export function toAbsoluteUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) {
+    return path;
+  }
+  return `${seoConfig.siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/**
+ * Generate author, keywords and search engine verification metadata
+ * shared by all pages
+ */
+export function generateBaseMetadata(): Metadata {
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  return {
+    applicationName: seoConfig.siteName,
+    authors: [{ name: seoConfig.siteName, url: seoConfig.siteUrl }],
+    creator: seoConfig.siteName,
+    publisher: seoConfig.siteName,
+    category: "technology",
+    keywords: [...seoConfig.keywords],
+    ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+  };
+}
 
 /**
  * Generate canonical URL without locale prefixes
@@ -78,6 +130,8 @@ export function generateTwitterMetadata({
 }): Metadata["twitter"] {
   return {
     card: "summary_large_image",
+    site: "@faisalamircs",
+    creator: "@faisalamircs",
     title,
     description,
     images: images ?? [`${seoConfig.siteUrl}/og-image.png`],
@@ -91,8 +145,11 @@ export function generateWebsiteJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: seoConfig.siteName,
-    url: seoConfig.siteUrl,
+    alternateName: [...seoConfig.alternateNames],
+    url: `${seoConfig.siteUrl}/`,
+    publisher: { "@id": PERSON_ID },
     inLanguage: locale === "id" ? "id-ID" : "en-US",
   };
 }
@@ -104,12 +161,24 @@ export function generatePersonJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: seoConfig.siteName,
+    alternateName: [...seoConfig.alternateNames],
     url: seoConfig.siteUrl,
     image: `${seoConfig.siteUrl}/img/hero.webp`,
-    jobTitle: "Software Engineer",
+    jobTitle: "Senior Software Engineer",
     description:
-      "Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript).",
+      "Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript), using AI agents in day-to-day development.",
+    knowsAbout: [
+      "Android Development",
+      "Kotlin",
+      "Jetpack Compose",
+      "Clean Architecture",
+      "Next.js",
+      "TypeScript",
+      "AI-Assisted Development",
+    ],
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Telkom University" },
     sameAs: [
       "https://github.com/amirisback",
       "https://www.linkedin.com/in/faisalamircs/",
@@ -166,17 +235,32 @@ export function generateProjectJsonLd({
     ...(githubUrl ? { codeRepository: githubUrl } : {}),
     ...(image
       ? {
-          image: image.startsWith("http")
-            ? image
-            : `${seoConfig.siteUrl}${image.startsWith("/") ? image : `/${image}`}`,
+          image: toAbsoluteUrl(image),
         }
       : {}),
     ...(tags && tags.length > 0 ? { keywords: tags.join(", ") } : {}),
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: seoConfig.siteName,
       url: seoConfig.siteUrl,
     },
+  };
+}
+
+/**
+ * Generate JSON-LD breadcrumbs (Home > ... > current page)
+ */
+export function generateBreadcrumbJsonLd(items: Array<{ name: string; pathname: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${seoConfig.siteUrl}${item.pathname}`,
+    })),
   };
 }
 

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Muhammad Faisal Amir — Android Programmer & Software Engineer",
-    "keywords": "Muhammad Faisal Amir, Software Engineer, Android Developer, Kotlin, Jetpack Compose, Next.js, TypeScript, Frogo SDK",
-    "description": "Portfolio of Muhammad Faisal Amir, Android Programmer with 5+ years full-time experience (building Android apps since 2019), Kotlin, Jetpack Compose, and 1,150+ GitHub stars.",
+    "title": "Muhammad Faisal Amir — Senior Software Engineer (Android, Web & AI)",
+    "keywords": "Muhammad Faisal Amir, Senior Software Engineer, Android Developer, AI-Assisted Development, Kotlin, Jetpack Compose, Next.js, TypeScript, Frogo SDK",
+    "description": "Senior Software Engineer in Indonesia with 5+ years of experience in Android (Kotlin, Jetpack Compose), Next.js, and AI-assisted development. Open to remote roles and relocation.",
     "favicon": "https://avatars.githubusercontent.com/u/24654871?v=4"
   },
   "navbar": {
@@ -38,9 +38,9 @@
     "greeting": "I'm",
     "name": "Muhammad Faisal Amir",
     "typedTexts": [
-      "Android Programmer",
-      "Kotlin & Compose Dev",
-      "Software Engineer"
+      "Software Engineer",
+      "Android Engineer",
+      "AI-Assisted Engineer"
     ],
     "heroImage": "img/hero.webp",
     "videoBackground": "1eeqZNn-k0Y",
@@ -48,6 +48,10 @@
       {
         "label": "View Amir's CV",
         "href": "/cv"
+      },
+      {
+        "label": "Discuss a Role",
+        "href": "#contact"
       },
       {
         "label": "Follow Amir's GitHub",
@@ -59,7 +63,7 @@
     "sectionLabel": "Learn About Me",
     "sectionTitle": "Information",
     "image": "img/about.webp",
-    "description": "I am an Android Programmer and Software Engineer with over 5 years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Jetpack Compose, and Clean Architecture (MVVM/MVI), alongside supporting modern web apps in Next.js and TypeScript.\n\nAcross fintech (KoinWorks), enterprise, healthcare, and journalism apps—plus maintaining the Frogobox open-source ecosystem (1,150+ GitHub stars across top repositories, 760+ followers, 160+ public repos)—I focus on modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines."
+    "description": "I am a Software Engineer with 5+ years of professional experience, building native Android apps since 2019 with Kotlin, Jetpack Compose, and Clean Architecture (MVVM/MVI), and modern web apps with Next.js and TypeScript. I use AI agents such as Claude and Codex in my day-to-day work, and with AI tools I built one project from scratch in 2 months against a 6-month timeline.\n\nAcross fintech (KoinWorks), enterprise, healthcare, and journalism apps—plus maintaining the Frogobox open-source ecosystem (1,150+ GitHub stars across top repositories, 760+ followers, 160+ public repos)—I focus on modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines."
   },
   "services": {
     "sectionLabel": "What have I been doing all this time?",
@@ -697,7 +701,7 @@
     "items": [
       {
         "date": "September 2023 - Dec 2026",
-        "title": "Software Engineer",
+        "title": "Staff Software Engineer",
         "company": "Qomunal",
         "location": "Jakarta Selatan, DKI Jakarta, Indonesia",
         "side": "left",
@@ -707,11 +711,13 @@
         "description_id": "Merancang arsitektur dan membangun aplikasi mobile dan web skala enterprise di sektor fintech, media digital, dan wellness. Memimpin pengembangan frontend dan mobile dengan arsitektur bersih yang skalabel.",
         "highlights": [
           "Engineered multi-platform applications including Qomunal Fintech, SJI, NewLife, and Tokowibu.",
+          "Built one project from scratch using AI tools in 2 months against a 6-month timeline, and used AI tools to develop recent product features.",
           "Implemented automated CI/CD deployment pipelines reducing release turnaround time.",
           "Established reactive UI paradigms and modular Kotlin/TypeScript design systems."
         ],
         "highlights_id": [
           "Mengembangkan aplikasi multiplatform meliputi Qomunal Fintech, SJI, NewLife, dan Tokowibu.",
+          "Membangun satu proyek dari awal dengan tools AI dalam 2 bulan dari timeline 6 bulan, serta memakai tools AI untuk mengembangkan fitur-fitur produk terakhir.",
           "Membangun alur otomasi CI/CD yang mempercepat siklus pengujian dan rilis aplikasi.",
           "Menerapkan paradigma UI reaktif dan sistem desain modular berbasis Kotlin dan TypeScript."
         ],
@@ -727,7 +733,7 @@
       },
       {
         "date": "Jun 2022 - Mar 2023",
-        "title": "Software Engineer",
+        "title": "Android Engineer",
         "company": "KoinWorks",
         "location": "Jakarta Selatan, DKI Jakarta, Indonesia",
         "side": "right",
@@ -756,7 +762,7 @@
       },
       {
         "date": "Jun 2022 (1 Month)",
-        "title": "Software Engineer",
+        "title": "Android Engineer",
         "company": "PT Rumahawan Karya Indonesia",
         "location": "Jakarta Selatan, DKI Jakarta, Indonesia",
         "side": "left",
@@ -810,7 +816,7 @@
       },
       {
         "date": "Jul 2020 - Dec 2020",
-        "title": "Software Engineer",
+        "title": "Android Programmer",
         "company": "Chat Aja Messenger",
         "location": "Bandung, Jawa Barat, Indonesia",
         "side": "left",
@@ -839,7 +845,7 @@
       },
       {
         "date": "Jun 2019 - Sep 2019",
-        "title": "Software Engineer",
+        "title": "Android Programmer",
         "company": "GITS Indonesia",
         "location": "Jl. Margacinta No. 29 Bandung, Indonesia",
         "side": "right",
@@ -867,7 +873,7 @@
       },
       {
         "date": "Jan 2019 - May 2019",
-        "title": "Software Engineer",
+        "title": "Android Programmer",
         "company": "Kodelokus",
         "location": "Bandung dan Sekitarnya, Jawa Barat, Indonesia",
         "side": "left",

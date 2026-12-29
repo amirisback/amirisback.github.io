@@ -108,7 +108,7 @@ export function Contact({ data, dict }: ContactProps) {
   const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || "";
   const hasDirectDelivery = web3FormsKey.length > 0;
 
-  const [selectedTopic, setSelectedTopic] = useState<"project" | "career" | "advisory" | "chat">("project");
+  const [selectedTopic, setSelectedTopic] = useState<"project" | "career" | "advisory" | "chat">("career");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -134,8 +134,8 @@ export function Contact({ data, dict }: ContactProps) {
   };
 
   const topicKeys: Array<"project" | "career" | "advisory" | "chat"> = [
-    "project",
     "career",
+    "project",
     "advisory",
     "chat",
   ];
@@ -346,7 +346,7 @@ export function Contact({ data, dict }: ContactProps) {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
               </span>
               <span>
-                {contactDict.statusAvailable || contactDict.availability || "Available for Projects & Tech Collaborations"}
+                {contactDict.statusAvailable || contactDict.availability || "Open to Mid, Senior & Staff Roles"}
               </span>
             </div>
           </div>
@@ -390,7 +390,7 @@ export function Contact({ data, dict }: ContactProps) {
                     {data.name || "Muhammad Faisal Amir"}
                   </h3>
                   <p className="text-xs sm:text-sm text-cyan-600 dark:text-cyan-400 font-medium">
-                    {contactDict.profileTitle || "Senior Software Engineer & Open Source Architect"}
+                    {contactDict.profileTitle || "Senior Software Engineer"}
                   </p>
                 </div>
               </div>

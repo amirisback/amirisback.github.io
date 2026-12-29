@@ -40,7 +40,9 @@
     "greeting": "I'm",
     "iAmA": "I am a",
     "viewCv": "View Amir's CV",
-    "followGithub": "Follow Amir's GitHub"
+    "followGithub": "Follow Amir's GitHub",
+    "contactMe": "Discuss a Role",
+    "openTo": "Open to Mid, Senior & Staff Software Engineer and AI roles"
   },
   "portfolio": {
     "sectionLabel": "My Projects",
@@ -70,6 +72,7 @@
       "ecommerce": "E-Commerce",
       "catalog": "Catalog",
       "android": "Android",
+      "ai": "AI & ML",
       "opensource": "Open Source"
     },
     "detail": {
@@ -98,23 +101,23 @@
   },
   "about": {
     "sectionLabel": "Learn About Me",
-    "sectionTitle": "Information & Engineering Architecture",
-    "description": "I am an Android Programmer and Software Engineer with over 5 years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Jetpack Compose, and Clean Architecture (MVVM/MVI), alongside supporting modern web apps in Next.js and TypeScript.\n\nAcross fintech (KoinWorks), enterprise, healthcare, and journalism platforms—plus maintaining the Frogobox open-source ecosystem (1,150+ GitHub stars across top repositories, 760+ followers, 160+ public repos)—I focus on modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.",
+    "sectionTitle": "Software Engineer for Android, Web & AI-Assisted Delivery",
+    "description": "I am a Software Engineer with 5+ years of professional experience, building native Android apps since 2019 with Kotlin, Jetpack Compose, and Clean Architecture (MVVM/MVI), and modern web apps with Next.js and TypeScript. I use AI agents such as Claude and Codex in my day-to-day work, and with AI tools I built one project from scratch in 2 months against a 6-month timeline.\n\nAcross fintech (KoinWorks), enterprise, healthcare, and journalism platforms—plus maintaining the Frogobox open-source ecosystem (1,150+ GitHub stars across top repositories, 760+ followers, 160+ public repos)—I focus on modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.\n\nI am looking for my next role as a mid, senior, or staff software engineer, including teams building AI products. I am based in Indonesia and open to remote work or relocation.",
     "exploreProjects": "Explore Featured Projects",
     "careerTimeline": "Career Timeline",
     "badges": {
-      "experience": "5+ Years Full-Time",
+      "experience": "5+ Years Experience",
       "openSource": "1,150+ GitHub Stars",
       "architecture": "Android & Kotlin"
     },
     "metrics": {
-      "expYears": { "value": "5+", "label": "Years Full-Time (Since 2019)" },
+      "expYears": { "value": "5+", "label": "Years Professional (Since 2019)" },
       "openSource": { "value": "1,150+", "label": "GitHub Stars (Top 100 Repos)" },
       "enterpriseTier": { "value": "160+", "label": "Public Open-Source Repos" },
       "modernStack": { "value": "99.5%+", "label": "Crash-Free (Fintech App)" }
     },
     "pillarsTitle": "Core Engineering Pillars & Mastery",
-    "pillarsSubtitle": "Comprehensive specialization ranging from native mobile engineering to modern enterprise web architectures.",
+    "pillarsSubtitle": "Comprehensive specialization ranging from native mobile engineering to modern web architectures and AI-assisted development.",
     "pillars": {
       "android": {
         "title": "Native Android & Mobile Architecture",
@@ -127,31 +130,35 @@
       "modular": {
         "title": "Modular Systems & Open Source Impact",
         "desc": "Modular library authoring, layered Clean Architecture patterns, AES-256 authenticated cryptographic security, and the Frogo open-source ecosystem."
+      },
+      "ai": {
+        "title": "AI-Assisted Development & AI Agents",
+        "desc": "Comfortable using AI in day-to-day software development, working with AI agent tools such as Claude, Antigravity, Codex, and Hermes Agent, plus 9Router and agent skills. One project built from scratch with AI tools was finished in 2 months against a 6-month timeline."
       }
     }
   },
   "contact": {
     "sectionLabel": "Contact Me",
-    "sectionTitle": "Let's Build Something High-Impact",
-    "sectionSubtitle": "Have an engineering project, mobile architecture challenge, or technical advisory inquiry? Reach out directly or drop a message below.",
-    "subtitle": "Have an engineering project, mobile architecture challenge, or technical advisory inquiry? Reach out directly or drop a message below.",
-    "statusAvailable": "Available for Projects & Tech Collaborations",
+    "sectionTitle": "Hiring a Software Engineer? Let's Talk",
+    "sectionSubtitle": "I am open to mid, senior, and staff roles in Android, web, and AI software engineering. Send me the role details directly or use the form below.",
+    "subtitle": "I am open to mid, senior, and staff roles in Android, web, and AI software engineering. Send me the role details directly or use the form below.",
+    "statusAvailable": "Open to Mid, Senior & Staff Roles",
     "statusDotLabel": "Live Status",
-    "availability": "Available for Projects & Tech Collaborations",
+    "availability": "Open to Mid, Senior & Staff Roles",
     "timezoneLabel": "Operating Timezone",
     "location": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Open to Relocation",
     "timezone": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Open to Relocation",
-    "profileTitle": "Android Programmer & Senior Software Engineer",
-    "profileSubtitle": "Specializing in Native Android (Kotlin, Jetpack Compose) & Modern Web Systems (Next.js, TypeScript).",
+    "profileTitle": "Senior Software Engineer — Android, Web & AI-Assisted Development",
+    "profileSubtitle": "Specializing in Native Android (Kotlin, Jetpack Compose) & Modern Web Systems (Next.js, TypeScript), working daily with AI agents.",
     "address": "Address",
     "phone": "Phone",
     "email": "Email",
     "whatsappTitle": "WhatsApp Direct",
-    "whatsappDesc": "Instant messaging for quick sync and project inquiries.",
+    "whatsappDesc": "Fastest way to schedule an interview or a quick call.",
     "whatsappAction": "Chat on WhatsApp",
-    "whatsappGreeting": "Hi Amir, I would like to discuss an engineering collaboration.",
+    "whatsappGreeting": "Hi Amir, I saw your portfolio and would like to discuss a job opportunity.",
     "emailTitle": "Direct Email",
-    "emailDesc": "Preferred for structured proposals, RFPs, and job opportunities.",
+    "emailDesc": "Preferred for job descriptions, interview invitations, and offers.",
     "emailCopy": "Copy Email",
     "emailCopyAction": "Copy Email",
     "emailCopied": "Copied to Clipboard!",
@@ -174,18 +181,18 @@
       "emailLabel": "Email Address",
       "emailPlaceholder": "name@organization.com",
       "subjectLabel": "Subject",
-      "subjectPlaceholder": "e.g. Project Inquiry - Mobile App Architecture",
+      "subjectPlaceholder": "e.g. Senior Software Engineer - Interview Invitation",
       "messageLabel": "Message",
-      "messagePlaceholder": "Tell me about your project scope, timeline, or engineering challenges..."
+      "messagePlaceholder": "Tell me about the role, team, tech stack, location, and salary range..."
     },
     "fieldName": "Your Name",
     "placeholderName": "Your Full Name",
     "fieldEmail": "Email Address",
     "placeholderEmail": "name@organization.com",
     "fieldSubject": "Subject",
-    "placeholderSubject": "e.g. Project Inquiry - Mobile App Architecture",
+    "placeholderSubject": "e.g. Senior Software Engineer - Interview Invitation",
     "fieldMessage": "Message",
-    "placeholderMessage": "Tell me about your project scope, timeline, or engineering challenges...",
+    "placeholderMessage": "Tell me about the role, team, tech stack, location, and salary range...",
     "submitButton": "Send Message via Mail Client",
     "submittingButton": "Launching Mail Client...",
     "submittedNotice": "Draft has been prepared in your email client.",
@@ -201,8 +208,8 @@
     "errorEmailInvalid": "Please enter a valid email address."
   },
   "metadata": {
-    "title": "Muhammad Faisal Amir — Android Programmer & Software Engineer",
-    "description": "Portfolio of Muhammad Faisal Amir, Android Programmer with 5+ years full-time experience (building Android apps since 2019), Kotlin, Jetpack Compose, and 1,150+ GitHub stars."
+    "title": "Muhammad Faisal Amir — Senior Software Engineer (Android, Web & AI)",
+    "description": "Senior Software Engineer in Indonesia with 5+ years of experience in Android (Kotlin, Jetpack Compose), Next.js, and AI-assisted development. Open to remote roles and relocation."
   },
   "error": {
     "notFound": "Page not found",
@@ -219,7 +226,7 @@
   },
   "cv": {
     "title": "Curriculum Vitae",
-    "subtitle": "Professional Resume — Senior Android Developer & Software Engineer",
+    "subtitle": "Professional Resume | Senior Software Engineer — Android, Web & AI-Assisted Development",
     "backToHome": "Back to Home",
     "printCv": "Print / Save as PDF",
     "downloadPdf": "Download PDF",

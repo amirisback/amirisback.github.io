@@ -68,6 +68,10 @@ describe("About Component", () => {
           title: "Modular Systems & Open Source Impact",
           desc: "Frogo ecosystem and layered architecture.",
         },
+        ai: {
+          title: "AI-Assisted Development",
+          desc: "Daily work with AI agent tools.",
+        },
       },
     },
   };
@@ -113,7 +117,7 @@ describe("About Component", () => {
     expect(screen.getByText("Open Source Repos")).toBeInTheDocument();
   });
 
-  it("should render 3 engineering pillar cards with tech tags", () => {
+  it("should render 4 engineering pillar cards with tech tags", () => {
     render(<About data={mockAboutData} dict={mockDict} />);
 
     expect(screen.getByText("Core Engineering Pillars")).toBeInTheDocument();
@@ -126,6 +130,14 @@ describe("About Component", () => {
     expect(screen.getByText("Kotlin")).toBeInTheDocument();
     expect(screen.getByText("Next.js 16")).toBeInTheDocument();
     expect(screen.getByText("Frogo Ecosystem")).toBeInTheDocument();
+    expect(screen.getByTestId("about-pillar-card-3")).toBeInTheDocument();
+    expect(screen.getByText("AI-Assisted Development")).toBeInTheDocument();
+    for (const tool of ["Claude", "Antigravity", "Codex", "Hermes Agent", "9Router", "Agent Skills"]) {
+      expect(screen.getByText(tool, { selector: "span" })).toBeInTheDocument();
+    }
+    for (const id of ["android", "web", "modular", "ai"]) {
+      expect(screen.getByTestId(`illustration-pillar-${id}`)).toHaveAttribute("aria-hidden", "true");
+    }
   });
 
   it("should render working CTA quick action links to #service and #experience", () => {
@@ -152,6 +164,7 @@ describe("About Component", () => {
     expect(screen.getByText("Information")).toBeInTheDocument();
     expect(screen.getByTestId("about-badge-experience")).toBeInTheDocument();
     expect(screen.getByTestId("about-pillar-card-0")).toBeInTheDocument();
+    expect(screen.getByText("AI-Assisted Development & AI Agents")).toBeInTheDocument();
   });
 
   it("should render decorative about illustration with aria-hidden", () => {

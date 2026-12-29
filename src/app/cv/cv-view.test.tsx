@@ -41,7 +41,7 @@ describe("CvView Component", () => {
       screen.getByRole("heading", { level: 1, name: /Muhammad Faisal Amir/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Senior Android Developer & Software Engineer/i)
+      screen.getByText("Senior Software Engineer — Android, Web & AI-Assisted Development")
     ).toBeInTheDocument();
 
     // Contact info
@@ -60,6 +60,12 @@ describe("CvView Component", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Education & Credentials")).toBeInTheDocument();
     expect(screen.getByText("Languages")).toBeInTheDocument();
+
+    // AI skills
+    expect(
+      screen.getByText("AI-Assisted Development & AI Agents:")
+    ).toBeInTheDocument();
+    expect(screen.getByText(/agent skills, AI model routing with 9Router/i)).toBeInTheDocument();
 
     // Key Experience & Open Source items
     expect(
@@ -100,7 +106,7 @@ describe("CvView Component", () => {
     await waitFor(() => expect(idButton).toHaveAttribute("aria-pressed", "true"));
     expect(
       screen.getByText(
-        /Android Programmer & Software Engineer dengan 5\+ tahun pengalaman kerja penuh waktu/i
+        /Software Engineer dengan 5\+ tahun pengalaman profesional/i
       )
     ).toBeInTheDocument();
 
@@ -109,7 +115,7 @@ describe("CvView Component", () => {
     await waitFor(() => expect(enButton).toHaveAttribute("aria-pressed", "true"));
     expect(
       screen.getByText(
-        /Android Programmer & Software Engineer with 5\+ years of full-time experience/i
+        /Software Engineer with 5\+ years of professional experience/i
       )
     ).toBeInTheDocument();
   });
@@ -140,6 +146,29 @@ describe("CvView Component", () => {
       expect(screen.getByText("Ringkasan Profesional")).toBeInTheDocument()
     );
     expect(screen.getByRole("link", { name: /Kembali ke Beranda/i })).toBeInTheDocument();
+  });
+
+  it("opens in the browser language when no locale has been saved", () => {
+    const languages = vi.spyOn(window.navigator, "languages", "get");
+
+    languages.mockReturnValue(["en-US"]);
+    const { unmount } = render(<CvView initialLocale="id" dict={mockDict} />);
+    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
+    unmount();
+
+    languages.mockReturnValue(["id-ID"]);
+    render(<CvView initialLocale="en" dict={mockDict} />);
+    expect(screen.getByRole("button", { name: "ID" })).toHaveAttribute("aria-pressed", "true");
+    languages.mockRestore();
+  });
+
+  it("prefers the saved locale cookie over the browser language", () => {
+    const languages = vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-US"]);
+    document.cookie = "NEXT_LOCALE=id; path=/";
+    render(<CvView initialLocale="en" dict={mockDict} />);
+    expect(screen.getByRole("button", { name: "ID" })).toHaveAttribute("aria-pressed", "true");
+    document.cookie = "NEXT_LOCALE=; path=/; max-age=0";
+    languages.mockRestore();
   });
 
   it("renders Back to Home link pointing to /", () => {

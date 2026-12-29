@@ -9,7 +9,12 @@ import {
   getProjectSlug,
   getRelatedProjects,
 } from "@/lib/projects";
-import { generatePageSeo, generateProjectJsonLd, seoConfig } from "@/lib/seo";
+import {
+  generateBreadcrumbJsonLd,
+  generatePageSeo,
+  generateProjectJsonLd,
+  toAbsoluteUrl,
+} from "@/lib/seo";
 import { ProjectDetailView } from "./project-detail-view";
 
 export const dynamicParams = false;
@@ -41,11 +46,7 @@ export async function generateMetadata({
   }
 
   const description = getProjectDescription(project, locale);
-  const ogImage = project.thumbnail
-    ? project.thumbnail.startsWith("http")
-      ? project.thumbnail
-      : `${seoConfig.siteUrl}${project.thumbnail.startsWith("/") ? project.thumbnail : `/${project.thumbnail}`}`
-    : undefined;
+  const ogImage = project.thumbnail ? toAbsoluteUrl(project.thumbnail) : undefined;
 
   return generatePageSeo({
     title: project.title,
@@ -84,6 +85,10 @@ export default async function ProjectDetailPage({
     image: project.thumbnail,
     tags: project.tags,
   });
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", pathname: "/" },
+    { name: project.title, pathname: `/projects/${slug}` },
+  ]);
 
   return (
     <>
@@ -91,6 +96,12 @@ export default async function ProjectDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(projectJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd),
         }}
       />
       <ProjectDetailView

@@ -63,7 +63,7 @@ export interface CvContentLocale {
 export const cvData: Record<"en" | "id", CvContentLocale> = {
   en: {
     fullName: "Muhammad Faisal Amir",
-    roleTitle: "Senior Android Developer & Software Engineer",
+    roleTitle: "Senior Software Engineer — Android, Web & AI-Assisted Development",
     contact: {
       location: "Jakarta / Remote (Indonesia) • Open to Relocation",
       email: "faisalamircs@gmail.com",
@@ -79,12 +79,17 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       mediumUrl: "https://medium.com/@faisalamircs",
     },
     summary:
-      "Android Programmer & Software Engineer with 5+ years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Java, Jetpack Compose, and Clean Architecture (MVVM/MVI). Proven track record shipping production apps across fintech (KoinWorks), enterprise, journalism, healthcare, and messaging, alongside supporting frontend web apps with Next.js and TypeScript. Founder and maintainer of the Frogobox open-source ecosystem with 1,150+ GitHub stars across top repositories, 760+ followers, and 160+ public repositories. Focused on maintainable modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.",
+      "Senior Android Developer and Software Engineer with 5+ years of professional experience (building native Android apps since 2019), specializing in Kotlin, Java, Jetpack Compose, and Clean Architecture (MVVM/MVI). Proven track record shipping production apps across fintech (KoinWorks), enterprise, journalism, healthcare, and messaging, alongside web apps with Next.js and TypeScript. Uses AI agents such as Claude, Codex, Antigravity, and Hermes Agent in day-to-day software development. Founder and maintainer of the Frogobox open-source ecosystem with 1,150+ GitHub stars across top repositories, 760+ followers, and 160+ public repositories. Focused on maintainable modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.",
     skills: [
       {
         category: "Android & Mobile Development",
         skills:
           "Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, InputMethodService, Play Store Publishing & Policy Compliance.",
+      },
+      {
+        category: "AI-Assisted Development & AI Agents",
+        skills:
+          "AI agent tools (Claude, Codex, Antigravity, Hermes Agent), agent skills, AI model routing with 9Router.",
       },
       {
         category: "Architecture & Engineering Patterns",
@@ -102,7 +107,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
           "Git, GitHub Actions (Automated Android APK/AAB CI/CD & Signing), Gradle (Kotlin DSL & Groovy), Firebase (FCM, Crashlytics, Analytics), Android Studio, Postman, Vercel, Bun, ESLint.",
       },
       {
-        category: "Supporting Web & Frontend Skills",
+        category: "Web & Frontend Development",
         skills:
           "Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).",
       },
@@ -116,10 +121,11 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       {
         company: "Qomunal (PT Qomunal / PT Aset Solusi Digital)",
         location: "Jakarta Selatan, Indonesia",
-        role: "Software Engineer — Android & Web (Full-time)",
+        role: "Staff Software Engineer — Android & Web (Full-time)",
         period: "September 2023 – December 2026 (Available for Next Opportunity)",
         bullets: [
           "Architected and delivered production Android apps across multiple business verticals: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Mindfulness/Audio), and NewLife (Maternal Care Companion).",
+          "Built one project from scratch using AI tools in 2 months against a 6-month timeline, and used AI tools to develop recent product features.",
           "Migrated legacy XML UI screens to Jetpack Compose and Kotlin Coroutines/Flow, cutting UI boilerplate by over 40% and improving rendering smoothness.",
           "Implemented modular Clean Architecture, token-based REST authentication, offline caching, and automated GitHub Actions CI/CD release pipelines.",
           "Collaborated closely with Product, UI/UX, and Backend squads to deliver stable Google Play Store releases adhering to Play Store policy requirements.",
@@ -220,10 +226,17 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         link: "https://github.com/amirisback/nutrition-framework",
       },
       {
-        title: "Selected Web Projects (Life Calculator Financial, KulaPOS, Magic Clipper AI)",
-        role: "Supporting Full-Stack / Web Showcase (Next.js, TypeScript)",
+        title: "AI & Computer Vision Projects (Magic Clipper AI, Hobby Hands Recognition)",
+        role: "Author • Personal Web Projects",
         description:
-          "Secondary web applications demonstrating end-to-end product delivery beyond native Android (financial calculators, MSME POS, AI video clipping).",
+          "Web tool that trims and auto-processes video clips using AI, and a real-time hand gesture recognition web app built with MediaPipe and machine learning.",
+        link: "https://amirisback.github.io/#service",
+      },
+      {
+        title: "Selected Web Projects (Life Calculator Financial, KulaPOS)",
+        role: "Author • Web Projects (Next.js, TypeScript)",
+        description:
+          "Financial and business calculators based on Indonesian regulations, and a point-of-sale app for coffee shops and culinary MSMEs.",
         link: "https://amirisback.github.io/#service",
       },
     ],
@@ -266,7 +279,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
   },
   id: {
     fullName: "Muhammad Faisal Amir",
-    roleTitle: "Senior Android Developer & Software Engineer",
+    roleTitle: "Senior Software Engineer — Android, Web & AI-Assisted Development",
     contact: {
       location: "Jakarta / Remote (Indonesia) • Bersedia Relokasi",
       email: "faisalamircs@gmail.com",
@@ -282,12 +295,17 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       mediumUrl: "https://medium.com/@faisalamircs",
     },
     summary:
-      "Android Programmer & Software Engineer dengan 5+ tahun pengalaman kerja penuh waktu (mengembangkan aplikasi Android native sejak 2019) berfokus pada Kotlin, Java, Jetpack Compose, dan Clean Architecture (MVVM/MVI). Berpengalaman merilis aplikasi skala produksi di sektor fintech (KoinWorks), enterprise, media/jurnalisme, kesehatan, dan perpesanan, serta mendukung pengembangan web modern dengan Next.js dan TypeScript. Founder dan maintainer ekosistem open-source Frogobox dengan 1.150+ GitHub stars pada repositori utama, 760+ followers, dan 160+ repo publik.",
+      "Senior Android Developer dan Software Engineer dengan 5+ tahun pengalaman profesional (mengembangkan aplikasi Android native sejak 2019), berfokus pada Kotlin, Java, Jetpack Compose, dan Clean Architecture (MVVM/MVI). Berpengalaman merilis aplikasi skala produksi di sektor fintech (KoinWorks), enterprise, media/jurnalisme, kesehatan, dan perpesanan, serta aplikasi web dengan Next.js dan TypeScript. Menggunakan AI agent seperti Claude, Codex, Antigravity, dan Hermes Agent dalam pengembangan perangkat lunak sehari-hari. Founder dan maintainer ekosistem open-source Frogobox dengan 1.150+ GitHub stars pada repositori utama, 760+ followers, dan 160+ repo publik. Berfokus pada codebase modular yang mudah dirawat, stabilitas crash-free >99,5%, dan pipeline CI/CD Android otomatis.",
     skills: [
       {
         category: "Pengembangan Android & Mobile",
         skills:
           "Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, InputMethodService, Publikasi & Kepatuhan Google Play Store.",
+      },
+      {
+        category: "Pengembangan Berbantuan AI & AI Agent",
+        skills:
+          "Tools AI agent (Claude, Codex, Antigravity, Hermes Agent), agent skills, routing model AI dengan 9Router.",
       },
       {
         category: "Arsitektur & Pola Rekayasa",
@@ -305,7 +323,7 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
           "Git, GitHub Actions (Automasi CI/CD APK/AAB Android & Signing), Gradle (Kotlin DSL & Groovy), Firebase (FCM, Crashlytics, Analytics), Android Studio, Postman, Vercel, Bun, ESLint.",
       },
       {
-        category: "Keahlian Web Pendukung",
+        category: "Pengembangan Web & Frontend",
         skills:
           "Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).",
       },
@@ -319,10 +337,11 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
       {
         company: "Qomunal (PT Qomunal / PT Aset Solusi Digital)",
         location: "Jakarta Selatan, Indonesia",
-        role: "Software Engineer — Android & Web (Penuh Waktu)",
+        role: "Staff Software Engineer — Android & Web (Penuh Waktu)",
         period: "September 2023 – Desember 2026 (Siap untuk Peluang Berikutnya)",
         bullets: [
           "Merancang dan merilis aplikasi Android produksi lintas lini produk: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Mindfulness/Audio), dan NewLife (Pendamping Kesehatan Ibu Hamil).",
+          "Membangun satu proyek dari nol menggunakan tools AI dalam 2 bulan dari timeline 6 bulan, serta memakai tools AI untuk mengembangkan fitur-fitur terbaru.",
           "Memigrasikan layar XML legacy ke Jetpack Compose dan Kotlin Coroutines/Flow, memangkas boilerplate UI lebih dari 40% serta meningkatkan kehalusan frame rate.",
           "Menerapkan Clean Architecture modular, autentikasi REST berbasis token, caching offline, serta pipeline CI/CD rilis otomatis via GitHub Actions.",
           "Berkolaborasi erat dengan tim Produk, UI/UX, dan Backend untuk merilis pembaruan Play Store yang stabil sesuai kebijakan Google Play.",
@@ -423,10 +442,17 @@ export const cvData: Record<"en" | "id", CvContentLocale> = {
         link: "https://github.com/amirisback/nutrition-framework",
       },
       {
-        title: "Proyek Web Pendukung (Life Calculator Financial, KulaPOS, Magic Clipper AI)",
-        role: "Showcase Web / Full-Stack Pendukung (Next.js, TypeScript)",
+        title: "Proyek AI & Computer Vision (Magic Clipper AI, Hobby Hands Recognition)",
+        role: "Author • Proyek Web Pribadi",
         description:
-          "Karya web pendukung untuk menunjukkan kemampuan delivery produk end-to-end di luar Android native.",
+          "Alat web untuk memotong dan memproses klip video secara otomatis dengan AI, serta aplikasi web pengenalan gestur tangan realtime berbasis MediaPipe dan machine learning.",
+        link: "https://amirisback.github.io/#service",
+      },
+      {
+        title: "Proyek Web Pilihan (Life Calculator Financial, KulaPOS)",
+        role: "Author • Proyek Web (Next.js, TypeScript)",
+        description:
+          "Kalkulator finansial dan bisnis sesuai regulasi Indonesia, serta aplikasi point of sale untuk kedai kopi dan UMKM kuliner.",
         link: "https://amirisback.github.io/#service",
       },
     ],

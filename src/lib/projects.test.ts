@@ -86,6 +86,13 @@ describe("projects lib", () => {
     expect(getProjectCategory(SAMPLE_ITEMS[6])).toBe("opensource");
   });
 
+  it("groups AI and computer vision projects under ai", () => {
+    const base = SAMPLE_ITEMS[0];
+    expect(getProjectCategory({ ...base, badge: "AI Video Tool" })).toBe("ai");
+    expect(getProjectCategory({ ...base, badge: "Computer Vision" })).toBe("ai");
+    expect(getProjectCategory({ ...base, badge: "Email Tool" })).toBe("web-apps");
+  });
+
   it("builds category options with counts", () => {
     const categories = getProjectCategories(SAMPLE_ITEMS);
     expect(categories.find((c) => c.id === "all")?.count).toBe(7);

@@ -1,6 +1,7 @@
 import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
+import { resolveSiteUrl } from "../src/lib/site-url";
 
 const rootDir = process.cwd();
 const outDir = path.join(rootDir, "out");
@@ -8,6 +9,8 @@ const routePath = path.join(rootDir, "src/app/api/content/route.ts");
 const routeTestPath = path.join(rootDir, "src/app/api/content/route.test.ts");
 const routeTestBackupPath = path.join(rootDir, "src/app/api/content/route.test.ts.bak");
 const i18nActionsPath = path.join(rootDir, "src/lib/i18n-actions.ts");
+// bun preloads .env.development, so NEXT_PUBLIC_APP_URL may be localhost here
+const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_APP_URL, true);
 const buildOnly = process.argv.includes("--build-only");
 
 console.log(
@@ -71,7 +74,7 @@ export async function setLocaleAction(locale: Locale) {
     env: {
       ...process.env,
       OUTPUT_EXPORT: "true",
-      NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || "https://amirisback.github.io",
+      NEXT_PUBLIC_APP_URL: siteUrl,
       NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || "Muhammad Faisal Amir",
     },
   });
@@ -95,6 +98,13 @@ export async function setLocaleAction(locale: Locale) {
     fs.copyFileSync(notFoundPath, fallback404Path);
   }
 
+  // 7. Never publish pages that tell search engines the site lives on localhost
+  for (const file of ["index.html", "robots.txt", "sitemap.xml"]) {
+    if (fs.readFileSync(path.join(outDir, file), "utf-8").includes("//localhost")) {
+      throw new Error(`SEO check failed: out/${file} contains a localhost URL.`);
+    }
+  }
+
   console.log("✅ Static export build completed successfully in ./out");
 } finally {
   // Always restore original files
@@ -111,7 +121,7 @@ if (buildOnly) {
   process.exit(0);
 }
 
-// 7. Deploy to gh-pages branch
+// 8. Deploy to gh-pages branch
 console.log("🚀 Deploying ./out to gh-pages branch...");
 const worktreeDir = path.join(rootDir, ".gh-pages-worktree");
 

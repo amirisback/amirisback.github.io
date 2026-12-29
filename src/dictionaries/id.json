@@ -40,7 +40,9 @@
     "greeting": "Saya",
     "iAmA": "Saya seorang",
     "viewCv": "Lihat CV Amir",
-    "followGithub": "Ikuti GitHub Amir"
+    "followGithub": "Ikuti GitHub Amir",
+    "contactMe": "Diskusikan Lowongan",
+    "openTo": "Terbuka untuk peran Software Engineer & AI level Medior, Senior, Staff"
   },
   "portfolio": {
     "sectionLabel": "Proyek Saya",
@@ -70,6 +72,7 @@
       "ecommerce": "E-Commerce",
       "catalog": "Katalog",
       "android": "Android",
+      "ai": "AI & ML",
       "opensource": "Open Source"
     },
     "detail": {
@@ -98,23 +101,23 @@
   },
   "about": {
     "sectionLabel": "Pelajari Tentang Saya",
-    "sectionTitle": "Informasi & Arsitektur Rekayasa",
-    "description": "Saya adalah Android Programmer dan Software Engineer dengan pengalaman kerja penuh waktu 5+ tahun (mengembangkan Android native sejak 2019) berfokus pada Kotlin, Jetpack Compose, dan Clean Architecture (MVVM/MVI), serta mendukung aplikasi web modern dengan Next.js dan TypeScript.\n\nSepanjang karier di platform fintech (KoinWorks), enterprise, media, dan kesehatan digital, serta mengelola ekosistem open-source Frogobox (1.150+ GitHub stars pada repo utama, 760+ followers, 160+ repo publik), saya berfokus pada basis kode modular, stabilitas >99,5% crash-free, dan pipeline CI/CD Android otomatis.",
+    "sectionTitle": "Software Engineer untuk Android, Web & Pengembangan Berbantuan AI",
+    "description": "Saya adalah Software Engineer dengan pengalaman profesional 5+ tahun, membangun aplikasi Android native sejak 2019 dengan Kotlin, Jetpack Compose, dan Clean Architecture (MVVM/MVI), serta aplikasi web modern dengan Next.js dan TypeScript. Saya menggunakan AI agent seperti Claude dan Codex dalam pekerjaan sehari-hari, dan dengan tools AI saya membangun satu proyek dari awal dalam 2 bulan dari timeline 6 bulan.\n\nSepanjang karier di platform fintech (KoinWorks), enterprise, media, dan kesehatan digital, serta mengelola ekosistem open-source Frogobox (1.150+ GitHub stars pada repo utama, 760+ followers, 160+ repo publik), saya berfokus pada basis kode modular, stabilitas >99,5% crash-free, dan pipeline CI/CD Android otomatis.\n\nSaya sedang mencari peran berikutnya sebagai software engineer level medior, senior, atau staff, termasuk di tim yang membangun produk AI. Saya berbasis di Indonesia dan terbuka untuk kerja remote maupun relokasi.",
     "exploreProjects": "Jelajahi Proyek Pilihan",
     "careerTimeline": "Linimasa Karier",
     "badges": {
-      "experience": "5+ Tahun Full-Time",
+      "experience": "5+ Tahun Pengalaman",
       "openSource": "1.150+ GitHub Stars",
       "architecture": "Android & Kotlin"
     },
     "metrics": {
-      "expYears": { "value": "5+", "label": "Tahun Full-Time (Sejak 2019)" },
+      "expYears": { "value": "5+", "label": "Tahun Profesional (Sejak 2019)" },
       "openSource": { "value": "1.150+", "label": "GitHub Stars (Top 100 Repo)" },
       "enterpriseTier": { "value": "160+", "label": "Repo Open-Source Publik" },
       "modernStack": { "value": "99,5%+", "label": "Crash-Free (Fintech App)" }
     },
     "pillarsTitle": "Pilar Rekayasa & Keahlian Utama",
-    "pillarsSubtitle": "Spesialisasi komprehensif mulai dari rekayasa mobile native hingga arsitektur web modern skala enterprise.",
+    "pillarsSubtitle": "Spesialisasi komprehensif mulai dari rekayasa mobile native hingga arsitektur web modern dan pengembangan berbantuan AI.",
     "pillars": {
       "android": {
         "title": "Native Android & Mobile Architecture",
@@ -127,31 +130,35 @@
       "modular": {
         "title": "Sistem Modular & Dampak Open Source",
         "desc": "Pembangunan pustaka modular, pola Clean Architecture berlapis, keamanan kriptografis AES-256 terautentikasi, dan ekosistem open-source Frogo."
+      },
+      "ai": {
+        "title": "Pengembangan Berbantuan AI & AI Agent",
+        "desc": "Terbiasa menggunakan AI dalam pengembangan perangkat lunak sehari-hari dan akrab dengan tools AI agent seperti Claude, Antigravity, Codex, dan Hermes Agent, serta 9Router dan agent skills. Satu proyek yang dibangun dari awal dengan tools AI selesai dalam 2 bulan dari timeline 6 bulan."
       }
     }
   },
   "contact": {
     "sectionLabel": "Hubungi Saya",
-    "sectionTitle": "Mari Bangun Solusi Berdampak Tinggi",
-    "sectionSubtitle": "Punya proyek rekayasa perangkat lunak, tantangan arsitektur mobile, atau butuh konsultasi teknis? Hubungi saya langsung atau kirim pesan di bawah.",
-    "subtitle": "Punya proyek rekayasa perangkat lunak, tantangan arsitektur mobile, atau butuh konsultasi teknis? Hubungi saya langsung atau kirim pesan di bawah.",
-    "statusAvailable": "Tersedia untuk Proyek & Kolaborasi Teknis",
+    "sectionTitle": "Mencari Software Engineer? Mari Bicara",
+    "sectionSubtitle": "Saya terbuka untuk peran medior, senior, dan staff di bidang software engineering Android, web, dan AI. Kirim detail lowongannya langsung atau lewat formulir di bawah.",
+    "subtitle": "Saya terbuka untuk peran medior, senior, dan staff di bidang software engineering Android, web, dan AI. Kirim detail lowongannya langsung atau lewat formulir di bawah.",
+    "statusAvailable": "Terbuka untuk Peran Medior, Senior & Staff",
     "statusDotLabel": "Status Langsung",
-    "availability": "Tersedia untuk Proyek & Kolaborasi Teknis",
+    "availability": "Terbuka untuk Peran Medior, Senior & Staff",
     "timezoneLabel": "Zona Waktu Operasional",
     "location": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Bersedia Relokasi",
     "timezone": "WIB / UTC+7 • Jakarta / Remote (Indonesia) • Bersedia Relokasi",
-    "profileTitle": "Android Programmer & Senior Software Engineer",
-    "profileSubtitle": "Spesialisasi dalam Native Android (Kotlin, Jetpack Compose) & Sistem Web Modern (Next.js, TypeScript).",
+    "profileTitle": "Senior Software Engineer — Android, Web & Pengembangan Berbantuan AI",
+    "profileSubtitle": "Spesialisasi dalam Native Android (Kotlin, Jetpack Compose) & Sistem Web Modern (Next.js, TypeScript), sehari-hari bekerja dengan AI agent.",
     "address": "Alamat",
     "phone": "Telepon",
     "email": "Email",
     "whatsappTitle": "WhatsApp Langsung",
-    "whatsappDesc": "Pesan instan untuk diskusi cepat dan penawaran proyek.",
+    "whatsappDesc": "Cara tercepat untuk menjadwalkan interview atau panggilan singkat.",
     "whatsappAction": "Chat via WhatsApp",
-    "whatsappGreeting": "Halo Amir, saya ingin mendiskusikan peluang kolaborasi teknis.",
+    "whatsappGreeting": "Halo Amir, saya melihat portofolio Anda dan ingin mendiskusikan peluang kerja.",
     "emailTitle": "Email Langsung",
-    "emailDesc": "Ideal untuk proposal terstruktur, dokumen RFP, dan tawaran karir.",
+    "emailDesc": "Ideal untuk deskripsi pekerjaan, undangan interview, dan penawaran kerja.",
     "emailCopy": "Salin Email",
     "emailCopyAction": "Salin Email",
     "emailCopied": "Email Tersalin!",
@@ -174,18 +181,18 @@
       "emailLabel": "Alamat Email",
       "emailPlaceholder": "nama@perusahaan.com",
       "subjectLabel": "Subjek",
-      "subjectPlaceholder": "cth. Kolaborasi Proyek - Arsitektur Mobile App",
+      "subjectPlaceholder": "cth. Senior Software Engineer - Undangan Interview",
       "messageLabel": "Isi Pesan",
-      "messagePlaceholder": "Ceritakan tentang ruang lingkup proyek, linimasa, atau tantangan rekayasa teknis Anda..."
+      "messagePlaceholder": "Ceritakan tentang posisi, tim, tech stack, lokasi, dan rentang gaji..."
     },
     "fieldName": "Nama Lengkap",
     "placeholderName": "Nama Lengkap Anda",
     "fieldEmail": "Alamat Email",
     "placeholderEmail": "nama@perusahaan.com",
     "fieldSubject": "Subjek",
-    "placeholderSubject": "cth. Kolaborasi Proyek - Arsitektur Mobile App",
+    "placeholderSubject": "cth. Senior Software Engineer - Undangan Interview",
     "fieldMessage": "Isi Pesan",
-    "placeholderMessage": "Ceritakan tentang ruang lingkup proyek, linimasa, atau tantangan rekayasa teknis Anda...",
+    "placeholderMessage": "Ceritakan tentang posisi, tim, tech stack, lokasi, dan rentang gaji...",
     "submitButton": "Kirim Pesan via Aplikasi Email",
     "submittingButton": "Membuka Aplikasi Email...",
     "submittedNotice": "Draf telah disiapkan di aplikasi email Anda.",
@@ -201,8 +208,8 @@
     "errorEmailInvalid": "Harap masukkan format alamat email yang valid."
   },
   "metadata": {
-    "title": "Muhammad Faisal Amir — Android Programmer & Software Engineer",
-    "description": "Portofolio Muhammad Faisal Amir, Android Programmer dengan 5+ tahun pengalaman full-time (sejak 2019), Kotlin, Jetpack Compose, dan 1.150+ GitHub stars."
+    "title": "Muhammad Faisal Amir — Senior Software Engineer (Android, Web & AI)",
+    "description": "Senior Software Engineer di Indonesia dengan 5+ tahun pengalaman di Android (Kotlin, Jetpack Compose), Next.js, dan pengembangan berbantuan AI. Terbuka untuk kerja remote dan relokasi."
   },
   "error": {
     "notFound": "Halaman tidak ditemukan",
@@ -219,7 +226,7 @@
   },
   "cv": {
     "title": "Curriculum Vitae",
-    "subtitle": "Resume Profesional — Senior Android Developer & Software Engineer",
+    "subtitle": "Resume Profesional | Senior Software Engineer — Android, Web & AI-Assisted Development",
     "backToHome": "Kembali ke Beranda",
     "printCv": "Cetak / Simpan PDF",
     "downloadPdf": "Unduh PDF",

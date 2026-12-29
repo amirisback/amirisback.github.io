@@ -1,25 +1,27 @@
 # Muhammad Faisal Amir
-**Senior Android Developer & Software Engineer**
+**Senior Software Engineer — Android, Web & AI-Assisted Development**
 
 Jakarta / Remote (Indonesia) • Open to Relocation | faisalamircs@gmail.com | +62 813-5710-8568
 GitHub: https://github.com/amirisback | LinkedIn: https://www.linkedin.com/in/faisalamircs/ | Portfolio: https://amirisback.github.io
 
 ## Professional Summary
-Android Programmer & Software Engineer with 5+ years of full-time experience (building native Android apps since 2019) specializing in Kotlin, Java, Jetpack Compose, and Clean Architecture (MVVM/MVI). Proven track record shipping production apps across fintech (KoinWorks), enterprise, journalism, healthcare, and messaging, alongside supporting frontend web apps with Next.js and TypeScript. Founder and maintainer of the Frogobox open-source ecosystem with 1,150+ GitHub stars across top repositories, 760+ followers, and 160+ public repositories. Focused on maintainable modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.
+Senior Android Developer and Software Engineer with 5+ years of professional experience (building native Android apps since 2019), specializing in Kotlin, Java, Jetpack Compose, and Clean Architecture (MVVM/MVI). Proven track record shipping production apps across fintech (KoinWorks), enterprise, journalism, healthcare, and messaging, alongside web apps with Next.js and TypeScript. Uses AI agents such as Claude, Codex, Antigravity, and Hermes Agent in day-to-day software development. Founder and maintainer of the Frogobox open-source ecosystem with 1,150+ GitHub stars across top repositories, 760+ followers, and 160+ public repositories. Focused on maintainable modular codebases, >99.5% crash-free stability, and automated Android CI/CD pipelines.
 
 ## Core Competencies & Technical Skills
 - **Android & Mobile Development:** Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, InputMethodService, Play Store Publishing & Policy Compliance.
+- **AI-Assisted Development & AI Agents:** AI agent tools (Claude, Codex, Antigravity, Hermes Agent), agent skills, AI model routing with 9Router.
 - **Architecture & Engineering Patterns:** Clean Architecture, MVVM, MVI, Repository Pattern, Multi-Module Architecture, Library/SDK Authoring, SOLID Principles, Offline-First Caching, Reactive Programming.
 - **Testing, Performance & Quality:** Unit Testing (JUnit, Mockito, Vitest, React Testing Library), TDD, Systematic Debugging, Android Profiler (Memory, CPU, Network), Leak Analysis, Lint & Static Checks.
 - **DevOps & Android Tooling:** Git, GitHub Actions (Automated Android APK/AAB CI/CD & Signing), Gradle (Kotlin DSL & Groovy), Firebase (FCM, Crashlytics, Analytics), Android Studio, Postman, Vercel, Bun, ESLint.
-- **Supporting Web & Frontend Skills:** Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).
+- **Web & Frontend Development:** Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).
 - **Ways of Working:** Agile / Scrum, Cross-Functional Collaboration (Product, Backend, QA, Security), Technical Documentation, Code Reviews, Open-Source Maintenance.
 
 ## Professional Experience
-### Software Engineer — Android & Web (Full-time) — Qomunal (PT Qomunal / PT Aset Solusi Digital)
+### Staff Software Engineer — Android & Web (Full-time) — Qomunal (PT Qomunal / PT Aset Solusi Digital)
 *September 2023 – December 2026 (Available for Next Opportunity) | Jakarta Selatan, Indonesia*
 
 - Architected and delivered production Android apps across multiple business verticals: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Mindfulness/Audio), and NewLife (Maternal Care Companion).
+- Built one project from scratch using AI tools in 2 months against a 6-month timeline, and used AI tools to develop recent product features.
 - Migrated legacy XML UI screens to Jetpack Compose and Kotlin Coroutines/Flow, cutting UI boilerplate by over 40% and improving rendering smoothness.
 - Implemented modular Clean Architecture, token-based REST authentication, offline caching, and automated GitHub Actions CI/CD release pipelines.
 - Collaborated closely with Product, UI/UX, and Backend squads to deliver stable Google Play Store releases adhering to Play Store policy requirements.
@@ -61,7 +63,8 @@ Android Programmer & Software Engineer with 5+ years of full-time experience (bu
 - **Frogo AdMob** — Founder & Maintainer • 91+ GitHub Stars, 29+ Forks (Kotlin) (https://github.com/amirisback/frogo-admob): Android monetization helper library simplifying Google Mobile Ads banner, interstitial, and rewarded integration.
 - **Frogo SDK (Frogobox Organization)** — Founder & Lead Maintainer • 26 Repos, 180+ Org Stars (Kotlin) (https://github.com/frogobox): Modular Android SDK suite (frogo-sdk, frogo-core, frogo-notification) providing reusable networking, UI, and utility layers.
 - **Nutrition Framework (Kemdiktisaintek Copyright)** — Author • 48+ GitHub Stars (Kotlin) (https://github.com/amirisback/nutrition-framework): Android framework generator for nutrition apps developed during S1 Informatics thesis and awarded official copyright certification.
-- **Selected Web Projects (Life Calculator Financial, KulaPOS, Magic Clipper AI)** — Supporting Full-Stack / Web Showcase (Next.js, TypeScript) (https://amirisback.github.io/#service): Secondary web applications demonstrating end-to-end product delivery beyond native Android (financial calculators, MSME POS, AI video clipping).
+- **AI & Computer Vision Projects (Magic Clipper AI, Hobby Hands Recognition)** — Author • Personal Web Projects (https://amirisback.github.io/#service): Web tool that trims and auto-processes video clips using AI, and a real-time hand gesture recognition web app built with MediaPipe and machine learning.
+- **Selected Web Projects (Life Calculator Financial, KulaPOS)** — Author • Web Projects (Next.js, TypeScript) (https://amirisback.github.io/#service): Financial and business calculators based on Indonesian regulations, and a point-of-sale app for coffee shops and culinary MSMEs.
 
 ## Technical Publications
 - **Consumable Code by Amirisback (Part 1 & Part 2)** (https://medium.com/@faisalamircs): Technical writing explaining modular Android library design, clean architecture abstractions, and reusable Kotlin components.

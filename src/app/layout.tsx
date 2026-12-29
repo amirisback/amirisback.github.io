@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { getCurrentLocale, getCurrentDictionary } from "@/lib/i18n-server";
-import { generatePageSeo, generatePersonJsonLd, seoConfig } from "@/lib/seo";
+import { generateBaseMetadata, generatePageSeo, generatePersonJsonLd, seoConfig } from "@/lib/seo";
 import { getThemeInitScript } from "@/lib/theme-init";
 import "./globals.css";
 
@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getCurrentDictionary();
 
   return {
+    ...generateBaseMetadata(),
     ...generatePageSeo({
       title: dict.metadata.title,
       description: dict.metadata.description,

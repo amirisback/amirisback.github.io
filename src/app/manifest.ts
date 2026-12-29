@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Muhammad Faisal Amir",
     short_name: "Faisal Amir",
     description:
-      "Portfolio and Curriculum Vitae of Muhammad Faisal Amir — Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript).",
+      "Portfolio and Curriculum Vitae of Muhammad Faisal Amir — Senior Software Engineer specializing in Native Android (Kotlin, Jetpack Compose) and Modern Web (Next.js, TypeScript).",
     start_url: "/",
     display: "standalone",
     background_color: "#09090b",

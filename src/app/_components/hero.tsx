@@ -24,6 +24,8 @@ interface HeroProps {
       iAmA?: string;
       viewCv?: string;
       followGithub?: string;
+      contactMe?: string;
+      openTo?: string;
     };
   };
 }
@@ -106,9 +108,18 @@ export function Hero({ data, dict }: HeroProps) {
                 <span className="mr-1.5 sm:mr-2 shrink-0">{dict?.hero?.iAmA || "I am a"}</span>
                 <TypingText texts={data.typedTexts} />
               </div>
+              {dict?.hero?.openTo && (
+                <p
+                  className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-semibold text-left"
+                  data-testid="hero-open-to"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
+                  <span>{dict.hero.openTo}</span>
+                </p>
+              )}
               
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center md:justify-start gap-4 pt-4 w-full sm:w-auto">
                 {data.buttons.map((btn, idx) => {
                   let buttonLabel = btn.label;
                   if (dict?.hero) {
@@ -116,6 +127,8 @@ export function Hero({ data, dict }: HeroProps) {
                       buttonLabel = dict.hero.viewCv;
                     } else if (btn.href.toLowerCase().includes("github") && dict.hero.followGithub) {
                       buttonLabel = dict.hero.followGithub;
+                    } else if (btn.href === "#contact" && dict.hero.contactMe) {
+                      buttonLabel = dict.hero.contactMe;
                     }
                   }
                   return (

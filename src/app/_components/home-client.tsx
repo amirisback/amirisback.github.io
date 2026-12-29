@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { Locale } from "@/i18n/config";
+import { resolveBrowserLocale, type Locale } from "@/i18n/config";
 import type { PortfolioData } from "@/lib/content";
 import type { Dictionary } from "@/lib/dictionaries";
 
@@ -25,13 +25,13 @@ function subscribeNoop(): () => void {
   return () => {};
 }
 
-function readCookieLocale(): Locale | null {
+function readPreferredLocale(): Locale | null {
   if (typeof document === "undefined") return null;
   const match = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=(id|en)(?:;|$)/);
   if (match && (match[1] === "id" || match[1] === "en")) {
     return match[1];
   }
-  return null;
+  return resolveBrowserLocale(navigator.languages);
 }
 
 export function HomeClient({
@@ -40,13 +40,13 @@ export function HomeClient({
   content,
 }: HomeClientProps) {
   const [selectedLocale, setSelectedLocale] = useState<Locale | null>(null);
-  const cookieLocale = useSyncExternalStore<Locale | null>(
+  const preferredLocale = useSyncExternalStore<Locale | null>(
     subscribeNoop,
-    readCookieLocale,
+    readPreferredLocale,
     () => null
   );
 
-  const locale: Locale = selectedLocale ?? cookieLocale ?? initialLocale;
+  const locale: Locale = selectedLocale ?? preferredLocale ?? initialLocale;
 
   useEffect(() => {
     if (typeof document !== "undefined") {

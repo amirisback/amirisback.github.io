@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   generateAlternates,
   generateOgMetadata,
@@ -8,6 +8,9 @@ import {
   generateProfilePageJsonLd,
   generateProjectJsonLd,
   generatePageSeo,
+  generateBaseMetadata,
+  generateBreadcrumbJsonLd,
+  toAbsoluteUrl,
   seoConfig,
 } from "./seo";
 
@@ -167,7 +170,7 @@ describe("generateWebsiteJsonLd", () => {
 
   it("should use siteUrl for URL", () => {
     const result = generateWebsiteJsonLd("en");
-    expect(result.url).toBe(seoConfig.siteUrl);
+    expect(result.url).toBe(`${seoConfig.siteUrl}/`);
   });
 });
 
@@ -287,6 +290,45 @@ describe("seoConfig", () => {
   it("should have siteUrl as a valid URL string", () => {
     expect(typeof seoConfig.siteUrl).toBe("string");
     expect(seoConfig.siteUrl).toMatch(/^https?:\/\//);
+  });
+});
+
+describe("toAbsoluteUrl", () => {
+  it("prefixes relative paths and keeps absolute URLs", () => {
+    expect(toAbsoluteUrl("/a.png")).toBe(`${seoConfig.siteUrl}/a.png`);
+    expect(toAbsoluteUrl("a.png")).toBe(`${seoConfig.siteUrl}/a.png`);
+    expect(toAbsoluteUrl("https://example.com/a.png")).toBe("https://example.com/a.png");
+  });
+});
+
+describe("generateBaseMetadata", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("includes author and keywords", () => {
+    vi.stubEnv("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION", "");
+    const result = generateBaseMetadata();
+    expect(result.creator).toBe(seoConfig.siteName);
+    expect(result.keywords).toContain("amirisback");
+    expect(result.verification).toBeUndefined();
+  });
+
+  it("adds the Google verification tag when configured", () => {
+    vi.stubEnv("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION", "token");
+    expect(generateBaseMetadata().verification).toEqual({ google: "token" });
+  });
+});
+
+describe("generateBreadcrumbJsonLd", () => {
+  it("numbers items and uses absolute URLs", () => {
+    const result = generateBreadcrumbJsonLd([
+      { name: "Home", pathname: "/" },
+      { name: "Demo", pathname: "/projects/demo" },
+    ]);
+    expect(result.itemListElement).toHaveLength(2);
+    expect(result.itemListElement[1]).toMatchObject({
+      position: 2,
+      item: `${seoConfig.siteUrl}/projects/demo`,
+    });
   });
 });
 

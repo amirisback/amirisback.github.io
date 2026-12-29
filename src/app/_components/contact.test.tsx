@@ -243,8 +243,8 @@ describe("Contact Component", () => {
     const careerChip = screen.getByRole("button", { name: "Engineering Role" });
     const advisoryChip = screen.getByRole("button", { name: "Tech Advisory" });
 
-    // Initial default is project
-    expect(screen.getByRole("button", { name: "Project Collaboration" })).toHaveAttribute("aria-pressed", "true");
+    // Initial default is career, for recruiters
+    expect(screen.getByRole("button", { name: "Engineering Role" })).toHaveAttribute("aria-pressed", "true");
 
     // Select career
     fireEvent.click(careerChip);

@@ -70,6 +70,7 @@ const DEFAULT_CATEGORY_LABELS: Record<ProjectCategoryId, string> = {
   ecommerce: "E-Commerce",
   catalog: "Catalog",
   android: "Android",
+  ai: "AI & ML",
   opensource: "Open Source",
 };
 

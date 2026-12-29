@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import Link from "next/link";
 import { cvData, type CvContentLocale } from "./cv-data";
 import { setLocaleAction } from "@/lib/i18n-actions";
-import type { Locale } from "@/i18n/config";
+import { resolveBrowserLocale, type Locale } from "@/i18n/config";
 
 interface CvDictSection {
   title?: string;
@@ -33,10 +33,28 @@ interface CvViewProps {
   dictionaries?: Partial<Record<Locale, { cv?: CvDictSection }>>;
 }
 
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+// Same order as the homepage: saved choice first, then the browser language
+function readPreferredLocale(): Locale | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=(id|en)(?:;|$)/);
+  if (match && (match[1] === "id" || match[1] === "en")) {
+    return match[1];
+  }
+  return resolveBrowserLocale(navigator.languages);
+}
+
 export function CvView({ initialLocale, dict, dictionaries }: CvViewProps) {
-  const [currentLocale, setCurrentLocale] = useState<Locale>(
-    initialLocale === "en" ? "en" : "id"
+  const [selectedLocale, setSelectedLocale] = useState<Locale | null>(null);
+  const preferredLocale = useSyncExternalStore<Locale | null>(
+    subscribeNoop,
+    readPreferredLocale,
+    () => null
   );
+  const currentLocale: Locale = selectedLocale ?? preferredLocale ?? initialLocale;
   const [, startTransition] = useTransition();
 
   useEffect(() => {
@@ -49,7 +67,7 @@ export function CvView({ initialLocale, dict, dictionaries }: CvViewProps) {
   const cvDict = dictionaries?.[currentLocale]?.cv || dict.cv || {};
 
   const handleLanguageSwitch = (newLocale: Locale) => {
-    setCurrentLocale(newLocale);
+    setSelectedLocale(newLocale);
     startTransition(async () => {
       try {
         await setLocaleAction(newLocale);

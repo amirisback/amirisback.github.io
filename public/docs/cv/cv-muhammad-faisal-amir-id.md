@@ -1,25 +1,27 @@
 # Muhammad Faisal Amir
-**Senior Android Developer & Software Engineer**
+**Senior Software Engineer — Android, Web & AI-Assisted Development**
 
 Jakarta / Remote (Indonesia) • Bersedia Relokasi | faisalamircs@gmail.com | +62 813-5710-8568
 GitHub: https://github.com/amirisback | LinkedIn: https://www.linkedin.com/in/faisalamircs/ | Portfolio: https://amirisback.github.io
 
 ## Ringkasan Profesional
-Android Programmer & Software Engineer dengan 5+ tahun pengalaman kerja penuh waktu (mengembangkan aplikasi Android native sejak 2019) berfokus pada Kotlin, Java, Jetpack Compose, dan Clean Architecture (MVVM/MVI). Berpengalaman merilis aplikasi skala produksi di sektor fintech (KoinWorks), enterprise, media/jurnalisme, kesehatan, dan perpesanan, serta mendukung pengembangan web modern dengan Next.js dan TypeScript. Founder dan maintainer ekosistem open-source Frogobox dengan 1.150+ GitHub stars pada repositori utama, 760+ followers, dan 160+ repo publik.
+Senior Android Developer dan Software Engineer dengan 5+ tahun pengalaman profesional (mengembangkan aplikasi Android native sejak 2019), berfokus pada Kotlin, Java, Jetpack Compose, dan Clean Architecture (MVVM/MVI). Berpengalaman merilis aplikasi skala produksi di sektor fintech (KoinWorks), enterprise, media/jurnalisme, kesehatan, dan perpesanan, serta aplikasi web dengan Next.js dan TypeScript. Menggunakan AI agent seperti Claude, Codex, Antigravity, dan Hermes Agent dalam pengembangan perangkat lunak sehari-hari. Founder dan maintainer ekosistem open-source Frogobox dengan 1.150+ GitHub stars pada repositori utama, 760+ followers, dan 160+ repo publik. Berfokus pada codebase modular yang mudah dirawat, stabilitas crash-free >99,5%, dan pipeline CI/CD Android otomatis.
 
 ## Keahlian Teknis & Kompetensi Utama
 - **Pengembangan Android & Mobile:** Kotlin, Java, Jetpack Compose, Android SDK, Android Jetpack (ViewModel, LiveData, StateFlow, Room, Navigation, WorkManager, Paging 3), XML Layouts, Material Design 3, Coroutines & Flow, Dependency Injection (Dagger Hilt, Koin), Retrofit2, OkHttp3, CameraX, InputMethodService, Publikasi & Kepatuhan Google Play Store.
+- **Pengembangan Berbantuan AI & AI Agent:** Tools AI agent (Claude, Codex, Antigravity, Hermes Agent), agent skills, routing model AI dengan 9Router.
 - **Arsitektur & Pola Rekayasa:** Clean Architecture, MVVM, MVI, Repository Pattern, Modularisasi Multi-Modul, Pembuatan Library/SDK, Prinsip SOLID, Offline-First Caching, Reactive Programming.
 - **Pengujian, Performa & Kualitas:** Unit Testing (JUnit, Mockito, Vitest, React Testing Library), TDD, Debugging Sistematis, Android Profiler (Memory, CPU, Network), Analisis Leak, Lint & Static Checks.
 - **DevOps & Peralatan Android:** Git, GitHub Actions (Automasi CI/CD APK/AAB Android & Signing), Gradle (Kotlin DSL & Groovy), Firebase (FCM, Crashlytics, Analytics), Android Studio, Postman, Vercel, Bun, ESLint.
-- **Keahlian Web Pendukung:** Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).
+- **Pengembangan Web & Frontend:** Next.js (App Router), React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Progressive Web Apps (PWA / Serwist).
 - **Pola Kerja:** Agile / Scrum, Kolaborasi Lintas Fungsi (Produk, Backend, QA, Keamanan), Dokumentasi Teknis, Code Review, Pemeliharaan Open-Source.
 
 ## Pengalaman Kerja
-### Software Engineer — Android & Web (Penuh Waktu) — Qomunal (PT Qomunal / PT Aset Solusi Digital)
+### Staff Software Engineer — Android & Web (Penuh Waktu) — Qomunal (PT Qomunal / PT Aset Solusi Digital)
 *September 2023 – Desember 2026 (Siap untuk Peluang Berikutnya) | Jakarta Selatan, Indonesia*
 
 - Merancang dan merilis aplikasi Android produksi lintas lini produk: Qomunal Android App, Tokowibu (Android & Web), SJI (School of Journalism Indonesia), Hening (Mindfulness/Audio), dan NewLife (Pendamping Kesehatan Ibu Hamil).
+- Membangun satu proyek dari nol menggunakan tools AI dalam 2 bulan dari timeline 6 bulan, serta memakai tools AI untuk mengembangkan fitur-fitur terbaru.
 - Memigrasikan layar XML legacy ke Jetpack Compose dan Kotlin Coroutines/Flow, memangkas boilerplate UI lebih dari 40% serta meningkatkan kehalusan frame rate.
 - Menerapkan Clean Architecture modular, autentikasi REST berbasis token, caching offline, serta pipeline CI/CD rilis otomatis via GitHub Actions.
 - Berkolaborasi erat dengan tim Produk, UI/UX, dan Backend untuk merilis pembaruan Play Store yang stabil sesuai kebijakan Google Play.
@@ -61,7 +63,8 @@ Android Programmer & Software Engineer dengan 5+ tahun pengalaman kerja penuh wa
 - **Frogo AdMob** — Founder & Maintainer • 91+ GitHub Stars, 29+ Forks (Kotlin) (https://github.com/amirisback/frogo-admob): Library utilitas monetisasi Android untuk integrasi cepat Google Mobile Ads (banner, interstitial, rewarded).
 - **Frogo SDK (Frogobox Organization)** — Founder & Lead Maintainer • 26 Repo, 180+ Org Stars (Kotlin) (https://github.com/frogobox): Rangkaian SDK Android modular (frogo-sdk, frogo-core, frogo-notification) untuk utilitas jaringan, UI, dan pengembangan cepat.
 - **Nutrition Framework (Hak Cipta Kemdiktisaintek)** — Author • 48+ GitHub Stars (Kotlin) (https://github.com/amirisback/nutrition-framework): Generator framework aplikasi gizi berbasis Android dari penelitian Skripsi S1 Informatika dan bersertifikat HKI resmi.
-- **Proyek Web Pendukung (Life Calculator Financial, KulaPOS, Magic Clipper AI)** — Showcase Web / Full-Stack Pendukung (Next.js, TypeScript) (https://amirisback.github.io/#service): Karya web pendukung untuk menunjukkan kemampuan delivery produk end-to-end di luar Android native.
+- **Proyek AI & Computer Vision (Magic Clipper AI, Hobby Hands Recognition)** — Author • Proyek Web Pribadi (https://amirisback.github.io/#service): Alat web untuk memotong dan memproses klip video secara otomatis dengan AI, serta aplikasi web pengenalan gestur tangan realtime berbasis MediaPipe dan machine learning.
+- **Proyek Web Pilihan (Life Calculator Financial, KulaPOS)** — Author • Proyek Web (Next.js, TypeScript) (https://amirisback.github.io/#service): Kalkulator finansial dan bisnis sesuai regulasi Indonesia, serta aplikasi point of sale untuk kedai kopi dan UMKM kuliner.
 
 ## Publikasi Teknis
 - **Consumable Code by Amirisback (Part 1 & Part 2)** (https://medium.com/@faisalamircs): Seri tulisan teknis mengenai perancangan library Android modular, abstraksi arsitektur bersih, dan pemakaian ulang komponen Kotlin.

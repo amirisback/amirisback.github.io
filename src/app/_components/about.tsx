@@ -3,6 +3,12 @@ import { ScrollReveal } from "./scroll-reveal";
 import { TiltCard3D } from "./tilt-card-3d";
 import { AboutBackground3D } from "./about-background-3d";
 import { AboutIllustration } from "./menu-illustrations";
+import {
+  AiPillarIllustration,
+  AndroidPillarIllustration,
+  ModularPillarIllustration,
+  WebPillarIllustration,
+} from "./pillar-illustrations";
 
 interface Skill {
   name: string;
@@ -49,6 +55,7 @@ interface AboutProps {
         android?: PillarItem;
         web?: PillarItem;
         modular?: PillarItem;
+        ai?: PillarItem;
       };
     };
   };
@@ -58,12 +65,12 @@ export function About({ data, dict }: AboutProps) {
   const descriptionText = dict.about.description || data.description;
 
   // Safe fallbacks for holographic badges
-  const badgeExp = dict.about.badges?.experience || "5+ Years Full-Time";
+  const badgeExp = dict.about.badges?.experience || "5+ Years Experience";
   const badgeOpenSource = dict.about.badges?.openSource || "1,150+ GitHub Stars";
   const badgeArchitecture = dict.about.badges?.architecture || "Android & Kotlin";
 
   // Safe fallbacks for verified metrics
-  const metricExp = dict.about.metrics?.expYears || { value: "5+", label: "Years Full-Time (Since 2019)" };
+  const metricExp = dict.about.metrics?.expYears || { value: "5+", label: "Years Professional (Since 2019)" };
   const metricOS = dict.about.metrics?.openSource || { value: "1,150+", label: "GitHub Stars (Top 100 Repos)" };
   const metricTier = dict.about.metrics?.enterpriseTier || { value: "160+", label: "Public Open-Source Repos" };
   const metricStack = dict.about.metrics?.modernStack || { value: "99.5%+", label: "Crash-Free (Fintech App)" };
@@ -83,10 +90,15 @@ export function About({ data, dict }: AboutProps) {
     title: "Modular Systems & Open Source Impact",
     desc: "Modular library authoring, layered Clean Architecture patterns, AES-256 authenticated cryptographic security, and the Frogo open-source ecosystem.",
   };
+  const pillarAi = dict.about.pillars?.ai || {
+    title: "AI-Assisted Development & AI Agents",
+    desc: "Comfortable using AI in day-to-day software development, working with AI agent tools such as Claude, Antigravity, Codex, and Hermes Agent, plus 9Router and agent skills.",
+  };
 
   const pillarsData = [
     {
       ...pillarAndroid,
+      Illustration: AndroidPillarIllustration,
       icon: "fas fa-mobile-screen-button",
       accent: "from-cyan-400 to-blue-500",
       tagColor: "border-cyan-400/30 text-cyan-700 dark:text-cyan-300 bg-cyan-400/10",
@@ -94,6 +106,7 @@ export function About({ data, dict }: AboutProps) {
     },
     {
       ...pillarWeb,
+      Illustration: WebPillarIllustration,
       icon: "fas fa-globe",
       accent: "from-indigo-400 to-violet-500",
       tagColor: "border-indigo-400/30 text-indigo-700 dark:text-indigo-300 bg-indigo-400/10",
@@ -101,10 +114,19 @@ export function About({ data, dict }: AboutProps) {
     },
     {
       ...pillarModular,
+      Illustration: ModularPillarIllustration,
       icon: "fas fa-cubes",
       accent: "from-amber-400 to-orange-500",
       tagColor: "border-amber-400/30 text-amber-700 dark:text-amber-300 bg-amber-400/10",
       tags: ["Frogo Ecosystem", "Clean Architecture", "AES-256", "Modularity"],
+    },
+    {
+      ...pillarAi,
+      Illustration: AiPillarIllustration,
+      icon: "fas fa-robot",
+      accent: "from-emerald-400 to-teal-500",
+      tagColor: "border-emerald-400/30 text-emerald-700 dark:text-emerald-300 bg-emerald-400/10",
+      tags: ["Claude", "Antigravity", "Codex", "Hermes Agent", "9Router", "Agent Skills"],
     },
   ];
 
@@ -286,7 +308,7 @@ export function About({ data, dict }: AboutProps) {
           </div>
         </div>
 
-        {/* Bottom Section: 3 Interactive 3D Engineering Pillar Cards */}
+        {/* Bottom Section: 4 Interactive 3D Engineering Pillar Cards */}
         <div className="mt-24 pt-12 border-t border-zinc-200/60 dark:border-white/10">
           <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="illus-scroll-settle flex justify-center mb-5">
@@ -301,7 +323,7 @@ export function About({ data, dict }: AboutProps) {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {pillarsData.map((pillar, idx) => (
               <ScrollReveal key={idx} direction="up" delay={`${(idx * 0.15).toFixed(2)}s`}>
                 <TiltCard3D
@@ -315,6 +337,11 @@ export function About({ data, dict }: AboutProps) {
                   data-testid={`about-pillar-card-${idx}`}
                 >
                   <div className="space-y-4">
+                    {/* Illustration of the pillar's own tools */}
+                    <div className="flex justify-center rounded-xl border border-zinc-200/70 dark:border-white/10 bg-white/60 dark:bg-zinc-950/40 px-2 py-4">
+                      <pillar.Illustration className="w-full h-auto max-w-[400px]" />
+                    </div>
+
                     {/* Pillar Icon with Gradient Background */}
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center text-white bg-gradient-to-tr ${pillar.accent} shadow-md`}
