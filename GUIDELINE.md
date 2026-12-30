@@ -86,6 +86,7 @@ Init-nextjs-app/
 ├── vitest.config.ts            # 🧪 Vitest configuration
 ├── vitest.setup.ts             # 🧪 Vitest setup (jest-dom matchers)
 ├── next.config.ts              # Next.js configuration
+├── serwist.config.mjs          # Service Worker build (Serwist CLI)
 ├── tsconfig.json               # TypeScript config (alias @/* -> ./src/*)
 ├── eslint.config.mjs           # ESLint config
 ├── postcss.config.mjs          # PostCSS config (Tailwind)
@@ -169,8 +170,10 @@ import { Navbar } from "../../../_components/navbar";
 ### Setup:
 - **Serwist v9** untuk Service Worker
 - `src/app/sw.ts` — Service Worker source
+- `serwist.config.mjs` — Build Service Worker via `serwist build` setelah `next build` (Turbopack)
+- `src/app/_components/pwa-provider.tsx` — Registrasi `/sw.js` di client
 - `src/app/manifest.ts` — Web App Manifest
-- PWA di-disable saat development (`next.config.ts`)
+- PWA di-disable saat development (`pwa-provider.tsx`)
 
 ---
 
@@ -256,8 +259,8 @@ export default async function Page() {
 
 | Command              | Fungsi                                  |
 | -------------------- | --------------------------------------- |
-| `bun run dev`        | Jalankan dev server (dengan webpack)    |
-| `bun run build`      | Build production bundle (dengan webpack)|
+| `bun run dev`        | Jalankan dev server (dengan Turbopack)  |
+| `bun run build`      | Build production bundle (Turbopack) + service worker |
 | `bun start`          | Jalankan production server              |
 | `bun run lint`       | Jalankan ESLint                         |
 | `bun test`           | Jalankan unit test                      |

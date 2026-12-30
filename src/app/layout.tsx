@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { getCurrentLocale, getCurrentDictionary } from "@/lib/i18n-server";
 import { generateBaseMetadata, generatePageSeo, generatePersonJsonLd, seoConfig } from "@/lib/seo";
 import { getThemeInitScript } from "@/lib/theme-init";
+import { PwaProvider } from "@/app/_components/pwa-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -82,7 +83,9 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PwaProvider>{children}</PwaProvider>
+      </body>
     </html>
   );
 }
