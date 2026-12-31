@@ -69,15 +69,17 @@ export async function setLocaleAction(locale: Locale) {
 
   // 3. Run build with OUTPUT_EXPORT=true
   console.log("📦 Building Next.js static export...");
-  execSync("bun x next build --webpack", {
-    stdio: "inherit",
-    env: {
-      ...process.env,
-      OUTPUT_EXPORT: "true",
-      NEXT_PUBLIC_APP_URL: siteUrl,
-      NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || "Muhammad Faisal Amir",
-    },
-  });
+  const buildEnv = {
+    ...process.env,
+    OUTPUT_EXPORT: "true",
+    NEXT_PUBLIC_APP_URL: siteUrl,
+    NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || "Muhammad Faisal Amir",
+  };
+  execSync("bun x next build", { stdio: "inherit", env: buildEnv });
+
+  // The worker is generated after `next build` has already copied public/ into out/
+  execSync("bun x serwist build serwist.config.mjs", { stdio: "inherit", env: buildEnv });
+  fs.copyFileSync(path.join(rootDir, "public/sw.js"), path.join(outDir, "sw.js"));
 
   // 4. Exclude server-only CMS dashboard from static GitHub Pages output
   for (const cmsArtifact of ["cms", "cms.html", "cms.txt"]) {

@@ -16,8 +16,8 @@ Live site: [https://amirisback.github.io](https://amirisback.github.io)
 ## Scripts
 
 ```bash
-bun run dev                 # Start development server (webpack)
-bun run build               # Build production bundle (webpack)
+bun run dev                 # Start development server (Turbopack)
+bun run build               # Build production bundle (Turbopack) + service worker
 bun run lint                # Run ESLint
 bun run test                # Run Vitest unit tests
 bun run test:cov            # Run Vitest with coverage report
