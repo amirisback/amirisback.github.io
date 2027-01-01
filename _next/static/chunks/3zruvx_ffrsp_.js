@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,42732,(a,b,c)=>{"use strict";Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"HeadManagerContext",{enumerable:!0,get:function(){return d}});let d=(a.r(55682)._(a.r(71645))).default.createContext({})}]);
